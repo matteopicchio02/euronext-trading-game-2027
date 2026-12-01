@@ -31,7 +31,7 @@ I don't have final answers to these questions. The repository records what I've 
 | [Portfolio snapshots](data/) | Record what NextWise showed at specific dates | Manual and user-confirmed, not a live brokerage feed |
 | [GitHub Actions](.github/workflows/) | Run tests and scheduled research checks on public price data | **New 23-name market watch scheduled**; old 21-name NextWise-relative NAV estimator stays paused |
 
-### Latest observation — 23 November 2026, 10:15 CET
+### Latest observation 
 
 NextWise displays **€49,334.92** portfolio value and **−1.67%** cumulative performance. This is **€12.74 above** the last recorded 20 November evening NAV of €49,322.18. The 23 November screenshot comes from the *profile* page: it does **not** show the current cash amount, individual holdings or new transactions, so I have not extrapolated those values from the old screenshot.
 
