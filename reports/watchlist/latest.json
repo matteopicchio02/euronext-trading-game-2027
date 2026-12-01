@@ -1,6 +1,6 @@
 {
-  "quote_date": "2026-11-27",
-  "generated_rome": "2026-11-27T22:40:48+01:00",
+  "quote_date": "2026-12-01",
+  "generated_rome": "2026-12-01T10:37:31+01:00",
   "source": "Third-party Yahoo Finance raw daily closing data (may be delayed), NOT NextWise",
   "execution": "NO ORDERS; read-only research",
   "note": "Price threshold is an analyst review trigger, not an order instruction",
@@ -8,9 +8,9 @@
     {
       "ticker": "AD.AS",
       "name": "Ahold Delhaize",
-      "close_eur": 35.990002,
+      "close_eur": 35.52,
       "review_below_eur": 33.0,
-      "distance_pct": 9.0606,
+      "distance_pct": 7.6364,
       "status": "HELD_POSITION_MONITOR",
       "reported_held_quantity": 25,
       "reported_pending_quantity": null,
@@ -20,9 +20,9 @@
     {
       "ticker": "INGA.AS",
       "name": "ING Group",
-      "close_eur": 27.355,
+      "close_eur": 27.844999,
       "review_below_eur": 27.0,
-      "distance_pct": 1.3148,
+      "distance_pct": 3.1296,
       "status": "WAIT",
       "reported_held_quantity": null,
       "reported_pending_quantity": null,

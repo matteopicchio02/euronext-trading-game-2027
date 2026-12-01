@@ -1,4 +1,4 @@
-# Project Alpha — Candidate review levels (2026-11-27)
+# Project Alpha — Candidate review levels (2026-12-01)
 
 > **NO TRADES. NOT OFFICIAL NEXTWISE QUOTES OR AUTO-ORDER SIGNALS.**
 > A breached price level invites human review of EPS, valuation,
@@ -10,8 +10,8 @@
 
 | Candidate | Yahoo close EUR | Review at/below EUR | Distance to threshold | Status |
 |---|---:|---:|---:|---|
-| Ahold Delhaize (AD.AS) | 35.99 | 33.00 | +9.06% | HELD_POSITION_MONITOR |
-| ING Group (INGA.AS) | 27.36 | 27.00 | +1.31% | WAIT |
+| Ahold Delhaize (AD.AS) | 35.52 | 33.00 | +7.64% | HELD_POSITION_MONITOR |
+| ING Group (INGA.AS) | 27.84 | 27.00 | +3.13% | WAIT |
 
 If REVIEW_FUNDAMENTALS is shown, **do not place an order**.
 First re-check guidance, FY2027 EPS, valuation assumptions, portfolio risk and NextWise order permissions.
