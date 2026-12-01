@@ -129,6 +129,22 @@ def test_stale_and_incomplete_provider_data_are_rejected():
         )
 
 
+def test_same_day_marks_before_cutoff_are_only_available_as_prior_session_diagnostics():
+    cfg, positions, raw, adjusted = make_sample()
+    before_cutoff = datetime(2026, 11, 23, 17, 45, tzinfo=ROME)
+    with pytest.raises(ValueError, match="before 18:00 Europe/Rome"):
+        analyze_quotes(cfg, positions, raw, adjusted, before_cutoff)
+
+    summary, _ = analyze_quotes(
+        cfg, positions, raw, adjusted, before_cutoff, require_today=False
+    )
+    assert summary["quote_date"] == "2026-11-20"
+
+    at_cutoff = datetime(2026, 11, 23, 18, 0, tzinfo=ROME)
+    summary, _ = analyze_quotes(cfg, positions, raw, adjusted, at_cutoff)
+    assert summary["quote_date"] == "2026-11-23"
+
+
 def test_intraday_price_spike_is_not_silently_accepted():
     cfg, p, raw, adj = make_sample()
     bad = raw.copy()

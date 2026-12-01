@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -24,6 +24,8 @@ from scripts.daily_portfolio_monitor import (
 )
 
 ROME = ZoneInfo("Europe/Rome")
+# Allow the cash-market closing auctions and the usual quote delay to pass.
+EARLIEST_SAME_DAY_READ = time(18, 0)
 SUPPORTED_EUR_SUFFIXES = (".PA", ".AS", ".MI", ".LS", ".BR")
 
 
@@ -104,6 +106,14 @@ def analyze_quotes(
             raise ValueError(f"Malformed {name} trading-day index")
     if not raw.index.equals(adjusted.index):
         raise ValueError("Yahoo raw and adjusted date indices disagree")
+    local_asof = asof.astimezone(ROME)
+    if local_asof.time() < EARLIEST_SAME_DAY_READ:
+        if require_today:
+            raise ValueError("Same-day quote panel is unavailable before 18:00 Europe/Rome")
+        # A Yahoo daily row can contain intraday marks before the closing auction.
+        completed = raw.index < pd.Timestamp(local_asof.date())
+        raw = raw.loc[completed]
+        adjusted = adjusted.loc[completed]
     common = raw[symbols].dropna(how="any")
     adj_common = adjusted[symbols].dropna(how="any")
     if len(common) < 181 or len(adj_common) < 181:
@@ -111,7 +121,9 @@ def analyze_quotes(
     last = common.index[-1]
     if adj_common.index[-1] != last:
         raise ValueError("Raw and adjusted latest common sessions disagree")
-    if require_today and last.date() != asof.astimezone(ROME).date():
+    if last.date() > local_asof.date():
+        raise ValueError("Quote panel contains a future session")
+    if require_today and last.date() != local_asof.date():
         raise ValueError(f"Stale price panel: {last.date()} rather than today's session")
     if any(raw[t].dropna().index[-1] != last for t in symbols):
         raise ValueError("At least one ticker has stale/mismatched latest close")

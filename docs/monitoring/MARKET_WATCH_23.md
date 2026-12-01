@@ -28,7 +28,9 @@ The historical acquisition prices of Ahold and Unilever are *not inferred* from 
 
 GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **21:17 UTC** (normally **22:17 CET / 23:17 CEST**), after the Euronext cash-market close. Scheduled jobs may be delayed or missed, and Yahoo daily data can fail or be updated later.
 
-For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. On a fresh run, the latest *completed common trading session* must match the European local date; the job refuses stale or missing quotes rather than making up estimates.
+For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. A same-day run therefore waits until **18:00 Europe/Rome** to accept that row, then requires all current quotes and FX to share today's session date. This is a conservative publication cutoff. Verify auction closes against official exchange data when the distinction matters.
+
+The [1 December intraday estimate](../../reports/market_watch/2026-12-01.md), generated at 10:58 CET, predates this safeguard. Its reported date identifies the session and its prices are intraday observations.
 
 For local Python work:
 
@@ -38,7 +40,7 @@ python -m pytest -q tests/test_holdings_market_watch.py
 python -m scripts.holdings_market_watch
 ```
 
-The last command accesses public Yahoo data. A diagnostic `--allow-stale` mode is available when testing an older session, but the report keeps the **actual date** shown in the retrieved data.
+The last command accesses public Yahoo data. The diagnostic `--allow-stale` option permits a past session and keeps its actual date. Before 18:00 Europe/Rome, that mode excludes the current day's marks.
 
 ### Important controls
 
