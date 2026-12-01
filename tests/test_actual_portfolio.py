@@ -6,6 +6,7 @@ import sys
 import pandas as pd
 import pytest
 from alpha import metrics
+from scripts.published_portfolio import load_published_portfolio
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,8 +25,18 @@ def test_actual_snapshot_reconciles_and_is_not_the_26_name_draft():
     assert real.loc[real.ticker.str.endswith(".PA"), "weight"].sum() == pytest.approx(.4119648, abs=1e-6)
 
 
-def test_compliance_cli_defaults_to_actual_snapshot():
+def test_compliance_cli_defaults_to_published_close():
+    summary, _ = load_published_portfolio(ROOT)
     out = subprocess.run([sys.executable, str(ROOT / "scripts/check_compliance.py")],
+                         capture_output=True, text=True, check=True).stdout
+    assert f"External market close: {summary['quote_date']}" in out
+    assert f"| Securities held | pass | {summary['holdings_count']} |" in out
+    assert "Securities only:" in out
+
+
+def test_compliance_cli_supports_historical_snapshot():
+    path = ROOT / "data" / "portfolio_actual_2026-11-18.csv"
+    out = subprocess.run([sys.executable, str(ROOT / "scripts/check_compliance.py"), "--portfolio", str(path)],
                          capture_output=True, text=True, check=True).stdout
     assert "SNAPSHOT AS-OF 2026-11-18" in out
     assert "| Securities held | pass | 21 |" in out

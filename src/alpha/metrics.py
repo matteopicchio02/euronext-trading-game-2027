@@ -66,9 +66,9 @@ def hhi(weights: pd.Series | np.ndarray, normalize: bool = True) -> float:
     """Herfindahl-Hirschman Index of position weights, in [0, 1].
 
     With ``normalize=True`` the weights are rescaled to sum to 1 (concentration of the
-    invested part). With ``normalize=False`` raw NAV fractions are used, so cash that is
-    not counted as a position lowers the index mechanically. The platform's exact
-    convention is unpublished, so both are exposed.
+    invested part). This reproduces the HHI displayed in the equity-only Aptimum
+    reports reviewed by the project. With ``normalize=False``, use raw NAV fractions
+    to compare denominators. The leaderboard's point thresholds require separate evidence.
     """
     w = np.asarray(weights, dtype=float)
     w = w[w > 0]

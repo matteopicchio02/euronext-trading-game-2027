@@ -10,12 +10,13 @@ I'm using them to practise a workflow: **collect data → check data quality →
 | [02 — Factor screening](02_factor_screening.ipynb) | Experimenting with momentum and risk factors to compare stocks |
 | [03 — Portfolio construction](03_portfolio_construction.ipynb) | Translating a list of stocks into weights and testing simple allocation constraints |
 | [04 — Risk analytics](04_risk_analytics.ipynb) | Exploring volatility, diversification, drawdowns and portfolio-level risk |
+| [05 — Latest public close](05_latest_public_close.ipynb) | Reconciling equity, cash, performance attribution and concentration from the committed market files |
 
 ## What these notebooks are — and aren't
 
-They are **dated learning exercises from early November 2026**, mostly based on prices through **4 November**. The construction exercise uses a **2 November** cutoff, and an earlier risk comparison studied **17 stocks**.
+The [latest-close notebook](05_latest_public_close.ipynb) runs offline on the last published market report in a fresh clone. Install the project first with `python -m pip install -e .` and start Jupyter from the clone.
 
-They are **not** a live link to NextWise and do not describe the later 21-name screenshot snapshot or the 23-name post-transaction portfolio.
+The first four research notebooks are dated experiments from early November 2026, mostly using prices through **4 November**. The construction exercise has a **2 November** cutoff. An earlier risk comparison studied **17 stocks**. [01_dati](01_dati.ipynb) is the original Colab exploration.
 
 Some original input files, including the cleaned EUR price panel, were produced separately in Colab and **are not stored in this repository**. That means a fresh clone cannot reproduce every notebook output without supplying the missing historical data. I consider that a current limitation rather than pretending the results are fully reproducible.
 

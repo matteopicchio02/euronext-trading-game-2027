@@ -3,10 +3,10 @@
 
 Usage (on your own computer, where Yahoo Finance is reachable):
     pip install -e ".[data]"
-    python scripts/run_screen.py --period 2y
+    python -m scripts.run_screen --period 2y
 
 Offline / demo mode with synthetic prices (no network):
-    python scripts/run_screen.py --demo
+    python -m scripts.run_screen --demo
 
 The proposal is a STARTING POINT. Always check price, liquidity and tradability in NextWise.
 """
@@ -14,7 +14,9 @@ The proposal is a STARTING POINT. Always check price, liquidity and tradability 
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -22,10 +24,18 @@ import pandas as pd
 from alpha import metrics as m
 from alpha.optimizer import optimize_weights, scores_to_alpha
 from alpha.report import portfolio_snapshot, to_markdown
-from alpha.screener import composite_score, price_factors, select_universe
+from alpha.screener import D_12M, composite_score, price_factors, select_universe
 from alpha.synthetic import synthetic_prices
+if __package__:
+    from .daily_portfolio_monitor import download_yahoo
+    from .market_close_sources import EARLIEST_SAME_DAY_READ, download_ecb_nok
+else:
+    from daily_portfolio_monitor import download_yahoo
+    from market_close_sources import EARLIEST_SAME_DAY_READ, download_ecb_nok
 
 ROOT = Path(__file__).resolve().parents[1]
+ROME = ZoneInfo("Europe/Rome")
+DEFAULT_WATCHLIST = ROOT / "data" / "watchlist_actual_extended.csv"
 
 
 def load_prices(tickers: list[str], sectors: dict[str, str], args) -> pd.DataFrame:
@@ -33,19 +43,45 @@ def load_prices(tickers: list[str], sectors: dict[str, str], args) -> pd.DataFra
         return synthetic_prices(tickers, sectors, days=520, seed=1)
     if args.prices:
         return pd.read_csv(args.prices, index_col=0, parse_dates=True)
-    try:
-        import yfinance as yf
-    except ImportError as exc:  # pragma: no cover
-        raise SystemExit("Install yfinance (pip install -e '.[data]') or pass --prices / --demo") from exc
-    px = yf.download(tickers, period=args.period, auto_adjust=True, progress=False)["Close"]
-    return px.dropna(axis=1, thresh=int(len(px) * 0.8))
+    nok = [ticker for ticker in tickers if ticker.endswith(".OL")]
+    supported = (".AS", ".BR", ".IR", ".LS", ".MI", ".OL", ".PA")
+    if any(not ticker.endswith(supported) for ticker in tickers):
+        raise ValueError("Unverified listing currency. Supply an adjusted EUR price CSV.")
+    _, prices = download_yahoo(tickers, include_fx=False, period=args.period)
+    now = datetime.now(ROME)
+    today = pd.Timestamp(now.date())
+    prices = prices.loc[prices.index <= today]
+    if now.time() < EARLIEST_SAME_DAY_READ:
+        prices = prices.loc[prices.index < today]
+    if nok:
+        fx = download_ecb_nok(prices.index.min(), prices.index.max())
+        prices.loc[:, nok] = prices[nok].div(fx.reindex(prices.index), axis=0)
+    return prices
+
+
+def align_screen_prices(
+    quotes: pd.DataFrame, tickers: list[str]
+) -> tuple[pd.DataFrame, list[str]]:
+    """Rank only instruments with a current mark and enough common observations."""
+    if quotes.empty or not quotes.index.is_unique or not quotes.columns.is_unique:
+        raise ValueError("Expected a non-empty price panel with unique dates and tickers")
+    panel = quotes.reindex(columns=tickers).sort_index().apply(pd.to_numeric)
+    panel = panel.where(np.isfinite(panel) & (panel > 0)).dropna(how="all")
+    if panel.empty:
+        raise ValueError("No valid closing prices in the research universe")
+    eligible = panel.columns[panel.iloc[-1].notna() & (panel.count() > D_12M)]
+    aligned = panel[eligible].dropna()
+    if len(eligible) == 0 or len(aligned) <= D_12M:
+        raise ValueError("Need at least 253 complete common closes for the ranking")
+    return aligned, sorted(set(tickers) - set(eligible))
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--watchlist", default=str(ROOT / "data" / "watchlist.csv"))
+    ap.add_argument("--watchlist", type=Path, default=DEFAULT_WATCHLIST)
     ap.add_argument("--analyst", default=str(ROOT / "data" / "analyst_inputs.csv"))
-    ap.add_argument("--prices", help="CSV of adjusted closes (date index, ticker columns)")
+    ap.add_argument("--prices", help="CSV of adjusted closes in EUR (date index, ticker columns)")
+    ap.add_argument("--as-of", help="Require a complete research cutoff on this YYYY-MM-DD session")
     ap.add_argument("--period", default="2y")
     ap.add_argument("--n", type=int, default=24, help="number of positions")
     ap.add_argument("--demo", action="store_true", help="use synthetic prices")
@@ -53,10 +89,26 @@ def main() -> None:
     args = ap.parse_args()
 
     wl = pd.read_csv(args.watchlist)
+    if args.watchlist.resolve() == DEFAULT_WATCHLIST:
+        holdings = pd.read_csv(ROOT / "data" / "positions_after_buys_2026-11-20.csv")
+        holdings = holdings.rename(columns={"ticker": "yahoo_ticker"})
+        wl = pd.concat([wl, holdings[["yahoo_ticker", "name", "sector"]]], ignore_index=True)
+        wl = wl.drop_duplicates("yahoo_ticker")
     sectors = dict(zip(wl.yahoo_ticker, wl.sector))
-    prices = load_prices(list(wl.yahoo_ticker), sectors, args).ffill()
-    tickers = [t for t in prices.columns if t in sectors]
-    prices = prices[tickers]
+    tickers = list(sectors)
+    quotes = load_prices(tickers, sectors, args)
+    if args.as_of:
+        cutoff = pd.to_datetime(args.as_of, format="%Y-%m-%d")
+        quotes = quotes.loc[quotes.index <= cutoff]
+    prices, excluded = align_screen_prices(quotes, tickers)
+    date = prices.index.max()
+    if args.as_of and date != cutoff:
+        raise ValueError(f"No aligned closing prices for {args.as_of}")
+    if len(prices.columns) < args.n:
+        raise ValueError(
+            f"{date.date()}: only {len(prices.columns)} aligned instruments for "
+            f"{args.n} requested positions. Check the closing panel or specify --as-of."
+        )
 
     manual = None
     p = Path(args.analyst)
@@ -67,6 +119,8 @@ def main() -> None:
     factors = price_factors(prices)
     table = composite_score(factors, manual)
     picks = select_universe(table["score"], sectors, n=args.n, min_sectors=10)
+    if len(picks) != args.n:
+        raise ValueError("The aligned universe cannot fill the requested portfolio under the sector limits")
 
     rets = m.simple_returns(prices[picks])
     cov = rets.cov() * m.TRADING_DAYS
@@ -77,7 +131,11 @@ def main() -> None:
     w = optimize_weights(alpha, cov, sector_map=sectors, betas=betas)
 
     snap = portfolio_snapshot(w, prices, sectors)
-    out = ["# Screen output", "", f"Weights used: {table['weights_used'].iloc[0]}", "",
+    basis = "Synthetic demonstration" if args.demo else "Adjusted prices in EUR"
+    out = ["# Screen output", "",
+           f"{basis} · {prices.index.max().date()} · {len(prices.columns)}/{len(tickers)} eligible · {len(prices)} common closes.",
+           f"Missing current marks or sufficient history: {', '.join(excluded) if excluded else 'none'}.",
+           f"Weights used: {table['weights_used'].iloc[0]}", "",
            "## Proposed portfolio", "", "| Ticker | Name | Sector | Weight | Score |", "|---|---|---|---|---|"]
     names = dict(zip(wl.yahoo_ticker, wl.name))
     for t, wt in w.sort_values(ascending=False).items():

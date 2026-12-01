@@ -22,14 +22,16 @@ I don't have final answers to these questions. The repository records what I've 
 
 ## What I've built so far
 
+[Repository map and publication status](docs/REPOSITORY_STATUS.md) · [Latest public close notebook](notebooks/05_latest_public_close.ipynb) · [Scripts and test commands](scripts/README.md)
+
 | Part of the project | What it does | Current stage |
 |---|---|---|
 | [Jupyter notebooks](notebooks/README.md) | Explore market data, factor screening, portfolio weights and risk measures | Early experiments; mostly historical November data |
 | [Python code](src/alpha/) | Calculate portfolio metrics, run simplified optimisation and compare scenarios | Working research prototype, not a production system |
 | [Tests](tests/) | Check calculations, inputs and reconciliation of portfolio records | Automated regression tests |
 | [Research notes](docs/README.md) | Explain assumptions, investment ideas and decisions | Updated as the game progresses |
-| [Portfolio snapshots](data/) | Record what NextWise showed at specific dates | Manual and user-confirmed, not a live brokerage feed |
-| [GitHub Actions](.github/workflows/) | Run tests and scheduled research checks on public price data | **New 23-name market watch scheduled**; old 21-name NextWise-relative NAV estimator stays paused |
+| [Data and snapshots](data/README.md) | Identify the active inputs and dated account records | The public closing report uses the 20 November quantity ledger |
+| [GitHub Actions](.github/workflows/) | Run tests and scheduled research checks on public price data | Market watch and candidate review run after the close. The historical account workflow is gated |
 
 ### Latest market close
 

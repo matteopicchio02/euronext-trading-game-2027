@@ -1,0 +1,5 @@
+# Dated candidate price reviews
+
+Start with the [latest review](latest.md) or its [structured output](latest.json). Each report records the market session, source and the research status defined in the [public review rules](../../data/price_review_levels_2026-11-20.json). A price threshold prompts a thesis review. The November reconciliation identifies Ahold as a held position.
+
+The [candidate workflow](../../.github/workflows/candidate_price_review.yml) runs after the close. A prior session or a lower-priority data source for the same day cannot replace a verified current report.

@@ -10,6 +10,7 @@ from alpha.screener import composite_score, price_factors, select_universe, zsco
 from alpha.sizing import shares_for_risk, weight_for_risk
 from alpha.synthetic import synthetic_prices
 from alpha.ucits import check_ucits
+from scripts.run_screen import align_screen_prices
 
 SECTORS = {f"T{i:02d}": f"S{i % 10}" for i in range(50)}
 
@@ -33,6 +34,22 @@ def test_score_bounds_and_selection_breadth(prices):
     assert len({SECTORS[t] for t in picks}) >= 9
     counts = pd.Series([SECTORS[t] for t in picks]).value_counts()
     assert counts.max() <= 3
+
+
+def test_screener_excludes_stale_assets_and_keeps_only_common_dates(prices):
+    quotes = prices.iloc[:, :3].copy()
+    ticker = quotes.columns[0]
+    quotes.loc[quotes.index[-1], ticker] = np.nan
+    missing_date = quotes.index[-10]
+    quotes.loc[missing_date, quotes.columns[1]] = np.nan
+    aligned, excluded = align_screen_prices(quotes, list(quotes.columns))
+    assert excluded == [ticker]
+    assert aligned.index[-1] == quotes.index[-1]
+    assert missing_date not in aligned.index
+    assert aligned.notna().all().all()
+
+    with pytest.raises(ValueError, match="253 complete common closes"):
+        align_screen_prices(quotes.tail(252), list(quotes.columns))
 
 
 def test_optimizer_respects_constraints(prices):

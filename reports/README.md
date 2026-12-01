@@ -1,0 +1,8 @@
+# Portfolio reports
+
+- [Latest completed market session](market_watch/latest.md) and [per-position CSV](market_watch/latest_positions.csv).
+- [Latest candidate price review](watchlist/latest.md), with dated prices and review status.
+- [NextWise account snapshots](snapshots/README.md), including the early financial observations and the reconciliation after the 20 November transactions.
+- [Archived 21-position monitoring](daily/README.md), [historical research](research/) and [backtesting](backtesting/SIMULATION_RESULTS.md).
+
+The live-data reports value the documented holdings using external market prices and a dated public cash assumption. Use the date in the report to determine which session it covers.

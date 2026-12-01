@@ -34,11 +34,11 @@ The source notebook and contemporary outputs report 59 securities, 1,046 aligned
 - A retrospective chronological holdout and rolling-window optimizer diagnostic were added on 18 November 2026 in `scripts/alpha_oos_validation.py`. The selected 21 holdings were known at the evaluation date, so this is NOT a fully independent OOS track record; historical membership reconstruction, transaction-cost validation, benchmark attribution and official score calibration remain unimplemented.
 
 ## 6. What each part of the repository represents
-This repository separates a **Python research prototype** (`src/alpha/`), **dated student notebooks** (the four notebooks), and **manually recorded virtual-account observations** from NextWise. Some trades are participant-confirmed without original execution receipts. Notebook simulations must not be presented as live performance or trading instructions.
+The [public market notebook](../../notebooks/05_latest_public_close.ipynb) uses the committed reports. The four historical research notebooks use dated inputs. The Python research package and manually recorded NextWise observations remain independently sourced. Some trades are participant-confirmed and their individual execution receipts remain unavailable.
 
 ## 7. Why dated snapshots matter (18 November 2026 example)
 
-`data/portfolio_actual_2026-11-18.csv` records a **valuation snapshot transcribed from 21 NextWise cards**, not actual trade confirmations or the full transaction ledger. The old 17-position portfolio studied in historical November 4 notebooks, the planned 26-name `portfolio_v1.csv` and the 21 current positions are different information sets.
+`data/portfolio_actual_2026-11-18.csv` records a valuation snapshot transcribed from 21 NextWise cards. The dated 17-position study, the 26-name draft, the 21-position observation and the later [23-position ledger](../../data/positions_after_buys_2026-11-20.csv) each have different reference dates and inputs.
 
 The complete EUR returns used for the November 18 diagnostics were exported from Google Colab and **are not committed** to the current repository. To reproduce, supply the return CSV to `scripts/alpha_oos_validation.py --returns <file.csv>`. Do not claim the OOS package is fully reproducible solely by cloning the GitHub repository.
 

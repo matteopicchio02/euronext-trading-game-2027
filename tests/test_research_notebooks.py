@@ -19,6 +19,7 @@ REQUIRED_NOTEBOOKS = [
     "02_factor_screening.ipynb",
     "03_portfolio_construction.ipynb",
     "04_risk_analytics.ipynb",
+    "05_latest_public_close.ipynb",
 ]
 
 

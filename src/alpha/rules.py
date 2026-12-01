@@ -69,7 +69,7 @@ def ranking_date_report(
     u = check_ucits(weights, etfs=etfs)
     checks.append(
         RuleCheck(
-            "UCITS 5/10/40 (scored)",
+            "Direct issuer 5/10/40 (research)",
             u.compliant,
             f"max {u.max_weight:.2%}, above-5% sum {u.sum_above_threshold:.2%}",
             "single <= 10%, above-5% sum <= 40%",

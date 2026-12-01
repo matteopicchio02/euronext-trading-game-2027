@@ -1,6 +1,8 @@
 # Project Alpha 2027 — Research-run register (18 November 2026)
 **Status:** completed historical analysis; **no NextWise order placed**. This report preserves the lineage of the 18 November research without confusing simulated and executed performance.
 
+The [public market notebook](../../notebooks/05_latest_public_close.ipynb) reads the [latest closing analysis](../market_watch/latest.md) for the later portfolio. The figures in this run remain on their original 18 November basis.
+
 ## Source information sets
 
 1. **Real virtual snapshot:** 21 current equities; NAV EUR 50,164.75; invested EUR 40,488.99; cash EUR 9,675.76; card P&L total EUR −10.46; as-of 18 November. Source: `data/portfolio_actual_2026-11-18.csv`, [audit](../AUDIT_2026-11-18.md). No actual fill history is available in the repository.

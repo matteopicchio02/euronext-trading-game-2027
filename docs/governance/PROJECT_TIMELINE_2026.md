@@ -11,13 +11,14 @@
 | 17 Nov 2026 | Addition of Klépierre reported in conversation; 21-name book subsequently observed | The **14-share** position appears in the next-day snapshot. Exact order fill, timing and execution price must be independently confirmed in NextWise |
 | 18 Nov 2026 | 21 individual equity cards and cash screenshot reconciled to **EUR 50,164.75 NAV** | 21 position values **EUR 40,488.99**, cash **EUR 9,675.76**, card P&L **EUR −10.46**, 1-cent rounding difference vs app aggregate |
 | 18 Nov 2026 | VaR/volatility/HHI/risk contributions, optimizer, OOS diagnostics, fundamental screening and five Euronext candidates | Hypothetical alternative portfolios tested. Retrospective selected-universe and historical-return limitations expressly documented |
-| 18 Nov 2026, committee close | **HOLD / NO TRADE** on all 21 positions; decision recorded in GitHub | **No new NextWise order executed through this research workflow.** The ordinary ranking is not visible until month-end |
-
+| 18 Nov 2026, committee close | **HOLD / NO TRADE** on all 21 positions | Decision recorded as of that date |
 | 20 Nov 2026, 09:54–09:55 | Full pre-trade 21-name NextWise snapshot reconciled | NAV EUR 49,519.84, cash EUR 9,675.76; screenshot-time prices not synchronized to market close |
 | 20 Nov 2026 | **Executed:** participant sells 30 DSY.PA at **EUR 22.75**, retains 60 | Gross EUR 682.50 exactly matches the observed account-cash increase to EUR 10,358.26; earlier EUR 22.68 was explicitly corrected |
 | 20 Nov 2026, 13:55 | NextWise intraday NAV EUR 49,316.53 | Cash EUR 10,358.26; Ahold and Unilever buy orders previously pending; only 21 names executed at this moment |
 | 20 Nov 2026, 18:05 | Participant confirms both **AD.AS 25-share** and **UNA.AS 20-share** BUY orders **executed** | NextWise shows NAV EUR 49,322.18, equities EUR 40,985.32, cash EUR 8,336.86; aggregate cash outflow EUR 2,021.40 vs proposed limit aggregate EUR 2,025.50. Exact individual buy fill prices not available, so no per-ticker allocation of EUR 4.10 savings |
 | 20 Nov 2026 | Project Alpha recognizes **23 holdings**, updates event and quantity ledgers | Earlier 21-holding marks archived, not overwritten; daily NAV estimator paused until synchronized post-fill 23-ticker values are reconciled; Ahold watchlist status changed from pending buy to held position |
+| 23 Nov 2026, 10:15 CET | [Published NextWise profile observation](../../reports/snapshots/NEXTWISE_PROFILE_2026-11-23_1015.md) | Profile includes portfolio value and performance. It omits quantities and cash. |
+| 1 Dec 2026 | [Verified Euronext close and ECB FX](../../reports/market_watch/2026-12-01.md), Aptimum methodology review and current repository reconciliation | Market reporting values the documented 23 positions with the historical public cash assumption. |
 
 ## What is not reconstructed
 

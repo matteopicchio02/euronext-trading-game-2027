@@ -2,9 +2,8 @@
 
 > MSc learning project using virtual money. This is a personal review of methods and decisions, not professional performance reporting or investment advice.
 
-1. **Numbers:** return, volatility, drawdown, HHI / effective N, sectors, diversification ratio, 5/10/40 (generate with `scripts/weekly_report.py`).
-2. **Risk scenario and why:** NEUTRAL / CAUTION / DEFENSE / ATTACK / LOCK_IN — these are my experimental labels, not official game statuses.
-3. **Decisions this week:** each with the memo link and the one-line reason.
-4. **What went wrong:** one mistake or near-miss, stated plainly.
-5. **What I'm learning:** a model assumption to question or test further; change code only after appropriate validation.
-6. **Next steps:** earnings dates, research tasks and any proposed (not automatically executed) virtual trades.
+1. **Evidence and period:** valuation date, preceding common session, quantity-ledger date, cash basis, price source and coverage. Start with the [market report](../../reports/market_watch/latest.md) and [dated account records](../../reports/snapshots/README.md).
+2. **Numbers:** return with local-price, FX and cash-flow attribution. Report the risk window, drawdown, HHI denominator, diversification ratio and 5/10/40 on both bases. For comparisons use like-for-like adjusted EUR series.
+3. **Decisions this week:** record the memo and the rationale. Identify whether the idea was proposed, held or executed, with the evidence date.
+4. **Validation issue:** record missing prices, model limits or reconciliation breaks.
+5. **Next review:** note earnings or other dated events and the conditions that would change the thesis.

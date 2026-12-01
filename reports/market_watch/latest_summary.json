@@ -2,7 +2,7 @@
   "status": "MARKET_DATA_ESTIMATE_NOT_NEXTWISE",
   "quote_date": "2026-12-01",
   "previous_quote_date": "2026-11-30",
-  "generated_at_rome": "2026-12-01T21:35:45+01:00",
+  "generated_at_rome": "2026-12-01T22:03:38+01:00",
   "positions_as_of": "2026-11-20",
   "holdings_count": 23,
   "share_quantities_frozen_after_user_report": true,
@@ -22,8 +22,8 @@
   "price_effect_previous_common_session_eur": 283.76175236850645,
   "fx_effect_previous_common_session_eur": 4.6204826831271175,
   "return_previous_common_session_pct": 0.5701741648305011,
-  "annualized_volatility_pct_model": 7.74778739683503,
-  "gaussian_var_1d_95_eur_model": 408.3521550705937,
+  "annualized_volatility_pct_model": 7.747787717176465,
+  "gaussian_var_1d_95_eur_model": 408.35217195439657,
   "hhi_equity_normalized_model": 0.04662190563547171,
   "hhi_nav_excluding_cash_model": 0.032591853654027295,
   "hhi_nav_including_cash_bucket_model": 0.059454245249224186,
@@ -39,65 +39,65 @@
     "sum_above_threshold": 0.3797653816070582,
     "violations": []
   },
-  "max_drawdown_fixed_weight_history_pct_model": -4.303827789110814,
+  "max_drawdown_fixed_weight_history_pct_model": -4.3038280327321266,
   "sector_attribution_model": {
     "Basic Materials": {
       "weight_nav_pct": 4.530464928708963,
-      "risk_contribution_pct": 5.8208457097804045,
+      "risk_contribution_pct": 5.820845727575679,
       "delta_one_session_eur": -2.880000000000109
     },
     "Consumer Discretionary": {
       "weight_nav_pct": 11.825805478420062,
-      "risk_contribution_pct": 15.88111682048489,
+      "risk_contribution_pct": 15.881116921649465,
       "delta_one_session_eur": 6.049999999999962
     },
     "Consumer Staples": {
       "weight_nav_pct": 8.930194976768433,
-      "risk_contribution_pct": 12.285542108278612,
+      "risk_contribution_pct": 12.285544630363058,
       "delta_one_session_eur": 1.6300000000000594
     },
     "Energy": {
       "weight_nav_pct": 14.480424616753515,
-      "risk_contribution_pct": 8.836358691428117,
+      "risk_contribution_pct": 8.836358025782262,
       "delta_one_session_eur": 118.67223505163402
     },
     "Financials": {
       "weight_nav_pct": 12.944247297221622,
-      "risk_contribution_pct": 14.536874842867226,
+      "risk_contribution_pct": 14.536876486054865,
       "delta_one_session_eur": 34.32000000000004
     },
     "Health Care": {
       "weight_nav_pct": 9.042921864835229,
-      "risk_contribution_pct": 17.687445272921856,
+      "risk_contribution_pct": 17.687442768341125,
       "delta_one_session_eur": 78.34999999999955
     },
     "Industrials": {
       "weight_nav_pct": 6.424567607063272,
-      "risk_contribution_pct": 5.4387409539029985,
+      "risk_contribution_pct": 5.438741396010503,
       "delta_one_session_eur": 15.059999999999917
     },
     "Real Estate": {
       "weight_nav_pct": 1.0530350597157143,
-      "risk_contribution_pct": 0.9138436177509769,
+      "risk_contribution_pct": 0.9138436407254295,
       "delta_one_session_eur": -0.5599999999999881
     },
     "Technology": {
       "weight_nav_pct": 6.194474217120163,
-      "risk_contribution_pct": 10.173851810427776,
+      "risk_contribution_pct": 10.1738501593826,
       "delta_one_session_eur": 22.20000000000006
     },
     "Telecommunications": {
       "weight_nav_pct": 3.958211815942386,
-      "risk_contribution_pct": 3.8700823723539224,
+      "risk_contribution_pct": 3.870082825740665,
       "delta_one_session_eur": -13.860000000000115
     },
     "Utilities": {
       "weight_nav_pct": 4.225901805247014,
-      "risk_contribution_pct": 4.555297799803232,
+      "risk_contribution_pct": 4.555297418374353,
       "delta_one_session_eur": 29.40000000000012
     }
   },
-  "diversification_ratio_model": 2.8553475961055677,
+  "diversification_ratio_model": 2.8553474751784464,
   "cash_weight_pct_model": 16.389750332203626,
   "equity_weight_pct_model": 83.61024966779638,
   "paris_listing_pct_nav_model": 40.08636161111993,

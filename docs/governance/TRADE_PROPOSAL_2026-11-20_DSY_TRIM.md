@@ -1,5 +1,5 @@
 # Project Alpha 2027 — Pre-trade proposal: partial trim of Dassault Systèmes
-**Decision date:** 20 November 2026. **Current post-decision status:** user confirms DSY sale **EXECUTED at EUR 22.75**, 30 shares under the agreed proposal; gross EUR 682.50 matches the NextWise cash increase. Earlier EUR 22.68 was explicitly corrected. Ahold buy remains **PENDING**. Broker receipt, order type and fees not independently available. **Virtual ETG portfolio.**
+**Decision date:** 20 November 2026. The participant confirmed the sale of **30 DSY shares at EUR 22.75**. Gross proceeds of EUR 682.50 match the NextWise cash increase. The corrected price replaces the initial EUR 22.68 report. Ahold was pending at that stage and was later reported executed with Unilever. [Post-trade reconciliation](../../reports/snapshots/EXECUTED_BUYS_2026-11-20_1805.md)
 
 ## Proposed order (participant must verify manually on NextWise)
 

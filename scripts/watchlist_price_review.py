@@ -18,6 +18,7 @@ import pandas as pd
 from scripts.market_close_sources import (
     EARLIEST_SAME_DAY_READ,
     VERIFIED_CLOSES,
+    advances_publication,
     load_verified_closes,
     with_verified_closes,
 )
@@ -173,11 +174,14 @@ def report_text(result: dict) -> str:
 
 
 def save(result: dict, output: Path) -> None:
+    index = output / "latest.json"
+    if not advances_publication(index, result["quote_date"], result["source"]):
+        return
     output.mkdir(parents=True, exist_ok=True)
     content = report_text(result)
     for name in [f"{result['quote_date']}.md", "latest.md"]:
         (output / name).write_text(content, encoding="utf-8")
-    (output / "latest.json").write_text(
+    index.write_text(
         json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8"
     )
 

@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Checkout private repository
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: true
@@ -40,7 +40,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as fp:
               fp.write(f"ready={ready}\n")
           if ready == "false":
-              print("SAFE HOLD — stale historical anchor after reported executed DSY trade.")
+              print("Historical account monitor paused pending reconciliation.")
               print(state["reason"])
               print("No NAV/risk report generated until a post-trade screenshot is reconciled.")
           else:
@@ -89,5 +89,6 @@ jobs:
             echo "No changed report; nothing to commit."
           else
             git commit -m "report: indicative market close portfolio monitor"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi

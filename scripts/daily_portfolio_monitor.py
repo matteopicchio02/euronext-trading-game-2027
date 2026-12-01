@@ -64,7 +64,7 @@ def read_inputs(config_path: Path) -> tuple[dict, pd.DataFrame]:
 
 
 def download_yahoo(
-    tickers: list[str], *, include_fx: bool = True
+    tickers: list[str], *, include_fx: bool = True, period: str = "2y"
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return raw Close and Adj Close (raw closes for marks, adjusted for risk)."""
     try:
@@ -75,7 +75,7 @@ def download_yahoo(
         [FX_TICKER] if include_fx and any(t.endswith(".OL") for t in tickers) else []
     )
     frame = yf.download(
-        tickers=symbols, period="2y", interval="1d",
+        tickers=symbols, period=period, interval="1d",
         auto_adjust=False, progress=False, threads=False,
         group_by="column", multi_level_index=True,
         ignore_tz=True, timeout=30,

@@ -48,5 +48,6 @@ jobs:
             echo "No changes"
           else
             git commit -m "report: candidate prices checked; review-only thresholds"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi

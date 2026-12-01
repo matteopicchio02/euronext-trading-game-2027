@@ -25,6 +25,7 @@ from scripts.daily_portfolio_monitor import (
 from scripts.market_close_sources import (
     EARLIEST_SAME_DAY_READ,
     VERIFIED_CLOSES,
+    advances_publication,
     download_ecb_nok,
     load_verified_closes,
     with_verified_closes,
@@ -294,8 +295,11 @@ def analyze_quotes(
 
 
 def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) -> None:
-    output_dir.mkdir(parents=True, exist_ok=True)
     date = summary["quote_date"]
+    index = output_dir / "latest_summary.json"
+    if not advances_publication(index, date, summary["close_source"]):
+        return
+    output_dir.mkdir(parents=True, exist_ok=True)
     best = positions.sort_values("delta_one_session_eur", ascending=False).head(5)
     worst = positions.sort_values("delta_one_session_eur", ascending=True).head(5)
     lines = [
@@ -385,7 +389,7 @@ def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) 
     (output_dir / "latest.md").write_text(report, encoding="utf-8")
     positions.to_csv(output_dir / f"positions_{date}.csv", index=False, float_format="%.8f")
     positions.to_csv(output_dir / "latest_positions.csv", index=False, float_format="%.8f")
-    (output_dir / "latest_summary.json").write_text(
+    index.write_text(
         json.dumps(summary, indent=2, allow_nan=False, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )

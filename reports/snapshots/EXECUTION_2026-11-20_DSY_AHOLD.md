@@ -1,6 +1,6 @@
 # Project Alpha — Trade-state reconciliation, 20 November 2026
 **As reported by participant in conversation (no NextWise API or direct order-receipt capture).**
-**State updated: DSY sale user-confirmed executed; AD buy user-confirmed still pending.**
+**Interim state on 20 November:** DSY sale reported executed and Ahold buy reported pending. The [18:05 reconciliation](EXECUTED_BUYS_2026-11-20_1805.md) records the later confirmation for Ahold and Unilever.
 
 ## Execution and pending order
 

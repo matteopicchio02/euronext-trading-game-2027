@@ -1,5 +1,7 @@
-# Project Alpha 2027 — pre-trade proposal: Unilever new position (NOT submitted)
+# Project Alpha 2027 — Historical Unilever trade proposal
 **As-of:** 20 November 2026, ~15:12 Europe/Rome. **Status:** PROPOSED, NOT EXECUTED. Euronext Trading Game virtual account, user places any orders personally on NextWise.
+
+The participant reported execution at 18:05 CET. The [post-trade reconciliation](../../reports/snapshots/EXECUTED_BUYS_2026-11-20_1805.md) records the current quantity basis. The terms below describe the earlier proposed order.
 
 ## Proposed LIMIT ticket, cash-funded
 

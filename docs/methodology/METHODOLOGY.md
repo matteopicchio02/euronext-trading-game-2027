@@ -66,3 +66,7 @@ Two separate price pipelines previously yielded annualized volatility estimates 
 The rolling OOS script `scripts/alpha_oos_validation.py` uses EUR daily returns exported separately from Colab. Although the optimizer in each historical fold uses only preceding observations, selecting the portfolio's 21 constituents **with knowledge of the evaluation date creates selection/survivorship bias**. Its constant-weight daily-rebalanced returns are hypothetical, not real NextWise track record or validated alpha forecasts.
 
 The 10/4/15 guidelines, HHI and UCITS proxies, and the 35% Paris-listing concentration monitor are **not guaranteed official Euronext scoring conditions**; see [Rules and uncertainty](../governance/RULES_VERIFIED.md).
+
+## 8. Reproducing the latest public close
+
+The [closing report](../../reports/market_watch/latest.md) takes its quantities from the dated ledger. The [current notebook](../../notebooks/05_latest_public_close.ipynb) reconciles the committed closing marks, public cash assumption and price/FX attribution without a data download. Risk estimates use aligned adjusted returns and are reported with their window. The [Aptimum comparison](../governance/RULES_VERIFIED.md#conventions-reproduced-from-aptimum-risk-reports) explains why HHI on invested weights, 5/10/40 on NAV weights, and the research model's volatility answer different questions.

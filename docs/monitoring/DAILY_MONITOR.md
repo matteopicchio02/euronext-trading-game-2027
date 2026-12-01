@@ -87,7 +87,7 @@ This monitor **does not discover transactions**. If a share quantity, holding or
 - No NextWise login, password, cookie, token or unapproved private API endpoint is used.
 - GitHub Actions `contents: write` is used to commit generated reports, not brokerage commands. No NextWise execution code exists.
 - The workflow uses Yahoo Finance research quotations and does not constitute an exchange-licensed market data feed.
-- The official NextWise ranking updates at month-end; this monitor **does not estimate the user's ranking**.
+- Use the period and date displayed by NextWise when interpreting a ranking. This archived monitor reports model values from market prices.
 
 ## Troubleshooting
 

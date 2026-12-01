@@ -1,6 +1,7 @@
 """Dated cash-market prices and the ECB reference rate used by the monitors."""
 
 from datetime import time
+import json
 from pathlib import Path
 
 import numpy as np
@@ -49,3 +50,14 @@ def download_ecb_nok(start: pd.Timestamp, end: pd.Timestamp) -> pd.Series:
     if not np.isfinite(series).all() or (series <= 0).any():
         raise ValueError("Invalid value in ECB EUR/NOK reference series")
     return series
+
+
+def advances_publication(index_path: Path, date: str, source: str) -> bool:
+    """Keep the published session and its verified source from regressing."""
+    if not index_path.exists():
+        return True
+    latest = json.loads(index_path.read_text(encoding="utf-8"))
+    if date != latest["quote_date"]:
+        return date > latest["quote_date"]
+    previous_source = latest.get("close_source", latest.get("source"))
+    return previous_source != "Euronext verified cash close" or source == previous_source

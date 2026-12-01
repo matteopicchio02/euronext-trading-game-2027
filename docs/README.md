@@ -8,6 +8,7 @@ Some documents use formal finance terms such as *investment memo*, *policy* or *
 
 | If you want to understand… | Read |
 |---|---|
+| Which folders are current and which contain dated studies | [Repository status](REPOSITORY_STATUS.md) |
 | Why I started this project and what works | [Main README](../README.md) |
 | The quantitative methods | [Methodology](methodology/METHODOLOGY.md) |
 | What can and cannot be reproduced | [Research design and limitations](methodology/RESEARCH_DESIGN.md) |
@@ -29,7 +30,7 @@ Older reports sometimes sound like an institutional investment committee because
 
 ## 2. Python, notebooks and validation
 
-- [Four exploratory notebooks](../notebooks/README.md) — market data, factor screening, portfolio construction and risk.
+- [Notebooks](../notebooks/README.md) for historical research and the [current public market view](../notebooks/05_latest_public_close.ipynb).
 - [Risk and backtesting methodology](methodology/METHODOLOGY.md).
 - [Research-design limitations](methodology/RESEARCH_DESIGN.md), including missing input panels and selection bias.
 - [18 November model audit](../reports/AUDIT_2026-11-18.md) and [historical simulations](../reports/backtesting/SIMULATION_RESULTS.md).

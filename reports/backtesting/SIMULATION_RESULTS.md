@@ -4,6 +4,8 @@
 
 Generated with `python scripts/run_simulation.py --worlds 200 --field 400 --rho 0.2 --seed 7` (about 4-5 minutes on 2 CPU cores).
 
+For the currently documented portfolio, see the [market-price study](../market_watch/latest.md). Its fixed-weight drawdown uses observed prices and has a different interpretation from the simulated tournament statistics below.
+
 Reading guide: *percentile* = share of the 400 simulated competitors our score beats; *top5* = probability of finishing in the top 5% of the simulated field.
 Prices are synthetic, the competitor mix is an assumption (25% concentrated, 40% typical, 20% diversified, 15% ETF-heavy, none skilled), and criterion weights are random unless a scenario is named.
 Differences between designs D, E, F, G are within simulation noise. Sampling resolution of the scenario columns is 0.5 percentage points.

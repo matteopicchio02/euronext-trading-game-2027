@@ -1,5 +1,7 @@
-# Project Alpha 2027 — Trade proposal, NOT placed
+# Project Alpha 2027 — Historical Ahold trade proposal
 **Date:** 20 November 2026 (Italy). **Status:** PROPOSED — user must inspect and submit any order personally on NextWise. **No NextWise order sent by ChatGPT.**
+
+At 18:05 CET the participant reported the Ahold and Unilever purchases executed. The table below captures the original proposal terms. The [post-trade reconciliation](../../reports/snapshots/EXECUTED_BUYS_2026-11-20_1805.md) records both holdings and the combined cash debit.
 
 ## Proposed small initial position
 
