@@ -2,7 +2,7 @@
   "status": "MARKET_DATA_ESTIMATE_NOT_NEXTWISE",
   "quote_date": "2026-12-01",
   "previous_quote_date": "2026-11-30",
-  "generated_at_rome": "2026-12-01T10:58:42+01:00",
+  "generated_at_rome": "2026-12-01T21:35:45+01:00",
   "positions_as_of": "2026-11-20",
   "holdings_count": 23,
   "share_quantities_frozen_after_user_report": true,
@@ -10,21 +10,103 @@
   "last_observed_nextwise_date": "2026-11-20",
   "last_observed_nextwise_cash_eur": 8336.86,
   "assumed_cash_eur": 8336.86,
-  "yahoo_direct_equity_eur": 42504.87352584212,
-  "yahoo_direct_nav_eur": 50841.73352584212,
-  "yahoo_to_nextwise_anchor_gap_eur": 1.7236569135056925,
-  "indicative_nav_from_dated_nextwise_anchor_eur": 50840.00986892862,
-  "indicative_change_since_anchor_eur": 1517.8298689286166,
-  "indicative_change_previous_common_session_eur": 265.2521323453672,
-  "annualized_volatility_pct_model": 7.742985231888907,
-  "gaussian_var_1d_95_eur_model": 407.9019367663385,
-  "hhi_equity_normalized_model": 0.04659378390596478,
-  "diversification_ratio_model": 2.850257902850204,
-  "cash_weight_pct_model": 16.39767061790388,
-  "equity_weight_pct_model": 83.60232938209612,
-  "paris_listing_pct_nav_model": 40.022927316889785,
-  "fx_nok_per_eur": 10.695469856262207,
+  "cash_assumption_date": "2026-11-20",
+  "direct_equity_eur": 42529.44260388535,
+  "direct_nav_eur": 50866.30260388535,
+  "yahoo_direct_equity_eur": 42529.44260388535,
+  "yahoo_direct_nav_eur": 50866.30260388535,
+  "yahoo_to_nextwise_anchor_gap_eur": 1.3523952893956448,
+  "indicative_nav_from_dated_nextwise_anchor_eur": 50864.95020859595,
+  "indicative_change_since_anchor_eur": 1542.7702085959484,
+  "indicative_change_previous_common_session_eur": 288.38223505163353,
+  "price_effect_previous_common_session_eur": 283.76175236850645,
+  "fx_effect_previous_common_session_eur": 4.6204826831271175,
+  "return_previous_common_session_pct": 0.5701741648305011,
+  "annualized_volatility_pct_model": 7.74778739683503,
+  "gaussian_var_1d_95_eur_model": 408.3521550705937,
+  "hhi_equity_normalized_model": 0.04662190563547171,
+  "hhi_nav_excluding_cash_model": 0.032591853654027295,
+  "hhi_nav_including_cash_bucket_model": 0.059454245249224186,
+  "ucits_direct_issuers_nav_model": {
+    "compliant": true,
+    "max_weight": 0.049364704558027,
+    "sum_above_threshold": 0.0,
+    "violations": []
+  },
+  "ucits_direct_issuers_equity_model": {
+    "compliant": true,
+    "max_weight": 0.05904145096344628,
+    "sum_above_threshold": 0.3797653816070582,
+    "violations": []
+  },
+  "max_drawdown_fixed_weight_history_pct_model": -4.303827789110814,
+  "sector_attribution_model": {
+    "Basic Materials": {
+      "weight_nav_pct": 4.530464928708963,
+      "risk_contribution_pct": 5.8208457097804045,
+      "delta_one_session_eur": -2.880000000000109
+    },
+    "Consumer Discretionary": {
+      "weight_nav_pct": 11.825805478420062,
+      "risk_contribution_pct": 15.88111682048489,
+      "delta_one_session_eur": 6.049999999999962
+    },
+    "Consumer Staples": {
+      "weight_nav_pct": 8.930194976768433,
+      "risk_contribution_pct": 12.285542108278612,
+      "delta_one_session_eur": 1.6300000000000594
+    },
+    "Energy": {
+      "weight_nav_pct": 14.480424616753515,
+      "risk_contribution_pct": 8.836358691428117,
+      "delta_one_session_eur": 118.67223505163402
+    },
+    "Financials": {
+      "weight_nav_pct": 12.944247297221622,
+      "risk_contribution_pct": 14.536874842867226,
+      "delta_one_session_eur": 34.32000000000004
+    },
+    "Health Care": {
+      "weight_nav_pct": 9.042921864835229,
+      "risk_contribution_pct": 17.687445272921856,
+      "delta_one_session_eur": 78.34999999999955
+    },
+    "Industrials": {
+      "weight_nav_pct": 6.424567607063272,
+      "risk_contribution_pct": 5.4387409539029985,
+      "delta_one_session_eur": 15.059999999999917
+    },
+    "Real Estate": {
+      "weight_nav_pct": 1.0530350597157143,
+      "risk_contribution_pct": 0.9138436177509769,
+      "delta_one_session_eur": -0.5599999999999881
+    },
+    "Technology": {
+      "weight_nav_pct": 6.194474217120163,
+      "risk_contribution_pct": 10.173851810427776,
+      "delta_one_session_eur": 22.20000000000006
+    },
+    "Telecommunications": {
+      "weight_nav_pct": 3.958211815942386,
+      "risk_contribution_pct": 3.8700823723539224,
+      "delta_one_session_eur": -13.860000000000115
+    },
+    "Utilities": {
+      "weight_nav_pct": 4.225901805247014,
+      "risk_contribution_pct": 4.555297799803232,
+      "delta_one_session_eur": 29.40000000000012
+    }
+  },
+  "diversification_ratio_model": 2.8553475961055677,
+  "cash_weight_pct_model": 16.389750332203626,
+  "equity_weight_pct_model": 83.61024966779638,
+  "paris_listing_pct_nav_model": 40.08636161111993,
+  "fx_nok_per_eur": 10.6863,
+  "fx_source": "ECB EUR/NOK reference rate",
+  "close_source": "Euronext verified cash close",
+  "previous_close_source": "Euronext verified cash close",
   "risk_history_sessions": 252,
-  "data_provider": "Yahoo Finance via yfinance; adjusted close for historical risk",
+  "risk_history_start": "2025-11-27",
+  "data_provider": "Euronext verified cash close; ECB EUR/NOK reference rate; Yahoo Finance adjusted history for risk",
   "valuation_caveat": "External, delayed quotes; cash/quantities assumed unchanged since Nov 20. Not official NAV, broker P&L or an executable quote. FX/dividends/fees may differ."
 }

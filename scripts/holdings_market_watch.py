@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, time
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -22,10 +22,16 @@ from scripts.daily_portfolio_monitor import (
     TRADING_DAYS,
     download_yahoo,
 )
+from scripts.market_close_sources import (
+    EARLIEST_SAME_DAY_READ,
+    VERIFIED_CLOSES,
+    download_ecb_nok,
+    load_verified_closes,
+    with_verified_closes,
+)
+from alpha.ucits import check_ucits
 
 ROME = ZoneInfo("Europe/Rome")
-# Allow the cash-market closing auctions and the usual quote delay to pass.
-EARLIEST_SAME_DAY_READ = time(18, 0)
 SUPPORTED_EUR_SUFFIXES = (".PA", ".AS", ".MI", ".LS", ".BR")
 
 
@@ -52,6 +58,10 @@ def read_watch_inputs(config_path: Path) -> tuple[dict, pd.DataFrame]:
     if p[list(columns)].isnull().any().any():
         raise ValueError("Missing ticker/sector/name/quantity")
     p["quantity"] = pd.to_numeric(p[qty_field], errors="raise")
+    for ticker, sector in config.get("sector_overrides", {}).items():
+        if ticker not in set(p.ticker) or not isinstance(sector, str) or not sector.strip():
+            raise ValueError(f"Invalid sector override for {ticker}")
+        p.loc[p.ticker.eq(ticker), "sector"] = sector
     if (p.quantity <= 0).any() or not np.isfinite(p.quantity).all():
         raise ValueError("Missing or non-positive share quantity")
     if not all(float(x).is_integer() for x in p.quantity):
@@ -93,6 +103,8 @@ def analyze_quotes(
     asof: datetime,
     *,
     require_today: bool = True,
+    verified_closes: pd.DataFrame | None = None,
+    fx_source: str = "Yahoo Finance EUR/NOK",
 ) -> tuple[dict, pd.DataFrame]:
     """Calculate from externally sourced prices. No network access, easily tested."""
     tickers = holdings.ticker.tolist()
@@ -106,6 +118,17 @@ def analyze_quotes(
             raise ValueError(f"Malformed {name} trading-day index")
     if not raw.index.equals(adjusted.index):
         raise ValueError("Yahoo raw and adjusted date indices disagree")
+    verified_dates = pd.DatetimeIndex([])
+    if verified_closes is not None:
+        verified_dates = verified_closes.index[verified_closes.index >= raw.index.min()]
+        factors = adjusted[symbols].div(raw[symbols])
+        raw = with_verified_closes(raw, verified_closes, symbols)
+        adjusted = adjusted.reindex(raw.index).copy()
+        # Archived overrides are verified sessions without an intervening split or ex-date.
+        factors = factors.reindex(raw.index).ffill().loc[verified_dates, symbols]
+        if not np.isfinite(factors).all().all() or (factors <= 0).any().any():
+            raise ValueError("Missing historical adjustment factor for verified close")
+        adjusted.loc[verified_dates, symbols] = raw.loc[verified_dates, symbols] * factors
     local_asof = asof.astimezone(ROME)
     if local_asof.time() < EARLIEST_SAME_DAY_READ:
         if require_today:
@@ -156,9 +179,15 @@ def analyze_quotes(
     marks["delta_since_anchor_eur"] = marks.quantity * (
         np.asarray(eur_quotes) - np.asarray(eur_base)
     )
-    marks["delta_one_session_eur"] = marks.quantity * (
-        np.asarray(eur_quotes) - np.asarray(eur_yesterday)
+    fx_today, fx_previous = float(prices[FX_TICKER]), float(yesterday[FX_TICKER])
+    in_nok = marks.currency.eq("NOK")
+    marks["price_effect_one_session_eur"] = marks.quantity * (
+        marks.close_local - [float(yesterday[t]) for t in tickers]
+    ) / np.where(in_nok, fx_previous, 1)
+    marks["fx_effect_one_session_eur"] = np.where(
+        in_nok, marks.quantity * marks.close_local * (1 / fx_today - 1 / fx_previous), 0
     )
+    marks["delta_one_session_eur"] = marks.price_effect_one_session_eur + marks.fx_effect_one_session_eur
     marks["daily_return_pct"] = (
         np.asarray(eur_quotes) / np.asarray(eur_yesterday) - 1
     ) * 100
@@ -203,7 +232,16 @@ def analyze_quotes(
     eq_w = marks.value_eur_yahoo.to_numpy() / quote_equity
     marks["yahoo_weight_nav_pct"] = w * 100
     marks["risk_contribution_pct"] = (w * (cov @ w) / risk_variance) * 100
-    marks["source"] = "Yahoo Finance daily Close (not NextWise)"
+    marks["market_value_eur"] = marks.value_eur_yahoo
+    marks["weight_nav_pct"] = w * 100
+    marks["weight_equity_pct"] = eq_w * 100
+    close_source = "Euronext verified cash close" if last in verified_dates else "Yahoo Finance daily Close"
+    prior_source = "Euronext verified cash close" if previous in verified_dates else "Yahoo Finance daily Close"
+    marks["source"] = close_source
+    nav_check = check_ucits(pd.Series(w, index=marks.ticker))
+    equity_check = check_ucits(pd.Series(eq_w, index=marks.ticker))
+    path = np.r_[1.0, np.cumprod(1 + returns.to_numpy() @ w)]
+    sector_totals = marks.groupby("sector")[["weight_nav_pct", "risk_contribution_pct", "delta_one_session_eur"]].sum()
     summary = {
         "status": "MARKET_DATA_ESTIMATE_NOT_NEXTWISE",
         "quote_date": last.date().isoformat(),
@@ -216,22 +254,40 @@ def analyze_quotes(
         "last_observed_nextwise_date": config["price_anchor_date"],
         "last_observed_nextwise_cash_eur": cash,
         "assumed_cash_eur": cash,
+        "cash_assumption_date": config["price_anchor_date"],
+        "direct_equity_eur": quote_equity,
+        "direct_nav_eur": direct_nav,
         "yahoo_direct_equity_eur": quote_equity,
         "yahoo_direct_nav_eur": direct_nav,
         "yahoo_to_nextwise_anchor_gap_eur": baseline_gap,
         "indicative_nav_from_dated_nextwise_anchor_eur": estimate,
         "indicative_change_since_anchor_eur": change_anchor,
         "indicative_change_previous_common_session_eur": float(marks.delta_one_session_eur.sum()),
+        "price_effect_previous_common_session_eur": float(marks.price_effect_one_session_eur.sum()),
+        "fx_effect_previous_common_session_eur": float(marks.fx_effect_one_session_eur.sum()),
+        "return_previous_common_session_pct": float(
+            marks.delta_one_session_eur.sum() / (cash + marks.quantity @ np.asarray(eur_yesterday)) * 100
+        ),
         "annualized_volatility_pct_model": vol * 100,
         "gaussian_var_1d_95_eur_model": 1.64485362695 * vol / np.sqrt(TRADING_DAYS) * direct_nav,
         "hhi_equity_normalized_model": float(np.sum(eq_w ** 2)),
+        "hhi_nav_excluding_cash_model": float(w @ w),
+        "hhi_nav_including_cash_bucket_model": float(w @ w + (cash / direct_nav) ** 2),
+        "ucits_direct_issuers_nav_model": vars(nav_check),
+        "ucits_direct_issuers_equity_model": vars(equity_check),
+        "max_drawdown_fixed_weight_history_pct_model": float((path / np.maximum.accumulate(path) - 1).min() * 100),
+        "sector_attribution_model": sector_totals.to_dict(orient="index"),
         "diversification_ratio_model": float((w @ np.sqrt(np.diag(cov))) / vol),
         "cash_weight_pct_model": float(cash / direct_nav * 100),
         "equity_weight_pct_model": float(quote_equity / direct_nav * 100),
         "paris_listing_pct_nav_model": float(np.sum(w[marks.ticker.str.endswith(".PA")]) * 100),
         "fx_nok_per_eur": float(prices[FX_TICKER]),
+        "fx_source": fx_source,
+        "close_source": close_source,
+        "previous_close_source": prior_source,
         "risk_history_sessions": len(returns),
-        "data_provider": "Yahoo Finance via yfinance; adjusted close for historical risk",
+        "risk_history_start": adjusted_eur.index[-len(returns)-1].date().isoformat(),
+        "data_provider": f"{close_source}; {fx_source}; Yahoo Finance adjusted history for risk",
         "valuation_caveat": "External, delayed quotes; cash/quantities assumed unchanged since Nov 20. Not official NAV, broker P&L or an executable quote. FX/dividends/fees may differ.",
     }
     return summary, marks
@@ -245,29 +301,32 @@ def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) 
     lines = [
         f"# Project Alpha — market price study ({date})",
         "",
-        "> **Student research estimate — NOT NextWise.** Public Yahoo daily prices,",
+        f"> **Student research estimate — NOT NextWise.** {summary['close_source']}.",
         f"> {summary['holdings_count']} quantities frozen as of {summary['positions_as_of']};",
-        "> cash held constant. Not a brokerage account feed or automated order system.",
+        f"> cash held at the public {summary['cash_assumption_date']} baseline.",
         "",
         "## Indicative portfolio measures",
         "",
-        f"- Latest official **dated** NextWise NAV anchor: EUR {summary['last_observed_nextwise_nav_eur']:,.2f}.",
+        f"- Historical NextWise NAV anchor ({summary['last_observed_nextwise_date']}): EUR {summary['last_observed_nextwise_nav_eur']:,.2f}.",
         f"- **Indicative** NAV based on price differences since anchor: EUR {summary['indicative_nav_from_dated_nextwise_anchor_eur']:,.2f}.",
         f"- Indicative price effect since the anchor: EUR {summary['indicative_change_since_anchor_eur']:+,.2f}.",
-        f"- Price effect over the latest common trading session: EUR {summary['indicative_change_previous_common_session_eur']:+,.2f}.",
+        f"- Move from {summary['previous_quote_date']} ({summary['previous_close_source']}): EUR {summary['indicative_change_previous_common_session_eur']:+,.2f} ({summary['return_previous_common_session_pct']:+.3f}%).",
+        f"- Local prices: EUR {summary['price_effect_previous_common_session_eur']:+,.2f}. Exchange-rate effect: EUR {summary['fx_effect_previous_common_session_eur']:+,.2f}.",
         f"- Frozen assumed cash: EUR {summary['assumed_cash_eur']:,.2f}.",
-        f"- Yahoo direct NAV cross-check: EUR {summary['yahoo_direct_nav_eur']:,.2f}.",
-        f"- Baseline Yahoo-versus-NextWise difference: EUR {summary['yahoo_to_nextwise_anchor_gap_eur']:+,.2f}.",
+        f"- Direct external equity value: EUR {summary['direct_equity_eur']:,.2f}.",
+        f"- External marks plus assumed cash: EUR {summary['direct_nav_eur']:,.2f}.",
         "",
         "## Historical risk analysis — model outputs only",
         "",
         f"- Annualized volatility: {summary['annualized_volatility_pct_model']:.2f}%.",
         f"- Parametric 1-day 95% VaR: EUR {summary['gaussian_var_1d_95_eur_model']:,.2f}.",
-        f"- HHI (normalized equity weights): {summary['hhi_equity_normalized_model']:.5f}.",
+        f"- Drawdown at fixed current weights: {summary['max_drawdown_fixed_weight_history_pct_model']:.2f}%.",
+        f"- Risk window: {summary['risk_history_sessions']} common returns from prices dated {summary['risk_history_start']} through {date}.",
+        f"- HHI on equity weights: {summary['hhi_equity_normalized_model']:.5f}. HHI on NAV weights with a separate cash bucket: {summary['hhi_nav_including_cash_bucket_model']:.5f}.",
         f"- Diversification ratio: {summary['diversification_ratio_model']:.3f}.",
-        f"- Equity / cash on Yahoo mark basis: {summary['equity_weight_pct_model']:.2f}% / {summary['cash_weight_pct_model']:.2f}%.",
+        f"- Equity / assumed cash: {summary['equity_weight_pct_model']:.2f}% / {summary['cash_weight_pct_model']:.2f}%.",
         f"- Paris listed share of model NAV: {summary['paris_listing_pct_nav_model']:.2f}% (internal monitor only).",
-        f"- EUR/NOK: {summary['fx_nok_per_eur']:.4f} NOK per EUR.",
+        f"- EUR/NOK: {summary['fx_nok_per_eur']:.4f} NOK per EUR ({summary['fx_source']}).",
         "",
         "## Biggest one-session contributions — not trades",
         "",
@@ -280,15 +339,35 @@ def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) 
     for _, row in worst.iterrows():
         lines.append(f"| {row.ticker} | {row.delta_one_session_eur:+.2f} |")
     lines += [
-        "", "## All holdings — external Yahoo marks", "",
-        "| Ticker | Qty | Currency | Yahoo mark EUR | Day change EUR | Weight % |",
+        "", "## Concentration and sector attribution", "",
+        "| Basis | Largest weight | Sum of weights strictly above 5% | Direct issuer 5/10/40 |",
+        "|---|---:|---:|---|",
+    ]
+    for label, key in [("Securities + cash", "nav"), ("Securities only", "equity")]:
+        check = summary[f"ucits_direct_issuers_{key}_model"]
+        outcome = "Within limits" if check["compliant"] else "Above limits"
+        lines.append(f"| {label} | {check['max_weight']:.2%} | {check['sum_above_threshold']:.2%} | {outcome} |")
+    lines += [
+        "", "Each holding represents a distinct issuer in this equity ledger. The two bases are research checks.",
+        "", "| Sector | NAV weight | Risk contribution | Day move EUR |", "|---|---:|---:|---:|",
+    ]
+    for sector, stats in sorted(
+        summary["sector_attribution_model"].items(), key=lambda item: -item[1]["weight_nav_pct"]
+    ):
+        lines.append(
+            f"| {sector} | {stats['weight_nav_pct']:.2f}% | "
+            f"{stats['risk_contribution_pct']:.2f}% | {stats['delta_one_session_eur']:+.2f} |"
+        )
+    lines += [
+        "", "## All holdings", "",
+        "| Ticker | Qty | Currency | Market value EUR | Day change EUR | NAV weight |",
         "|---|---:|---|---:|---:|---:|",
     ]
     for _, row in positions.iterrows():
         lines.append(
             f"| {row.ticker} | {int(row.quantity)} | {row.currency} | "
-            f"{row.value_eur_yahoo:,.2f} | {row.delta_one_session_eur:+,.2f} | "
-            f"{row.yahoo_weight_nav_pct:.2f} |"
+            f"{row.market_value_eur:,.2f} | {row.delta_one_session_eur:+,.2f} | "
+            f"{row.weight_nav_pct:.2f}% |"
         )
     lines += [
         "", "## Limitations and next research tasks", "",
@@ -324,12 +403,18 @@ def main() -> None:
         "--allow-stale", action="store_true",
         help="Diagnostic only: label the actual previous quote date, never as live.",
     )
+    parser.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
     args = parser.parse_args()
     config, positions = read_watch_inputs(args.config)
-    raw, adjusted = download_yahoo(positions.ticker.tolist())
+    raw, adjusted = download_yahoo(positions.ticker.tolist(), include_fx=False)
+    asof = datetime.now(ROME)
+    fx = download_ecb_nok(raw.index.min(), pd.Timestamp(asof.date()))
+    raw[FX_TICKER] = adjusted[FX_TICKER] = fx.reindex(raw.index)
     result, marks = analyze_quotes(
-        config, positions, raw, adjusted, datetime.now(ROME),
+        config, positions, raw, adjusted, asof,
         require_today=not args.allow_stale,
+        verified_closes=load_verified_closes(args.verified_closes),
+        fx_source="ECB EUR/NOK reference rate",
     )
     save_watch_report(result, marks, args.output_dir)
     print(

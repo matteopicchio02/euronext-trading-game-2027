@@ -45,6 +45,24 @@ def test_stale_quote_rejected():
         review_prices(config,closes,datetime(2026,11,20,22,tzinfo=ROME))
 
 
+def test_verified_closes_take_precedence_after_the_cutoff():
+    config, closes = sample()
+    verified = pd.DataFrame(
+        {"AD.AS": [34.10], "INGA.AS": [27.85]}, index=pd.to_datetime(["2026-11-19"])
+    )
+    with pytest.raises(ValueError, match="before 18:00 Europe/Rome"):
+        review_prices(
+            config, closes, datetime(2026, 11, 19, 17, tzinfo=ROME),
+            verified_closes=verified,
+        )
+    result = review_prices(
+        config, closes, datetime(2026, 11, 19, 20, tzinfo=ROME),
+        verified_closes=verified,
+    )
+    assert result["source"] == "Euronext verified cash close"
+    assert result["entries"][1]["close_eur"] == 27.85
+
+
 def test_missing_symbol_rejected():
     config,closes=sample()
     with pytest.raises(ValueError,match="Missing review ticker"):

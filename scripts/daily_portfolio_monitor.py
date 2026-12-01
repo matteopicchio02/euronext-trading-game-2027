@@ -63,13 +63,17 @@ def read_inputs(config_path: Path) -> tuple[dict, pd.DataFrame]:
     return config, positions
 
 
-def download_yahoo(tickers: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+def download_yahoo(
+    tickers: list[str], *, include_fx: bool = True
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return raw Close and Adj Close (raw closes for marks, adjusted for risk)."""
     try:
         import yfinance as yf
     except ImportError as exc:
         raise RuntimeError("Install data dependencies: pip install -e '.[data]'") from exc
-    symbols = tickers + ([FX_TICKER] if any(t.endswith(".OL") for t in tickers) else [])
+    symbols = tickers + (
+        [FX_TICKER] if include_fx and any(t.endswith(".OL") for t in tickers) else []
+    )
     frame = yf.download(
         tickers=symbols, period="2y", interval="1d",
         auto_adjust=False, progress=False, threads=False,

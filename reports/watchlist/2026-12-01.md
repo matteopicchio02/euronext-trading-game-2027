@@ -8,10 +8,12 @@
 > HELD_POSITION_MONITOR means a user-reported existing holding:
 > review position risk and fundamentals, **not a fresh buy entry**.
 
-| Candidate | Yahoo close EUR | Review at/below EUR | Distance to threshold | Status |
+Price source: Euronext verified cash close.
+
+| Candidate | Market close EUR | Review at/below EUR | Distance to threshold | Status |
 |---|---:|---:|---:|---|
-| Ahold Delhaize (AD.AS) | 35.52 | 33.00 | +7.64% | HELD_POSITION_MONITOR |
-| ING Group (INGA.AS) | 27.84 | 27.00 | +3.13% | WAIT |
+| Ahold Delhaize (AD.AS) | 35.32 | 33.00 | +7.03% | HELD_POSITION_MONITOR |
+| ING Group (INGA.AS) | 27.89 | 27.00 | +3.28% | WAIT |
 
 If REVIEW_FUNDAMENTALS is shown, **do not place an order**.
 First re-check guidance, FY2027 EPS, valuation assumptions, portfolio risk and NextWise order permissions.

@@ -14,7 +14,7 @@ Some documents use formal finance terms such as *investment memo*, *policy* or *
 | Where the numbers come from | [Data dictionary](methodology/DATA_DICTIONARY.md) |
 | How I explored the data in Python | [Notebook guide](../notebooks/README.md) |
 | How I track real virtual-account changes | [Decision and transaction notes](governance/DECISION_LOG.md) |
-| How the 23 stocks are followed automatically | [New 23-holding Market Watch](monitoring/MARKET_WATCH_23.md) |
+| How the 23 stocks are followed automatically | [23-holding Market Watch](monitoring/MARKET_WATCH_23.md) · [Latest close and risk](../reports/market_watch/latest.md) |
 
 ## 1. Learning portfolio research
 
@@ -52,8 +52,8 @@ The research changed during November: an initial **26-stock draft**, earlier **1
 
 ## 4. Automated checks — and why some are paused
 
-- **[23-holding Market Watch](monitoring/MARKET_WATCH_23.md)**: new independent scheduled check of the currently recorded 23 stocks using public Yahoo prices and EUR/NOK conversion. Provides **indicative**, dated changes and research risk metrics; does not read NextWise or execute orders.
-- **[Market Watch GitHub Actions](../.github/workflows/market_watch_23.yml)**: scheduled end-of-day on weekdays. Output appears under [market_watch reports](../reports/market_watch/) **only after a successful run**.
+- **[23-holding Market Watch](monitoring/MARKET_WATCH_23.md)** uses verified Euronext closes where archived, with Yahoo Finance price panels and ECB EUR/NOK FX. Local prices, FX and risk contributions are reported separately.
+- **[Market Watch GitHub Actions](../.github/workflows/market_watch_23.yml)** run on weekdays after the close. Read the [latest external-price study](../reports/market_watch/latest.md) or the [price review](../reports/watchlist/latest.md).
 
 - [Daily portfolio monitor](monitoring/DAILY_MONITOR.md) uses historical public market prices. Its old portfolio baseline is **paused for reconciliation** because holdings changed.
 - [Daily-monitor workflow](../.github/workflows/daily_monitor.yml) is not a broker integration.

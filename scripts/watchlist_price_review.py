@@ -15,6 +15,12 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+from scripts.market_close_sources import (
+    EARLIEST_SAME_DAY_READ,
+    VERIFIED_CLOSES,
+    load_verified_closes,
+    with_verified_closes,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 ROME = ZoneInfo("Europe/Rome")
@@ -58,16 +64,30 @@ def extract_close(frame: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
 
 
 def review_prices(
-    config: dict, closes: pd.DataFrame, now: datetime, require_current: bool = True
+    config: dict, closes: pd.DataFrame, now: datetime, require_current: bool = True,
+    *, verified_closes: pd.DataFrame | None = None,
 ) -> dict:
     tickers = [x["ticker"] for x in config["rules"]]
     if set(tickers) - set(closes.columns):
         raise ValueError("Missing review ticker prices")
+    local_now = now.astimezone(ROME)
+    if local_now.time() < EARLIEST_SAME_DAY_READ:
+        if require_current:
+            raise ValueError("Same-day quote panel is unavailable before 18:00 Europe/Rome")
+        closes = closes.loc[closes.index < pd.Timestamp(local_now.date())]
+    verified_dates = pd.DatetimeIndex([])
+    if verified_closes is not None:
+        verified_dates = verified_closes.index[verified_closes.index <= pd.Timestamp(local_now.date())]
+        if local_now.time() < EARLIEST_SAME_DAY_READ:
+            verified_dates = verified_dates[verified_dates < pd.Timestamp(local_now.date())]
+        closes = with_verified_closes(closes, verified_closes.loc[verified_dates], tickers)
     common = closes[tickers].dropna(how="any")
     if common.empty:
         raise ValueError("No synchronized daily closes")
     asof = common.index[-1].date()
-    today = now.astimezone(ROME).date()
+    today = local_now.date()
+    if asof > today:
+        raise ValueError("Quote panel contains a future session")
     if require_current and asof != today:
         raise ValueError(f"Stale prices: last common session {asof}; today {today}")
     for t in tickers:
@@ -113,7 +133,10 @@ def review_prices(
     return {
         "quote_date": str(asof),
         "generated_rome": now.astimezone(ROME).isoformat(timespec="seconds"),
-        "source": "Third-party Yahoo Finance raw daily closing data (may be delayed), NOT NextWise",
+        "source": (
+            "Euronext verified cash close" if common.index[-1] in verified_dates
+            else "Yahoo Finance daily Close"
+        ),
         "execution": "NO ORDERS; read-only research",
         "note": "Price threshold is an analyst review trigger, not an order instruction",
         "entries": rows,
@@ -131,7 +154,9 @@ def report_text(result: dict) -> str:
         "> HELD_POSITION_MONITOR means a user-reported existing holding:",
         "> review position risk and fundamentals, **not a fresh buy entry**.",
         "",
-        "| Candidate | Yahoo close EUR | Review at/below EUR | Distance to threshold | Status |",
+        f"Price source: {result['source']}.",
+        "",
+        "| Candidate | Market close EUR | Review at/below EUR | Distance to threshold | Status |",
         "|---|---:|---:|---:|---|",
     ]
     for x in result["entries"]:
@@ -161,6 +186,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--rules", type=Path, default=ROOT/"data/price_review_levels_2026-11-20.json")
     p.add_argument("--output-dir", type=Path, default=ROOT/"reports/watchlist")
+    p.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
     args = p.parse_args()
     config = load_rules(args.rules)
     tickers = [x["ticker"] for x in config["rules"]]
@@ -175,7 +201,10 @@ def main() -> None:
     if raw is None or raw.empty:
         raise ValueError("No market data; abort review rather than generating guessed prices")
     close = extract_close(raw, tickers)
-    result = review_prices(config, close, datetime.now(ROME))
+    result = review_prices(
+        config, close, datetime.now(ROME),
+        verified_closes=load_verified_closes(args.verified_closes),
+    )
     save(result, args.output_dir)
     print(report_text(result))
     print("Research-only; no NextWise interaction or trade.")

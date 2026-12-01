@@ -11,16 +11,16 @@ The new `scripts/holdings_market_watch.py` follows the **23 user-reported curren
 ## How it works
 
 1. Load `data/positions_after_buys_2026-11-20.csv`, currently 23 distinct holdings; verify positive quantities, ticker formats and 60/25/20 shares for DSY/AD/UNA.
-2. Load `data/market_watch_config.json`. The latest dated platform account snapshot used as an **anchor** is 20 Nov 2026, 18:05 CET: EUR **49,322.18 NAV**, EUR **8,336.86 cash**. These are historical observations, not current platform readings.
-3. Retrieve Yahoo Finance daily **Close** and **Adj Close** for all 23 holdings plus `EURNOK=X`, which is **NOK per EUR** for the Oslo-listed Equinor position.
+2. Load `data/market_watch_config.json`. The public 20 November capital reconciliation provides a historical anchor of **€49,322.18 NAV** and **€8,336.86 cash**. The monitor continues to assume this cash amount. The configuration maps L’Oréal to consumer discretionary and Snam to energy for reporting.
+3. Retrieve Yahoo Finance daily **Close** and **Adj Close** for all 23 holdings and use the [ECB reference series](https://data-api.ecb.europa.eu/service/data/EXR/D.NOK.EUR.SP00.A) for NOK per EUR. [Verified Euronext closes](../../data/verified_market_closes.csv) take precedence on archived dates, including 30 November and 1 December. Those two dates were checked for corporate actions before carrying forward a missing adjustment factor.
 4. Calculate a EUR quote for each position (`quantity × quote`), a price-movement contribution since the **20 Nov closing-price anchor** and a change from the prior common trading session.
 5. Compute **an indicative NAV scenario** by adding the aggregate external-market price change to the **dated, official NextWise NAV anchor**. It assumes no later trades, withdrawals, dividends or unrecorded cash movements.
-6. Compute separate risk metrics (annualized volatility, 1-day Gaussian 95% VaR, equity-normalized HHI, diversification ratio, contribution to risk, sector exposure) using internally consistent **Yahoo-marked position weights**, not fictitious NextWise stock marks.
+6. Compute volatility, Gaussian 95% one-day VaR, fixed-weight drawdown, HHI, diversification ratio and sector attribution using external position weights. The 5/10/40 model reports both total NAV and equity-only bases. For the one-session move, price changes use the previous rate and the FX effect uses the current local price.
 7. Save the dated results to `reports/market_watch/YYYY-MM-DD.md`, `latest.md`, `latest_positions.csv` and `latest_summary.json`.
 
 ### Why the two valuations may differ
 
-The report includes **both** an anchored NextWise-based market-change estimate and an independent **direct Yahoo quote valuation**. They can differ because of the time of day, corporate actions, different feeds, settlement FX or platform conventions. Neither is automatically the official account value.
+The report includes an estimate anchored to a historical NextWise observation and a direct external valuation using closing marks plus assumed cash. Feed timing, corporate actions, settlement FX and cash flows can produce different results.
 
 The historical acquisition prices of Ahold and Unilever are *not inferred* from quote changes or the combined order limits. Price performance from an anchor is different from the actual gain/loss since buying.
 
@@ -28,9 +28,9 @@ The historical acquisition prices of Ahold and Unilever are *not inferred* from 
 
 GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **21:17 UTC** (normally **22:17 CET / 23:17 CEST**), after the Euronext cash-market close. Scheduled jobs may be delayed or missed, and Yahoo daily data can fail or be updated later.
 
-For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. A same-day run therefore waits until **18:00 Europe/Rome** to accept that row, then requires all current quotes and FX to share today's session date. This is a conservative publication cutoff. Verify auction closes against official exchange data when the distinction matters.
+For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. The monitor rejects same-day runs before **18:00 Europe/Rome**. After that cutoff, it requires all current quotes and FX to share the session date. Verified exchange rows take precedence for the sessions in the archive.
 
-The [1 December intraday estimate](../../reports/market_watch/2026-12-01.md), generated at 10:58 CET, predates this safeguard. Its reported date identifies the session and its prices are intraday observations.
+The initial 1 December estimate at 10:58 CET preceded the safeguard. Its historical version is in [the generating commit](https://github.com/matteopicchio02/euronext-trading-game-2027/commit/a69a71be3370bbc1f67abff9757a6ce02bccb290). The current [dated report](../../reports/market_watch/2026-12-01.md) uses verified closing marks.
 
 For local Python work:
 

@@ -31,17 +31,17 @@ I don't have final answers to these questions. The repository records what I've 
 | [Portfolio snapshots](data/) | Record what NextWise showed at specific dates | Manual and user-confirmed, not a live brokerage feed |
 | [GitHub Actions](.github/workflows/) | Run tests and scheduled research checks on public price data | **New 23-name market watch scheduled**; old 21-name NextWise-relative NAV estimator stays paused |
 
-### Latest observation 
+### Latest market close
 
-NextWise displays **€49,334.92** portfolio value and **−1.67%** cumulative performance. This is **€12.74 above** the last recorded 20 November evening NAV of €49,322.18. The 23 November screenshot comes from the *profile* page: it does **not** show the current cash amount, individual holdings or new transactions, so I have not extrapolated those values from the old screenshot.
+The [latest market report](reports/market_watch/latest.md) values all 23 recorded holdings and shows the previous common session, local-price and exchange-rate contributions, concentration, sector attribution and historical risk. The [1 December 2026 close](reports/market_watch/2026-12-01.md) uses verified Euronext closes and ECB reference FX. The external portfolio estimate uses the historical public cash baseline.
 
-[23 November profile observation](reports/snapshots/NEXTWISE_PROFILE_2026-11-23_1015.md) · [Dated NAV observations](data/nextwise_nav_snapshots.csv).
+The latest published NextWise profile observation in this repository is dated **23 November 2026 at 10:15 CET**. It shows a portfolio value of **€49,334.92** and cumulative performance of **−1.67%**. The profile did not show cash, holdings or execution details. [Profile observation](reports/snapshots/NEXTWISE_PROFILE_2026-11-23_1015.md) · [Historical account observations](data/nextwise_nav_snapshots.csv).
 
 ### A portfolio example from the Trading Game
 
 The competition is played with **virtual money**. My starting allocation was **€50,000**, and the game runs from **5 October 2026 to 9 April 2027**.
 
-The latest account summary documented here is dated **20 November 2026, 18:05 (Italy)**:
+The public account reconciliation for the current quantity ledger is dated **20 November 2026 at 18:05 CET**.
 
 | NextWise account measure | Last documented value |
 |---|---:|
@@ -61,9 +61,9 @@ If you're interested in the details:
 
 ## Automated market-price follow-up (23 holdings)
 
-I have added a separate **read-only market watch for all 23 virtual holdings**, using their already recorded quantities and public Yahoo daily prices. It calculates daily EUR price changes, sector and risk contributions, concentration, volatility and a clearly labelled **indicative** portfolio value based on the last dated NextWise account snapshot.
+The **read-only market watch** values the 23 recorded quantities at public market closes. It prefers verified exchange closes for archived sessions and uses Yahoo Finance for the daily panel and adjusted price history, with ECB reference rates for EUR/NOK.
 
-The [Market Watch workflow](.github/workflows/market_watch_23.yml) is scheduled after European trading closes on weekdays. Once a successful external data run occurs, its reports will be available in [reports/market_watch/](reports/market_watch/). Missing data will stop the workflow rather than produce an unreliable figure.
+The [Market Watch workflow](.github/workflows/market_watch_23.yml) runs after European trading closes on weekdays. The [published reports](reports/market_watch/) include the closing-price date and source. Same-day runs before 18:00 in Rome and incomplete price or FX panels stop the calculation.
 
 **What does not update itself:** actual NextWise orders, fill prices, dividends and cash changes. I still need to add confirmed account events to the position ledger when they happen. The older **21-name daily NAV monitor stays paused** because its quantities are obsolete; it has not been silently replaced with fictitious per-stock platform valuations.
 

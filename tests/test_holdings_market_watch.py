@@ -153,6 +153,37 @@ def test_intraday_price_spike_is_not_silently_accepted():
         analyze_quotes(cfg, p, bad, adj, datetime(2026, 11, 23, 21, tzinfo=ROME))
 
 
+def test_verified_session_fills_missing_provider_row_and_separates_fx():
+    cfg, positions, raw, adjusted = make_sample()
+    verified = raw.tail(1).copy()
+    verified.loc[:, "EQNR.OL"] *= 1.01
+    verified.loc[:, FX_TICKER] *= 0.99
+    result, marks = analyze_quotes(
+        cfg, positions, raw.iloc[:-1], adjusted.iloc[:-1],
+        datetime(2026, 11, 23, 21, tzinfo=ROME),
+        verified_closes=verified, fx_source="ECB EUR/NOK reference rate",
+    )
+    assert result["quote_date"] == "2026-11-23"
+    assert result["close_source"] == "Euronext verified cash close"
+    eq = marks.set_index("ticker").loc["EQNR.OL"]
+    assert eq.close_local == pytest.approx(verified.iloc[0]["EQNR.OL"])
+    assert eq.fx_effect_one_session_eur > 0
+    assert marks.delta_one_session_eur.sum() == pytest.approx(
+        result["price_effect_previous_common_session_eur"]
+        + result["fx_effect_previous_common_session_eur"]
+    )
+    assert result["direct_nav_eur"] == result["yahoo_direct_nav_eur"]
+    assert result["ucits_direct_issuers_nav_model"]["max_weight"] < (
+        result["ucits_direct_issuers_equity_model"]["max_weight"]
+    )
+
+    with pytest.raises(ValueError, match="does not cover every required ticker"):
+        analyze_quotes(
+            cfg, positions, raw, adjusted, datetime(2026, 11, 23, 21, tzinfo=ROME),
+            verified_closes=verified.drop(columns="EQNR.OL"),
+        )
+
+
 def test_unreconciled_trade_forces_watch_to_stop(tmp_path):
     config, *_ = make_sample()
     config["manual_account_events_after_anchor"] = True

@@ -19,6 +19,7 @@ These observations represent historical research data and must not be confused w
 | `portfolio_v1.csv` | **Historical draft, 26 theoretical names, NOT the actual portfolio** | Weights as NAV fractions |
 | `portfolio_actual_2026-11-18.csv` | **Actual 21-name snapshot transcribed from NextWise cards** | Market value/P&L in EUR; `purchase_price_display` in local instrument currency |
 | `watchlist_actual_extended.csv` | Expanded candidate metadata and sector map for the 21-name snapshot | Metadata only |
+| `verified_market_closes.csv` | Archived public exchange closes and ECB reference FX, keyed by session and ticker | Prices in listing currency, FX in NOK per EUR. Each row links to its source. |
 | `watchlist.csv` | Initial equity universe and research reference data | Mixed / metadata |
 | `analyst_inputs.csv` | Research inputs used by the prototype | As defined in source file |
 
