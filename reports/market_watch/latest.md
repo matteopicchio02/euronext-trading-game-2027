@@ -1,100 +1,100 @@
-# Project Alpha — market price study (2026-12-01)
+# Project Alpha — market price study (2026-12-02)
 
-> **Student research estimate — NOT NextWise.** Euronext verified cash close.
+> **Student research estimate — NOT NextWise.** Yahoo Finance daily Close.
 > 23 quantities frozen as of 2026-11-20;
 > cash held at the public 2026-11-20 baseline.
 
 ## Indicative portfolio measures
 
 - Historical NextWise NAV anchor (2026-11-20): EUR 49,322.18.
-- **Indicative** NAV based on price differences since anchor: EUR 50,864.95.
-- Indicative price effect since the anchor: EUR +1,542.77.
-- Move from 2026-11-30 (Euronext verified cash close): EUR +288.38 (+0.570%).
-- Local prices: EUR +283.76. Exchange-rate effect: EUR +4.62.
+- **Indicative** NAV based on price differences since anchor: EUR 51,419.49.
+- Indicative price effect since the anchor: EUR +2,097.31.
+- Move from 2026-12-01 (Euronext verified cash close): EUR +554.54 (+1.090%).
+- Local prices: EUR +554.14. Exchange-rate effect: EUR +0.40.
 - Frozen assumed cash: EUR 8,336.86.
-- Direct external equity value: EUR 42,529.44.
-- External marks plus assumed cash: EUR 50,866.30.
+- Direct external equity value: EUR 43,083.98.
+- External marks plus assumed cash: EUR 51,420.84.
 
 ## Historical risk analysis — model outputs only
 
-- Annualized volatility: 7.75%.
-- Parametric 1-day 95% VaR: EUR 408.35.
-- Drawdown at fixed current weights: -4.30%.
-- Risk window: 252 common returns from prices dated 2025-11-27 through 2026-12-01.
-- HHI on equity weights: 0.04662. HHI on NAV weights with a separate cash bucket: 0.05945.
-- Diversification ratio: 2.855.
-- Equity / assumed cash: 83.61% / 16.39%.
-- Paris listed share of model NAV: 40.09% (internal monitor only).
-- EUR/NOK: 10.6863 NOK per EUR (ECB EUR/NOK reference rate).
+- Annualized volatility: 7.83%.
+- Parametric 1-day 95% VaR: EUR 417.10.
+- Drawdown at fixed current weights: -4.32%.
+- Risk window: 252 common returns from prices dated 2025-11-28 through 2026-12-02.
+- HHI on equity weights: 0.04657. HHI on NAV weights with a separate cash bucket: 0.05898.
+- Diversification ratio: 2.837.
+- Equity / assumed cash: 83.79% / 16.21%.
+- Paris listed share of model NAV: 40.32% (internal monitor only).
+- EUR/NOK: 10.6840 NOK per EUR (ECB EUR/NOK reference rate).
 
 ## Biggest one-session contributions — not trades
 
 | Largest positive | Indicative EUR |
 |---|---:|
-| SAN.PA | +62.25 |
-| EQNR.OL | +46.70 |
-| PRY.MI | +36.90 |
-| TTE.PA | +34.58 |
-| EDP.LS | +29.40 |
+| AIR.PA | +85.26 |
+| HEIA.AS | +48.14 |
+| TTE.PA | +46.28 |
+| CS.PA | +44.18 |
+| DSY.PA | +42.60 |
 
 | Largest negative | Indicative EUR |
 |---|---:|
-| AIR.PA | -21.84 |
-| RACE.MI | -21.00 |
-| KPN.AS | -13.86 |
-| AD.AS | -3.75 |
-| AI.PA | -2.88 |
+| PRY.MI | -0.90 |
+| AD.AS | -0.50 |
+| LI.PA | +6.44 |
+| SRG.MI | +6.72 |
+| SAN.PA | +9.00 |
 
 ## Concentration and sector attribution
 
 | Basis | Largest weight | Sum of weights strictly above 5% | Direct issuer 5/10/40 |
 |---|---:|---:|---|
-| Securities + cash | 4.94% | 0.00% | Within limits |
-| Securities only | 5.90% | 37.98% | Within limits |
+| Securities + cash | 4.90% | 0.00% | Within limits |
+| Securities only | 5.85% | 37.96% | Within limits |
 
 Each holding represents a distinct issuer in this equity ledger. The two bases are research checks.
 
 | Sector | NAV weight | Risk contribution | Day move EUR |
 |---|---:|---:|---:|
-| Energy | 14.48% | 8.84% | +118.67 |
-| Financials | 12.94% | 14.54% | +34.32 |
-| Consumer Discretionary | 11.83% | 15.88% | +6.05 |
-| Health Care | 9.04% | 17.69% | +78.35 |
-| Consumer Staples | 8.93% | 12.29% | +1.63 |
-| Industrials | 6.42% | 5.44% | +15.06 |
-| Technology | 6.19% | 10.17% | +22.20 |
-| Basic Materials | 4.53% | 5.82% | -2.88 |
-| Utilities | 4.23% | 4.56% | +29.40 |
-| Telecommunications | 3.96% | 3.87% | -13.86 |
-| Real Estate | 1.05% | 0.91% | -0.56 |
+| Energy | 14.50% | 8.82% | +89.52 |
+| Financials | 12.98% | 14.61% | +91.26 |
+| Consumer Discretionary | 11.83% | 15.84% | +69.89 |
+| Health Care | 8.99% | 17.28% | +23.70 |
+| Consumer Staples | 8.96% | 12.29% | +64.24 |
+| Industrials | 6.52% | 5.75% | +84.36 |
+| Technology | 6.26% | 10.41% | +68.10 |
+| Basic Materials | 4.51% | 5.72% | +15.36 |
+| Utilities | 4.23% | 4.53% | +26.88 |
+| Telecommunications | 3.94% | 3.83% | +14.78 |
+| Real Estate | 1.05% | 0.92% | +6.44 |
 
 ## All holdings
 
 | Ticker | Qty | Currency | Market value EUR | Day change EUR | NAV weight |
 |---|---:|---|---:|---:|---:|
-| AI.PA | 12 | EUR | 2,304.48 | -2.88 | 4.53% |
-| AIR.PA | 7 | EUR | 1,332.94 | -21.84 | 2.62% |
-| CS.PA | 47 | EUR | 2,164.82 | +15.04 | 4.26% |
-| CAP.PA | 15 | EUR | 1,795.50 | +3.00 | 3.53% |
-| DSY.PA | 60 | EUR | 1,355.40 | +19.20 | 2.66% |
-| EDP.LS | 420 | EUR | 2,149.56 | +29.40 | 4.23% |
-| ENI.MI | 55 | EUR | 1,376.38 | +19.25 | 2.71% |
-| EQNR.OL | 49 | NOK | 1,819.91 | +46.70 | 3.58% |
-| ENX.PA | 12 | EUR | 2,109.60 | +12.00 | 4.15% |
-| RACE.MI | 5 | EUR | 1,826.50 | -21.00 | 3.59% |
-| G.MI | 52 | EUR | 2,309.84 | +7.28 | 4.54% |
-| HEIA.AS | 29 | EUR | 2,463.26 | +6.38 | 4.84% |
-| LI.PA | 14 | EUR | 535.64 | -0.56 | 1.05% |
-| KPN.AS | 462 | EUR | 2,013.40 | -13.86 | 3.96% |
-| OR.PA | 5 | EUR | 2,248.25 | +17.75 | 4.42% |
-| ML.PA | 62 | EUR | 1,940.60 | +9.30 | 3.82% |
-| PRY.MI | 18 | EUR | 1,935.00 | +36.90 | 3.80% |
-| SAN.PA | 25 | EUR | 2,511.00 | +62.25 | 4.94% |
-| SRG.MI | 336 | EUR | 2,077.15 | +18.14 | 4.08% |
-| TTE.PA | 26 | EUR | 2,092.22 | +34.58 | 4.11% |
-| UCB.BR | 7 | EUR | 2,088.80 | +16.10 | 4.11% |
-| AD.AS | 25 | EUR | 883.00 | -3.75 | 1.74% |
-| UNA.AS | 20 | EUR | 1,196.20 | -1.00 | 2.35% |
+| AI.PA | 12 | EUR | 2,319.84 | +15.36 | 4.51% |
+| AIR.PA | 7 | EUR | 1,418.20 | +85.26 | 2.76% |
+| CS.PA | 47 | EUR | 2,209.00 | +44.18 | 4.30% |
+| CAP.PA | 15 | EUR | 1,821.00 | +25.50 | 3.54% |
+| DSY.PA | 60 | EUR | 1,398.00 | +42.60 | 2.72% |
+| EDP.LS | 420 | EUR | 2,176.44 | +26.88 | 4.23% |
+| ENI.MI | 55 | EUR | 1,388.20 | +11.82 | 2.70% |
+| EQNR.OL | 49 | NOK | 1,844.61 | +24.70 | 3.59% |
+| ENX.PA | 12 | EUR | 2,131.20 | +21.60 | 4.14% |
+| RACE.MI | 5 | EUR | 1,849.00 | +22.50 | 3.60% |
+| G.MI | 52 | EUR | 2,335.32 | +25.48 | 4.54% |
+| HEIA.AS | 29 | EUR | 2,511.40 | +48.14 | 4.88% |
+| LI.PA | 14 | EUR | 542.08 | +6.44 | 1.05% |
+| KPN.AS | 462 | EUR | 2,028.18 | +14.78 | 3.94% |
+| OR.PA | 5 | EUR | 2,282.00 | +33.75 | 4.44% |
+| ML.PA | 62 | EUR | 1,954.24 | +13.64 | 3.80% |
+| PRY.MI | 18 | EUR | 1,934.10 | -0.90 | 3.76% |
+| SAN.PA | 25 | EUR | 2,520.00 | +9.00 | 4.90% |
+| SRG.MI | 336 | EUR | 2,083.87 | +6.72 | 4.05% |
+| TTE.PA | 26 | EUR | 2,138.50 | +46.28 | 4.16% |
+| UCB.BR | 7 | EUR | 2,103.50 | +14.70 | 4.09% |
+| AD.AS | 25 | EUR | 882.50 | -0.50 | 1.72% |
+| UNA.AS | 20 | EUR | 1,212.80 | +16.60 | 2.36% |
 
 ## Limitations and next research tasks
 
