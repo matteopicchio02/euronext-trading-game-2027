@@ -26,7 +26,7 @@ The historical acquisition prices of Ahold and Unilever are *not inferred* from 
 
 ## Where and when it runs
 
-GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **21:17 UTC** (normally **22:17 CET / 23:17 CEST**), after the Euronext cash-market close. Scheduled jobs may be delayed or missed, and Yahoo daily data can fail or be updated later.
+GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **20:17 UTC** (**21:17 CET / 22:17 CEST**), with a recovery run at **21:17 UTC** (**22:17 CET / 23:17 CEST**). A scheduled run skips a session already present in the dated and latest outputs. Data collection gets up to three attempts. A run publishes only after the full quote and FX checks succeed. GitHub may delay scheduled jobs.
 
 For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. The monitor rejects same-day runs before **18:00 Europe/Rome**. After that cutoff, it requires all current quotes and FX to share the session date. Verified exchange rows take precedence for the sessions in the archive.
 
