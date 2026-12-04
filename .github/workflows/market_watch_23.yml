@@ -2,8 +2,8 @@ name: Market Watch - 23 Holdings (public prices; no orders)
 
 on:
   schedule:
-    # Europe is closed. 21:17 UTC = 22:17 CET / 23:17 CEST.
-    # GitHub may delay/skip schedule; this is not a live alert system.
+    # Primary 21:17 CET / 22:17 CEST; recovery one hour later.
+    - cron: "17 20 * * 1-5"
     - cron: "17 21 * * 1-5"
   workflow_dispatch:
 
@@ -23,27 +23,55 @@ jobs:
       - name: Checkout GitHub project
         uses: actions/checkout@v4
 
+      - name: Check whether this session was published
+        id: publication
+        shell: bash
+        run: |
+          required=true
+          session=$(TZ=Europe/Rome date +%F)
+          output=reports/market_watch
+          if [[ "$GITHUB_EVENT_NAME" == schedule && -f "$output/latest_summary.json" ]] &&
+             python3 -c 'import json, sys; sys.exit(json.load(open(sys.argv[1]))["quote_date"] != sys.argv[2])' "$output/latest_summary.json" "$session" &&
+             cmp -s "$output/latest.md" "$output/$session.md" &&
+             cmp -s "$output/latest_positions.csv" "$output/positions_$session.csv"; then
+            echo "Session $session already published."
+            required=false
+          fi
+          echo "required=$required" >> "$GITHUB_OUTPUT"
+
       - name: Set up Python
+        if: steps.publication.outputs.required == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install market data dependencies
+        if: steps.publication.outputs.required == 'true'
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[data,dev]"
 
       - name: Validate read-only portfolio ledger and market watch calculations
+        if: steps.publication.outputs.required == 'true'
         run: |
           python -m pytest -q tests/test_holdings_market_watch.py
 
       - name: Compute dated external market quotes and indicative risk
+        if: steps.publication.outputs.required == 'true'
         run: |
-          python -m scripts.holdings_market_watch
+          for delay in 45 90; do
+            if timeout 4m python -m scripts.holdings_market_watch; then
+              exit 0
+            fi
+            echo "Market data check failed. Retrying in ${delay}s."
+            sleep "$delay"
+          done
+          timeout 4m python -m scripts.holdings_market_watch
         # All 23 closes, EUR/NOK, history and dates must be consistent.
         # Missing/faulty data stop this job: no made-up NAV or fills.
 
       - name: Archive research result for inspection
+        if: steps.publication.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: project-alpha-market-watch
@@ -55,6 +83,7 @@ jobs:
           retention-days: 30
 
       - name: Commit only new dated research outputs
+        if: steps.publication.outputs.required == 'true'
         shell: bash
         run: |
           git config user.name "project-alpha-market-watch[bot]"
@@ -63,7 +92,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No research changes to commit."
           else
-            git commit -m "research: update external-price market watch (NOT NextWise)"
+            session=$(python3 -c 'import json; print(json.load(open("reports/market_watch/latest_summary.json"))["quote_date"])')
+            git commit -m "research: publish ${session} external close and portfolio risk"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
