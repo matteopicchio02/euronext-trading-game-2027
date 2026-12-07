@@ -1,0 +1,122 @@
+{
+  "status": "INDICATIVE_INTRADAY_PUBLIC_MARKET_DATA",
+  "requested_cutoff_rome": "2026-12-07T12:28:00+01:00",
+  "portfolio_bar_start_rome": "2026-12-07T11:55:00+01:00",
+  "portfolio_bar_end_rome": "2026-12-07T12:00:00+01:00",
+  "scenario_bar_start_rome": "2026-12-07T11:55:00+01:00",
+  "scenario_bar_end_rome": "2026-12-07T12:00:00+01:00",
+  "prior_close": "2026-12-04",
+  "price_vendor": "Yahoo Finance 5-minute bars, positive volume required for equities",
+  "quantity_source": "data/positions_after_buys_2026-11-20.csv",
+  "holding_count": 23,
+  "missing_at_portfolio_bar": 0,
+  "fx_current_nok_per_eur": 10.72029972076416,
+  "fx_previous_nok_per_eur": 10.7485,
+  "fx_sources": "Yahoo Finance spot intraday, ECB reference rate at baseline",
+  "cash_is_public_model_assumption": true,
+  "equity_value_eur": 43444.69164708725,
+  "price_effect_eur": 203.1836338353376,
+  "fx_effect_eur": 4.758459205021939,
+  "gross_ex_date_distribution_eur": 25.3,
+  "account_flows": "unobserved by the market model",
+  "economic_mark_change_eur": 233.24209304035975,
+  "risk_prices_start": "2025-12-01",
+  "risk_prices_end": "2026-12-04",
+  "risk_return_observations": 252,
+  "benchmark_stoxx_europe_600_price_return": 0.000868119624448882,
+  "benchmark_stoxx_europe_600_scaled_return": 0.000727788322551185,
+  "portfolio": {
+    "cash": 8336.86,
+    "cash_weight": 0.1610005829261193,
+    "nav": 51781.55164708725,
+    "vol": 0.07804700551607179,
+    "gauss_var": 418.75334700120015,
+    "hist_var": 355.68661161385336,
+    "hist_es": 533.7426755658013,
+    "drawdown": -0.04404133172455693,
+    "diversification_ratio": 2.8502149312909237,
+    "hhi_stocks": 0.04655597603548721,
+    "hhi_nav_stocks": 0.03277168366816274,
+    "hhi_nav_including_cash": 0.05869287137071296,
+    "equity_check": {
+      "max_weight": 0.059075111427843933,
+      "count_over_5": 8,
+      "sum_over_5": 0.4285204756703649,
+      "within_5_10_40": false,
+      "issuers_over_5": {
+        "HEIA.AS": 0.059075111427843933,
+        "SAN.PA": 0.05723368915379386,
+        "AI.PA": 0.05390025579414554,
+        "OR.PA": 0.05353358215487189,
+        "G.MI": 0.05338281462540401,
+        "CS.PA": 0.05079216705652689,
+        "EDP.LS": 0.0503481551825204,
+        "UCB.BR": 0.050254700275258364
+      }
+    },
+    "nav_check": {
+      "max_weight": 0.04956398405153561,
+      "count_over_5": 0,
+      "sum_over_5": 0.0,
+      "within_5_10_40": true,
+      "issuers_over_5": {}
+    }
+  },
+  "sector_attribution": {
+    "Basic Materials": {
+      "weight_model_total_pct": 4.522228319142117,
+      "risk_contribution_pct": 5.560013996494396,
+      "total_economic_mark_change_eur": 10.560058555781097
+    },
+    "Consumer Discretionary": {
+      "weight_model_total_pct": 12.026174986100425,
+      "risk_contribution_pct": 16.51148463822266,
+      "total_economic_mark_change_eur": 22.66011041667943
+    },
+    "Consumer Staples": {
+      "weight_model_total_pct": 9.091461914127708,
+      "risk_contribution_pct": 12.494252099554844,
+      "total_economic_mark_change_eur": 52.33994662930672
+    },
+    "Energy": {
+      "weight_model_total_pct": 14.247637101969023,
+      "risk_contribution_pct": 8.07261845821898,
+      "total_economic_mark_change_eur": 61.39576871875848
+    },
+    "Financials": {
+      "weight_model_total_pct": 12.85602655386844,
+      "risk_contribution_pct": 14.438090483024475,
+      "total_economic_mark_change_eur": 53.680080384638686
+    },
+    "Health Care": {
+      "weight_model_total_pct": 9.018269607318508,
+      "risk_contribution_pct": 17.53605486192722,
+      "total_economic_mark_change_eur": 6.250045837206784
+    },
+    "Industrials": {
+      "weight_model_total_pct": 6.393164774195813,
+      "risk_contribution_pct": 4.734131809152927,
+      "total_economic_mark_change_eur": -18.77009572640631
+    },
+    "Real Estate": {
+      "weight_model_total_pct": 1.0782218709064488,
+      "risk_contribution_pct": 0.9244986891761219,
+      "total_economic_mark_change_eur": 6.719993533613319
+    },
+    "Technology": {
+      "weight_model_total_pct": 6.4525876373346325,
+      "risk_contribution_pct": 11.358273159112247,
+      "total_economic_mark_change_eur": 17.70000434999993
+    },
+    "Telecommunications": {
+      "weight_model_total_pct": 3.9899616575369694,
+      "risk_contribution_pct": 3.9006365729414876,
+      "total_economic_mark_change_eur": 10.62611183648452
+    },
+    "Utilities": {
+      "weight_model_total_pct": 4.22420728488799,
+      "risk_contribution_pct": 4.469945232174653,
+      "total_economic_mark_change_eur": 10.080068504296857
+    }
+  }
+}
