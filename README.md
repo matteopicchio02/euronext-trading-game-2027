@@ -69,5 +69,7 @@ The [Market Watch workflow](.github/workflows/market_watch_23.yml) runs after Eu
 
 **What does not update itself:** actual NextWise orders, fill prices, dividends and cash changes. I still need to add confirmed account events to the position ledger when they happen. The older **21-name daily NAV monitor stays paused** because its quantities are obsolete; it has not been silently replaced with fictitious per-stock platform valuations.
 
+[Portfolio performance chart through 7 December 2026](reports/market_watch/performance_2026-12-07.svg) · [Chart data](reports/market_watch/performance_2026-12-07.csv).
+
 [How the price monitor works and how to run it](docs/monitoring/MARKET_WATCH_23.md).
 
