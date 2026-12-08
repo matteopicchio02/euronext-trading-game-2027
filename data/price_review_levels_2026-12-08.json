@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-12-08",
+  "currency": "EUR",
+  "read_only": true,
+  "review_not_order": true,
+  "market_data_provider": "Yahoo Finance daily close (delayed)",
+  "rules": [
+    {
+      "ticker": "AD.AS",
+      "name": "Ahold Delhaize",
+      "review_at_or_below_eur": 33,
+      "pending_order_user_reported": false,
+      "order_status_verified_from_platform": false,
+      "reason": "Existing holding: 25 prior shares plus 12 confirmed on 8 December. Monitor held position, not a fresh entry.",
+      "held_in_portfolio_reported": true,
+      "reported_held_quantity": 37
+    },
+    {
+      "ticker": "INGA.AS",
+      "name": "ING Group",
+      "review_at_or_below_eur": 27,
+      "pending_order_user_reported": false,
+      "reason": "No order reported. Recheck FY2027 earnings, capital and credit costs; analyst research trigger only."
+    }
+  ],
+  "note": "Held Ahold quantity updated to 37 following confirmed 8 December execution. Price review only."
+}

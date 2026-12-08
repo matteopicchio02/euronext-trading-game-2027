@@ -1,23 +1,28 @@
 {
   "read_only": true,
   "enabled": true,
-  "portfolio_file": "data/positions_after_buys_2026-11-20.csv",
+  "portfolio_file": "data/positions_after_rebalance_2026-12-08.csv",
   "position_quantity_column": "quantity_after_user_report",
   "sector_overrides": {
     "OR.PA": "Consumer Discretionary",
     "SRG.MI": "Energy"
   },
-  "position_as_of": "2026-11-20",
-  "price_anchor_date": "2026-11-20",
-  "official_nav_anchor_eur": 49322.18,
-  "cash_eur_assumed_unchanged": 8336.86,
-  "official_nav_source": "NextWise portfolio screenshot 2026-11-20 18:05 CET; after 30 DSY sale and AD/UNA buys",
+  "position_as_of": "2026-12-08",
+  "price_anchor_date": "2026-12-08",
+  "official_nav_anchor_eur": null,
+  "cash_eur_assumed_unchanged": 8345.63,
+  "official_nav_source": null,
   "data_provider": "Euronext verified closes (archived sessions), Yahoo Finance via yfinance (daily panels), ECB reference FX",
   "currency_fx": "ECB D.NOK.EUR.SP00.A is NOK per EUR; EQNR.OL quote is NOK; the other 22 holdings are EUR",
-  "valuation_method": "Direct EUR marks plus the 20 November public cash assumption, with a separate historical NAV-anchored estimate",
-  "data_caveat": "Indicative based on frozen 23 share quantities and cash; NOT a live or official NextWise NAV. External prices and corporate actions may differ from platform marks.",
+  "valuation_method": "Direct external EUR marks plus public model cash; reset reference to first completed post-trade session. No official account anchor.",
+  "data_caveat": "External estimate only. First trade-date close-to-close change uses frozen post-trade quantities, not actual execution-day P&L. Public model cash excludes private account adjustments.",
   "pending_order_states": [],
   "manual_account_events_after_anchor": false,
-  "review_state": "ENABLED_FOR_EXTERNAL_PRICE_MONITOR_ONLY; separate old portfolio NAV workflow remains paused pending synchronized NextWise reconciliation",
-  "stopped_when": "User reports a new transaction, deposit, dividend posting, change in quantity, incomplete prices/FX, or material provider anomaly; update config and price basis before resuming"
+  "review_state": "ENABLED_FOR_EXTERNAL_PRICE_MONITOR_ONLY; first post-trade complete common close pending; old account workflow remains gated",
+  "stopped_when": "User reports a new transaction, deposit, dividend posting, change in quantity, incomplete prices/FX, or material provider anomaly; update config and price basis before resuming",
+  "anchor_mode": "public_close_only",
+  "cash_assumption_date": "2026-12-08",
+  "cash_basis": "Historical public cash baseline plus confirmed 8 December net trade flows; excludes subsequent private account adjustments and dividend credits.",
+  "trade_events_file": "data/trade_events_2026-12-08.csv",
+  "prior_portfolio_file": "data/positions_after_buys_2026-11-20.csv"
 }

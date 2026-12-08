@@ -37,7 +37,9 @@ def main() -> None:
     if args.portfolio:
         pf = pd.read_csv(args.portfolio)
     else:
-        summary, pf = load_published_portfolio()
+        summary, pf = load_published_portfolio(allow_historical=True)
+        if summary['historical_relative_to_active_ledger']:
+            print('HISTORICAL CLOSE — predates active ledger; not current compliance.')
         pf["weight"] = pf.weight_nav_pct / 100
         print(f"External market close: {summary['quote_date']} ({summary['close_source']})")
         print(f"Quantity ledger: {summary['positions_as_of']}. Cash basis: {summary['cash_assumption_date']}.")

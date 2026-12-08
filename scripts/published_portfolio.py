@@ -10,11 +10,21 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_published_portfolio(root: Path = ROOT) -> tuple[dict, pd.DataFrame]:
+def load_published_portfolio(root: Path = ROOT, *, allow_historical: bool = False) -> tuple[dict, pd.DataFrame]:
     directory = root / "reports" / "market_watch"
     summary = json.loads((directory / "latest_summary.json").read_text())
     positions = pd.read_csv(directory / "latest_positions.csv")
     config = json.loads((root / "data" / "market_watch_config.json").read_text())
+    if summary["positions_as_of"] != config["position_as_of"]:
+        if not allow_historical or summary["positions_as_of"] >= config["position_as_of"]:
+            raise ValueError("Latest complete market report predates active holdings; wait for reconciled close")
+        historical = root / "data" / f"market_watch_config_{summary['positions_as_of']}.json"
+        config = json.loads(historical.read_text())
+        if config["position_as_of"] != summary["positions_as_of"]:
+            raise ValueError("Historical configuration date mismatch")
+        summary["historical_relative_to_active_ledger"] = True
+    else:
+        summary["historical_relative_to_active_ledger"] = False
     quantities = pd.read_csv(root / config["portfolio_file"]).set_index("ticker")
     quantities = quantities[config["position_quantity_column"]].sort_index().rename("quantity")
     observed = positions.set_index("ticker").quantity.sort_index()

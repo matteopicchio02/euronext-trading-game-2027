@@ -26,7 +26,7 @@ def test_actual_snapshot_reconciles_and_is_not_the_26_name_draft():
 
 
 def test_compliance_cli_defaults_to_published_close():
-    summary, _ = load_published_portfolio(ROOT)
+    summary, _ = load_published_portfolio(ROOT, allow_historical=True)
     out = subprocess.run([sys.executable, str(ROOT / "scripts/check_compliance.py")],
                          capture_output=True, text=True, check=True).stdout
     assert f"External market close: {summary['quote_date']}" in out

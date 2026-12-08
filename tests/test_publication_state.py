@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_published_positions_match_the_ledger_and_archive():
-    summary, positions = load_published_portfolio(ROOT)
+    summary, positions = load_published_portfolio(ROOT, allow_historical=True)
     date = summary["quote_date"]
     directory = ROOT / "reports" / "market_watch"
     assert date == max(path.stem for path in directory.glob("20??-??-??.md"))

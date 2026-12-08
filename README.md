@@ -30,7 +30,7 @@ I don't have final answers to these questions. The repository records what I've 
 | [Python code](src/alpha/) | Calculate portfolio metrics, run simplified optimisation and compare scenarios | Working research prototype, not a production system |
 | [Tests](tests/) | Check calculations, inputs and reconciliation of portfolio records | Automated regression tests |
 | [Research notes](docs/README.md) | Explain assumptions, investment ideas and decisions | Updated as the game progresses |
-| [Data and snapshots](data/README.md) | Identify the active inputs and dated account records | The public closing report uses the 20 November quantity ledger |
+| [Data and snapshots](data/README.md) | Identify the active inputs and dated account records | The public closing report now uses the dated active ledger selected by configuration |
 | [GitHub Actions](.github/workflows/) | Run tests and scheduled research checks on public price data | Market watch and candidate review run after the close. The historical account workflow is gated |
 
 ### Latest market close
@@ -73,3 +73,6 @@ The [Market Watch workflow](.github/workflows/market_watch_23.yml) runs after Eu
 
 [How the price monitor works and how to run it](docs/monitoring/MARKET_WATCH_23.md).
 
+
+
+**8 December 2026:** [confirmed rotation](reports/research/REBALANCE_2026-12-08.md) updated the [active quantity ledger](data/positions_after_rebalance_2026-12-08.csv). The last complete public close can temporarily predate the new ledger; do not treat it as current holdings. Public cash is a modelling assumption, not the latest private account balance. [Synchronization status](reports/repository_sync/latest.md).

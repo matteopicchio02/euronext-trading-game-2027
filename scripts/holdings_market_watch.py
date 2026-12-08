@@ -73,20 +73,28 @@ def read_watch_inputs(config_path: Path) -> tuple[dict, pd.DataFrame]:
         raise ValueError("Unreviewed listing or quotation currency")
     if len(p) != 23 or not {"DSY.PA", "AD.AS", "UNA.AS", "EQNR.OL"}.issubset(set(p.ticker)):
         raise ValueError("Expected reconciled 23-name portfolio; check executed trades")
-    if dict(zip(p.ticker, p.quantity)).get("DSY.PA") != 60:
+    if config.get("trade_events_file"):
+        from alpha.ledger import replay_confirmed_trades
+        replay_confirmed_trades(ROOT, config, dict(zip(p.ticker, p.quantity)))
+    elif dict(zip(p.ticker, p.quantity)).get("DSY.PA") != 60:
         raise ValueError("DSY post-sale quantity must be verified before monitoring")
-    if dict(zip(p.ticker, p.quantity)).get("AD.AS") != 25:
+    if not config.get("trade_events_file") and dict(zip(p.ticker, p.quantity)).get("AD.AS") != 25:
         raise ValueError("Ahold post-buy quantity must be verified before monitoring")
-    if dict(zip(p.ticker, p.quantity)).get("UNA.AS") != 20:
+    if not config.get("trade_events_file") and dict(zip(p.ticker, p.quantity)).get("UNA.AS") != 20:
         raise ValueError("Unilever post-buy quantity must be verified before monitoring")
     if pd.Timestamp(config["position_as_of"]).date() != pd.Timestamp(config["price_anchor_date"]).date():
         raise ValueError("Quantity snapshot and Yahoo close anchor dates differ")
     if pd.Timestamp(config["price_anchor_date"]).date() > datetime.now(ROME).date():
         raise ValueError("Market watch anchor cannot be in the future")
     cash = float(config["cash_eur_assumed_unchanged"])
-    nav = float(config["official_nav_anchor_eur"])
-    if not np.isfinite([cash, nav]).all() or cash < 0 or nav <= cash:
-        raise ValueError("Invalid cash or screenshot anchor NAV")
+    if not np.isfinite(cash) or cash < 0:
+        raise ValueError("Invalid model cash")
+    if config.get("anchor_mode") != "public_close_only":
+        nav = float(config["official_nav_anchor_eur"])
+        if not np.isfinite(nav) or nav <= cash:
+            raise ValueError("Invalid screenshot anchor NAV")
+    elif config["official_nav_anchor_eur"] is not None:
+        raise ValueError("Public-close mode must not claim an official anchor")
     return config, p
 
 
@@ -153,7 +161,7 @@ def analyze_quotes(
         raise ValueError("At least one ticker has stale/mismatched latest close")
     anchor = pd.Timestamp(config["price_anchor_date"])
     if anchor not in common.index or last < anchor:
-        raise ValueError("Missing dated 20 November market-close anchor")
+        raise ValueError("Missing dated market-close anchor for the current ledger")
     if len(common.loc[:last]) < 2:
         raise ValueError("Need previous close for one-day moves")
     previous = common.index[-2]
@@ -198,18 +206,17 @@ def analyze_quotes(
         raise ValueError("Non-finite derived position value")
 
     cash = float(config["cash_eur_assumed_unchanged"])
-    anchor_nav = float(config["official_nav_anchor_eur"])
+    public_only = config.get("anchor_mode") == "public_close_only"
     quote_equity = float(marks.value_eur_yahoo.sum())
     direct_nav = quote_equity + cash
     anchor_direct_equity = float((marks.quantity * np.asarray(eur_base)).sum())
-    baseline_gap = (anchor_direct_equity + cash) - anchor_nav
-    # A mismatch is EXPECTED between external Yahoo quotes and virtual NextWise.
-    # Large discrepancies make the anchor-based NAV unreliable.
-    if abs(baseline_gap) > 0.12 * anchor_nav:
+    anchor_nav = None if public_only else float(config["official_nav_anchor_eur"])
+    baseline_gap = None if public_only else (anchor_direct_equity + cash) - anchor_nav
+    if not public_only and abs(baseline_gap) > 0.12 * anchor_nav:
         raise ValueError("Yahoo/NextWise anchor gap >12%: manual vendor/FX review")
     change_anchor = float(marks.delta_since_anchor_eur.sum())
-    estimate = anchor_nav + change_anchor
-    if estimate <= 0 or direct_nav <= 0:
+    estimate = None if public_only else anchor_nav + change_anchor
+    if (estimate is not None and estimate <= 0) or direct_nav <= 0:
         raise ValueError("Invalid implied NAV")
 
     adjusted_eur = adj_common[tickers].copy()
@@ -252,10 +259,14 @@ def analyze_quotes(
         "holdings_count": len(tickers),
         "share_quantities_frozen_after_user_report": True,
         "last_observed_nextwise_nav_eur": anchor_nav,
-        "last_observed_nextwise_date": config["price_anchor_date"],
-        "last_observed_nextwise_cash_eur": cash,
+        "last_observed_nextwise_date": None if public_only else config["price_anchor_date"],
+        "last_observed_nextwise_cash_eur": None if public_only else cash,
         "assumed_cash_eur": cash,
-        "cash_assumption_date": config["price_anchor_date"],
+        "cash_assumption_date": config.get("cash_assumption_date", config["price_anchor_date"]),
+        "cash_basis": config.get("cash_basis", "Historical public cash assumption"),
+        "anchor_mode": config.get("anchor_mode", "historical_nextwise"),
+        "public_close_anchor_nav_eur": anchor_direct_equity + cash,
+        "trade_day_fixed_weights_only": previous < pd.Timestamp(config["position_as_of"]) <= last,
         "direct_equity_eur": quote_equity,
         "direct_nav_eur": direct_nav,
         "yahoo_direct_equity_eur": quote_equity,
@@ -289,7 +300,7 @@ def analyze_quotes(
         "risk_history_sessions": len(returns),
         "risk_history_start": adjusted_eur.index[-len(returns)-1].date().isoformat(),
         "data_provider": f"{close_source}; {fx_source}; Yahoo Finance adjusted history for risk",
-        "valuation_caveat": "External, delayed quotes; cash/quantities assumed unchanged since Nov 20. Not official NAV, broker P&L or an executable quote. FX/dividends/fees may differ.",
+        "valuation_caveat": "External, delayed quotes; " + config.get("data_caveat", "Not official NAV, broker P&L or an executable quote."),
     }
     return summary, marks
 
@@ -311,8 +322,14 @@ def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) 
         "",
         "## Indicative portfolio measures",
         "",
-        f"- Historical NextWise NAV anchor ({summary['last_observed_nextwise_date']}): EUR {summary['last_observed_nextwise_nav_eur']:,.2f}.",
-        f"- **Indicative** NAV based on price differences since anchor: EUR {summary['indicative_nav_from_dated_nextwise_anchor_eur']:,.2f}.",
+        (f"- Public close reference: EUR {summary['public_close_anchor_nav_eur']:,.2f}; no official account anchor."
+         if summary.get("anchor_mode") == "public_close_only" else
+         f"- Historical NextWise NAV anchor ({summary['last_observed_nextwise_date']}): EUR {summary['last_observed_nextwise_nav_eur']:,.2f}."),
+        (f"- Model cash basis: {summary['cash_basis']}"
+         if summary.get("anchor_mode") == "public_close_only" else
+         f"- **Indicative** NAV based on price differences since anchor: EUR {summary['indicative_nav_from_dated_nextwise_anchor_eur']:,.2f}."),
+        ("- Trade-date close-to-close attribution holds the new quantities fixed: not actual execution-day P&L."
+         if summary.get("trade_day_fixed_weights_only") else "- Close-to-close attribution holds the documented quantities fixed."),
         f"- Indicative price effect since the anchor: EUR {summary['indicative_change_since_anchor_eur']:+,.2f}.",
         f"- Move from {summary['previous_quote_date']} ({summary['previous_close_source']}): EUR {summary['indicative_change_previous_common_session_eur']:+,.2f} ({summary['return_previous_common_session_pct']:+.3f}%).",
         f"- Local prices: EUR {summary['price_effect_previous_common_session_eur']:+,.2f}. Exchange-rate effect: EUR {summary['fx_effect_previous_common_session_eur']:+,.2f}.",
@@ -423,7 +440,7 @@ def main() -> None:
     save_watch_report(result, marks, args.output_dir)
     print(
         f"Market-price estimate as of {result['quote_date']}: "
-        f"EUR {result['indicative_nav_from_dated_nextwise_anchor_eur']:,.2f}. "
+        f"EUR {result['direct_nav_eur']:,.2f}. "
         "NOT official NextWise value. No orders."
     )
 

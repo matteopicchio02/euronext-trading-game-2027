@@ -188,7 +188,7 @@ def save(result: dict, output: Path) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--rules", type=Path, default=ROOT/"data/price_review_levels_2026-11-20.json")
+    p.add_argument("--rules", type=Path, default=ROOT/"data/price_review_levels_2026-12-08.json")
     p.add_argument("--output-dir", type=Path, default=ROOT/"reports/watchlist")
     p.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
     args = p.parse_args()

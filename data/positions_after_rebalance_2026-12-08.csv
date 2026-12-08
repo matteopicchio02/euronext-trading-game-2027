@@ -1,0 +1,24 @@
+ticker,name,sector,quantity_after_user_report,quantity_before,change_from_user_confirmed_execution,quantity_source
+AI.PA,"Air Liquide","Basic Materials",12,12,0,CARRIED_FORWARD_PRIOR_LEDGER
+AIR.PA,"Airbus","Industrials",7,7,0,CARRIED_FORWARD_PRIOR_LEDGER
+CS.PA,"AXA","Financials",47,47,0,CARRIED_FORWARD_PRIOR_LEDGER
+CAP.PA,"Capgemini","Technology",15,15,0,CARRIED_FORWARD_PRIOR_LEDGER
+DSY.PA,"Dassault Systèmes","Technology",60,60,0,CARRIED_FORWARD_PRIOR_LEDGER
+EDP.LS,"EDP","Utilities",420,420,0,CARRIED_FORWARD_PRIOR_LEDGER
+ENI.MI,"Eni","Energy",55,55,0,CARRIED_FORWARD_PRIOR_LEDGER
+EQNR.OL,"Equinor","Energy",49,49,0,CARRIED_FORWARD_PRIOR_LEDGER
+ENX.PA,"Euronext","Financials",12,12,0,CARRIED_FORWARD_PRIOR_LEDGER
+RACE.MI,"Ferrari","Consumer Discretionary",5,5,0,CARRIED_FORWARD_PRIOR_LEDGER
+G.MI,"Generali","Financials",52,52,0,CARRIED_FORWARD_PRIOR_LEDGER
+HEIA.AS,"Heineken","Consumer Staples",26,29,-3,CONFIRMED_EXECUTION_2026-12-08
+LI.PA,"Klépierre","Real Estate",29,14,15,CONFIRMED_EXECUTION_2026-12-08
+KPN.AS,"KPN","Telecommunications",462,462,0,CARRIED_FORWARD_PRIOR_LEDGER
+OR.PA,"L’Oréal","Consumer Staples",4,5,-1,CONFIRMED_EXECUTION_2026-12-08
+ML.PA,"Michelin","Consumer Discretionary",62,62,0,CARRIED_FORWARD_PRIOR_LEDGER
+PRY.MI,"Prysmian","Industrials",18,18,0,CARRIED_FORWARD_PRIOR_LEDGER
+SAN.PA,"Sanofi","Health Care",25,25,0,CARRIED_FORWARD_PRIOR_LEDGER
+SRG.MI,"Snam","Utilities",336,336,0,CARRIED_FORWARD_PRIOR_LEDGER
+TTE.PA,"TotalEnergies","Energy",26,26,0,CARRIED_FORWARD_PRIOR_LEDGER
+UCB.BR,"UCB","Health Care",6,7,-1,CONFIRMED_EXECUTION_2026-12-08
+AD.AS,"Ahold Delhaize","Consumer Staples",37,25,12,CONFIRMED_EXECUTION_2026-12-08
+UNA.AS,"Unilever PLC","Consumer Staples",20,20,0,CARRIED_FORWARD_PRIOR_LEDGER

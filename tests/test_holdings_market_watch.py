@@ -19,7 +19,7 @@ ROME = ZoneInfo("Europe/Rome")
 
 
 def make_sample():
-    config, positions = read_watch_inputs(ROOT / "data/market_watch_config.json")
+    config, positions = read_watch_inputs(ROOT / "data/market_watch_config_2026-11-20.json")
     morning = pd.read_csv(
         ROOT / "data/portfolio_actual_2026-11-20.csv"
     ).set_index("ticker")
