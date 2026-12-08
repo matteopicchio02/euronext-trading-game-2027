@@ -8,5 +8,6 @@
 The live-data reports value the documented holdings using external market prices and a dated public cash assumption. Use the date in the report to determine which session it covers.
 
 
+- [8 December first complete post-rebalance close](market_watch/2026-12-08.md) and [attribution chart](market_watch/attribution_2026-12-08.svg).
 - [8 December confirmed rotation and fixed-price comparison](research/REBALANCE_2026-12-08.md).
 - [Repository synchronization status](repository_sync/latest.md).

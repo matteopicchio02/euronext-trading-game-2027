@@ -35,7 +35,7 @@ I don't have final answers to these questions. The repository records what I've 
 
 ### Latest market close
 
-The [latest market report](reports/market_watch/latest.md) values all 23 recorded holdings and shows the previous common session, local-price and exchange-rate contributions, concentration, sector attribution and historical risk. The [1 December 2026 close](reports/market_watch/2026-12-01.md) uses verified Euronext closes and ECB reference FX. The external portfolio estimate uses the historical public cash baseline.
+The [latest market report](reports/market_watch/latest.md) values all 23 recorded holdings and shows the previous common session, local-price and exchange-rate contributions, concentration, sector attribution and historical risk. The [1 December 2026 close](reports/market_watch/2026-12-01.md) uses verified Euronext closes and ECB reference FX. The external portfolio estimate uses the public cash assumption specified by the active configuration.
 
 The latest published NextWise profile observation in this repository is dated **23 November 2026 at 10:15 CET**. It shows a portfolio value of **€49,334.92** and cumulative performance of **−1.67%**. The profile did not show cash, holdings or execution details. [Profile observation](reports/snapshots/NEXTWISE_PROFILE_2026-11-23_1015.md) · [Historical account observations](data/nextwise_nav_snapshots.csv).
 
@@ -43,7 +43,7 @@ The latest published NextWise profile observation in this repository is dated **
 
 The competition is played with **virtual money**. My starting allocation was **€50,000**, and the game runs from **5 October 2026 to 9 April 2027**.
 
-The public account reconciliation for the current quantity ledger is dated **20 November 2026 at 18:05 CET**.
+The historical public account reconciliation for the November quantity ledger is dated **20 November 2026 at 18:05 CET**.
 
 | NextWise account measure | Last documented value |
 |---|---:|
@@ -75,4 +75,4 @@ The [Market Watch workflow](.github/workflows/market_watch_23.yml) runs after Eu
 
 
 
-**8 December 2026:** [confirmed rotation](reports/research/REBALANCE_2026-12-08.md) updated the [active quantity ledger](data/positions_after_rebalance_2026-12-08.csv). The last complete public close can temporarily predate the new ledger; do not treat it as current holdings. Public cash is a modelling assumption, not the latest private account balance. [Synchronization status](reports/repository_sync/latest.md).
+**8 December 2026:** [confirmed rotation](reports/research/REBALANCE_2026-12-08.md) updated the [active quantity ledger](data/positions_after_rebalance_2026-12-08.csv). The [first complete close on the revised ledger](reports/market_watch/2026-12-08.md) includes a [price and FX attribution chart](reports/market_watch/attribution_2026-12-08.svg). Public cash is a modelling assumption, not the latest private account balance. [Synchronization status](reports/repository_sync/latest.md).

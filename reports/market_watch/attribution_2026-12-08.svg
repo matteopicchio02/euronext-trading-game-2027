@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="403.2pt" viewBox="0 0 756 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Project Alpha · 8 December closing-price attribution</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Project Alpha · 8 December closing-price attribution</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 756 403.2
+L 756 0
+L 0 0
+z
+" style="fill: #f6f7f5"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 181.44 314.496
+L 695.52 314.496
+L 695.52 96.768
+L 181.44 96.768
+z
+" style="fill: #f6f7f5"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 389.23266 314.496
+L 389.23266 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #86958e; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_2">
+      <path d="M 196.295892 314.496
+L 196.295892 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #d8dfdb; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_3"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="196.295892" y="329.094438" transform="rotate(-0 196.295892 329.094438)">-40 EUR</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_4">
+      <path d="M 292.764276 314.496
+L 292.764276 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #d8dfdb; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="292.764276" y="329.094438" transform="rotate(-0 292.764276 329.094438)">-20 EUR</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_6">
+      <path d="M 389.23266 314.496
+L 389.23266 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #d8dfdb; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="389.23266" y="329.094438" transform="rotate(-0 389.23266 329.094438)">0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_8">
+      <path d="M 485.701044 314.496
+L 485.701044 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #d8dfdb; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="485.701044" y="329.094438" transform="rotate(-0 485.701044 329.094438)">+20 EUR</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_10">
+      <path d="M 582.169428 314.496
+L 582.169428 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #d8dfdb; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="582.169428" y="329.094438" transform="rotate(-0 582.169428 329.094438)">+40 EUR</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_12">
+      <path d="M 678.637812 314.496
+L 678.637812 96.768
+" clip-path="url(#pff828d2cf4)" style="fill: none; stroke: #d8dfdb; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="678.637812" y="329.094438" transform="rotate(-0 678.637812 329.094438)">+60 EUR</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_14"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="298.248002" transform="rotate(-0 174.44 298.248002)">EDP</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="272.871778" transform="rotate(-0 174.44 272.871778)">Heineken</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_16"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="247.495554" transform="rotate(-0 174.44 247.495554)">Snam</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="222.119331" transform="rotate(-0 174.44 222.119331)">Prysmian</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="196.743107" transform="rotate(-0 174.44 196.743107)">Generali</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="171.366883" transform="rotate(-0 174.44 171.366883)">UCB</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="145.990659" transform="rotate(-0 174.44 145.990659)">AXA</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_21"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="174.44" y="120.614436" transform="rotate(-0 174.44 120.614436)">Capgemini</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 389.23266 304.599273
+L 239.32103 304.599273
+L 239.32103 284.298294
+L 389.23266 284.298294
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #af493d"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 389.23266 279.223049
+L 243.757877 279.223049
+L 243.757877 258.92207
+L 389.23266 258.92207
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #af493d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 389.23266 253.846825
+L 262.820378 253.846825
+L 262.820378 233.545846
+L 389.23266 233.545846
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #af493d"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 389.23266 228.470601
+L 293.729092 228.470601
+L 293.729092 208.169622
+L 389.23266 208.169622
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #af493d"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 389.23266 203.094378
+L 439.396411 203.094378
+L 439.396411 182.793399
+L 389.23266 182.793399
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #075554"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 389.23266 177.718154
+L 467.372404 177.718154
+L 467.372404 157.417175
+L 389.23266 157.417175
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #075554"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 389.23266 152.34193
+L 484.44654 152.34193
+L 484.44654 132.040951
+L 389.23266 132.040951
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #075554"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 389.23266 126.965706
+L 627.992131 126.965706
+L 627.992131 106.664727
+L 389.23266 106.664727
+z
+" clip-path="url(#pff828d2cf4)" style="fill: #075554"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182a34" x="233.291756" y="297.208158" transform="rotate(-0 233.291756 297.208158)">-31.08</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182a34" x="237.728603" y="271.831934" transform="rotate(-0 237.728603 271.831934)">-30.16</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182a34" x="256.791104" y="246.455711" transform="rotate(-0 256.791104 246.455711)">-26.21</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182a34" x="287.699818" y="221.079487" transform="rotate(-0 287.699818 221.079487)">-19.80</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182a34" x="445.425685" y="195.703263" transform="rotate(-0 445.425685 195.703263)">+10.40</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182a34" x="473.401678" y="170.327039" transform="rotate(-0 473.401678 170.327039)">+16.20</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182a34" x="490.475814" y="144.950816" transform="rotate(-0 490.475814 144.950816)">+19.74</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182a34" x="634.021405" y="119.574592" transform="rotate(-0 634.021405 119.574592)">+49.50</text>
+   </g>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182a34" x="60.48" y="32.256" transform="rotate(-0 60.48 32.256)">Project Alpha · Closing-price attribution</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #566976" x="60.48" y="60.48" transform="rotate(-0 60.48 60.48)">7–8 December 2026  /  Largest movements in the 23-holding model</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182a34" x="60.48" y="361.6704" transform="rotate(-0 60.48 361.6704)">All 23 holdings: local prices -104.42 EUR  ·  FX +8.07 EUR  ·  Total -96.36 EUR</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #566976" x="60.48" y="379.8144" transform="rotate(-0 60.48 379.8144)">Yahoo Finance and ECB. Fixed post-trade quantities. External estimate, not account P&amp;L.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pff828d2cf4">
+   <rect x="181.44" y="96.768" width="514.08" height="217.728"/>
+  </clipPath>
+ </defs>
+</svg>

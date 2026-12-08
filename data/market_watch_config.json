@@ -18,7 +18,7 @@
   "data_caveat": "External estimate only. First trade-date close-to-close change uses frozen post-trade quantities, not actual execution-day P&L. Public model cash excludes private account adjustments.",
   "pending_order_states": [],
   "manual_account_events_after_anchor": false,
-  "review_state": "ENABLED_FOR_EXTERNAL_PRICE_MONITOR_ONLY; first post-trade complete common close pending; old account workflow remains gated",
+  "review_state": "ENABLED_FOR_EXTERNAL_PRICE_MONITOR_ONLY; post-trade public-close basis active; old account workflow remains gated",
   "stopped_when": "User reports a new transaction, deposit, dividend posting, change in quantity, incomplete prices/FX, or material provider anomaly; update config and price basis before resuming",
   "anchor_mode": "public_close_only",
   "cash_assumption_date": "2026-12-08",

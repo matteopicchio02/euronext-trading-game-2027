@@ -10,23 +10,23 @@ The new `scripts/holdings_market_watch.py` follows the **23 user-reported curren
 
 ## How it works
 
-1. Load `data/positions_after_buys_2026-11-20.csv`, currently 23 distinct holdings; verify positive quantities, ticker formats and 60/25/20 shares for DSY/AD/UNA.
-2. Load `data/market_watch_config.json`. The public 20 November capital reconciliation provides a historical anchor of **€49,322.18 NAV** and **€8,336.86 cash**. The monitor continues to assume this cash amount. The configuration maps L’Oréal to consumer discretionary and Snam to energy for reporting.
-3. Retrieve Yahoo Finance daily **Close** and **Adj Close** for all 23 holdings and use the [ECB reference series](https://data-api.ecb.europa.eu/service/data/EXR/D.NOK.EUR.SP00.A) for NOK per EUR. [Verified Euronext closes](../../data/verified_market_closes.csv) take precedence on archived dates, including 30 November and 1 December. Those two dates were checked for corporate actions before carrying forward a missing adjustment factor.
-4. Calculate a EUR quote for each position (`quantity × quote`), a price-movement contribution since the **20 Nov closing-price anchor** and a change from the prior common trading session.
-5. Compute **an indicative NAV scenario** by adding the aggregate external-market price change to the **dated, official NextWise NAV anchor**. It assumes no later trades, withdrawals, dividends or unrecorded cash movements.
+1. Read [the active configuration](../../data/market_watch_config.json) and load the referenced quantity ledger. Validate unique tickers, positive integer quantities and consistency with the documented execution replay.
+2. Use the reference date and public cash basis from that configuration. The 8 December ledger uses its first complete public close and has no current NextWise NAV anchor. The configuration maps L’Oréal to consumer discretionary and Snam to energy for reporting.
+3. Retrieve Yahoo Finance daily **Close** and **Adj Close** for all holdings and use the [ECB reference series](https://data-api.ecb.europa.eu/service/data/EXR/D.NOK.EUR.SP00.A) for NOK per EUR. [Verified Euronext closes](../../data/verified_market_closes.csv) take precedence on archived dates, including 30 November and 1 December. Those two dates were checked for corporate actions before carrying forward a missing adjustment factor.
+4. Calculate each position's EUR value from quantity times its converted close. Calculate changes since the reference close and since the previous common session using fixed quantities.
+5. Calculate `direct_nav_eur` as the sum of external equity values and the public cash assumption. On the rebalance date, the post-trade quantities apply to both closes. This excludes execution effects and actual account cash movements.
 6. Compute volatility, Gaussian 95% one-day VaR, fixed-weight drawdown, HHI, diversification ratio and sector attribution using external position weights. The 5/10/40 model reports both total NAV and equity-only bases. For the one-session move, price changes use the previous rate and the FX effect uses the current local price.
 7. Save the dated results to `reports/market_watch/YYYY-MM-DD.md`, `latest.md`, `latest_positions.csv` and `latest_summary.json`.
 
 ### Why the two valuations may differ
 
-The report includes an estimate anchored to a historical NextWise observation and a direct external valuation using closing marks plus assumed cash. Feed timing, corporate actions, settlement FX and cash flows can produce different results.
+The archived November-basis reports include an additional estimate anchored to a dated NextWise observation. The [first post-rebalance report](../../reports/market_watch/2026-12-08.md) uses the direct external valuation. Feed timing, corporate actions, settlement FX and cash flows can produce different results.
 
 The historical acquisition prices of Ahold and Unilever are *not inferred* from quote changes or the combined order limits. Price performance from an anchor is different from the actual gain/loss since buying.
 
 ## Where and when it runs
 
-GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **20:17 UTC** (**21:17 CET / 22:17 CEST**), with a recovery run at **21:17 UTC** (**22:17 CET / 23:17 CEST**). A scheduled run skips a session already present in the dated and latest outputs. Data collection gets up to three attempts. A run publishes only after the full quote and FX checks succeed. GitHub may delay scheduled jobs.
+GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **20:17 UTC** (**21:17 CET / 22:17 CEST**), with a recovery run at **21:17 UTC** (**22:17 CET / 23:17 CEST**). The [official exchange calendar](https://www.euronext.com/en/trading/trading-hours-holidays) determines the expected cash session. A scheduled run skips a session already present in the dated and latest outputs. Data collection gets up to three attempts. A run publishes only after the full quote and FX checks succeed. GitHub may delay scheduled jobs.
 
 For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. The monitor rejects same-day runs before **18:00 Europe/Rome**. After that cutoff, it requires all current quotes and FX to share the session date. Verified exchange rows take precedence for the sessions in the archive.
 

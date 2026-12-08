@@ -15,4 +15,4 @@ From the repository root, install the package with `python -m pip install -e ".[
 `candidate_allocation_gate` and `valuation_scenarios` reproduce the dated November studies. The original `daily_portfolio_monitor` is gated because its anchor belongs to the old 21-position portfolio. [Data index](../data/README.md) · [Current reports](../reports/README.md)
 
 
-The active configuration selects the 8 December confirmed ledger and a public-close anchor, not an official account anchor. The compliance CLI clearly labels historical output pending the first complete post-trade close. The market watch replays confirmed trades before valuation.
+The active configuration selects the 8 December confirmed ledger and a public-close anchor, not an official account anchor. The compliance CLI labels explicitly requested historical output when its quantity ledger differs from the active one. The market watch replays confirmed trades before valuation.
