@@ -11,3 +11,8 @@
 | [Pre-trade archive](portfolio_actual_2026-11-20.csv), [earlier 21-name snapshot](portfolio_actual_2026-11-18.csv) and [26-name draft](portfolio_v1.csv) | Fixed inputs for historical studies. The pre-trade and post-trade datasets describe different times. |
 
 [Data dictionary](../docs/methodology/DATA_DICTIONARY.md) · [Current reports](../reports/README.md)
+
+
+## Active December ledger
+
+[8 December quantities](positions_after_rebalance_2026-12-08.csv), [confirmed executions](trade_events_2026-12-08.csv), [price review](price_review_levels_2026-12-08.json) and [active configuration](market_watch_config.json) supersede the November monitoring inputs. Historical files and the [November configuration](market_watch_config_2026-11-20.json) are preserved for replay. The model cash is a public assumption excluding later private credits.

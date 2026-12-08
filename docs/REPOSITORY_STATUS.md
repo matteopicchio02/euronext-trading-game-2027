@@ -28,3 +28,8 @@ The latest complete public snapshot is in [Market Watch](../reports/market_watch
 ## Publication timing
 
 Market Watch and the candidate review publish after the European close. A completed common session may remain the latest available over a holiday, on a weekend or while a source is delayed. An earlier diagnostic or a lower-priority source for the same date cannot replace a verified current publication. Account quantities remain tied to the last documented executions and cash remains the stated public modelling assumption. The published market estimate and the platform's balance or ranking each have their own date and source.
+
+
+## 8 December transition
+
+[Confirmed rebalance](../reports/research/REBALANCE_2026-12-08.md) and [active ledger](../data/positions_after_rebalance_2026-12-08.csv) replace the November monitoring inputs. Earlier reports remain dated archives. The first complete post-trade session is pending. See [synchronization status](../reports/repository_sync/latest.md).

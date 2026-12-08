@@ -54,7 +54,7 @@ jobs:
       - name: Validate read-only portfolio ledger and market watch calculations
         if: steps.publication.outputs.required == 'true'
         run: |
-          python -m pytest -q tests/test_holdings_market_watch.py
+          python -m pytest -q tests/test_holdings_market_watch.py tests/test_rebalance_2026_12_08.py
 
       - name: Compute dated external market quotes and indicative risk
         if: steps.publication.outputs.required == 'true'

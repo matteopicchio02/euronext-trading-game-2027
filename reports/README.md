@@ -6,3 +6,7 @@
 - [Archived 21-position monitoring](daily/README.md), [historical research](research/) and [backtesting](backtesting/SIMULATION_RESULTS.md).
 
 The live-data reports value the documented holdings using external market prices and a dated public cash assumption. Use the date in the report to determine which session it covers.
+
+
+- [8 December confirmed rotation and fixed-price comparison](research/REBALANCE_2026-12-08.md).
+- [Repository synchronization status](repository_sync/latest.md).

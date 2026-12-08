@@ -57,3 +57,8 @@ The last command accesses public Yahoo data. The diagnostic `--allow-stale` opti
 When I ask ChatGPT for a market update, it should first read the **current 23-name ledger, latest market-watch result and recent company/market announcements**, rather than requesting screenshots of every position. I only need to supply **new virtual-account actions** (buy/sell/execution, dividend posting or changed cash) and, occasionally, a single **NextWise overview** to assess model drift.
 
 This is a **learning tool and virtual research project**, not an advisory service, a guaranteed valuation or a certified score for the competition.
+
+
+## Active configuration after 8 December 2026
+
+The November setup described above is historical. The active configuration selects the dated post-rotation quantity ledger, validates it against confirmed trade records and uses public model cash. The new reference date is the first completed 8 December post-trade close; there is no new official account anchor. `direct_nav_eur` is the primary public valuation and historical NextWise anchor fields may be null. The day-of-trade fixed-quantity attribution is a counterfactual, not actual execution-day P&L. Consumers must distinguish the last complete report date from the active quantity date; the default loader fails closed if they disagree. Explicit historical readers label the older report. No private account data or screenshots are needed for publication.
