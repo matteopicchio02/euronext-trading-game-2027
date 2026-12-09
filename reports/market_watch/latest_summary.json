@@ -1,8 +1,8 @@
 {
   "status": "MARKET_DATA_ESTIMATE_NOT_NEXTWISE",
-  "quote_date": "2026-12-08",
-  "previous_quote_date": "2026-12-07",
-  "generated_at_rome": "2026-12-08T23:51:29+01:00",
+  "quote_date": "2026-12-09",
+  "previous_quote_date": "2026-12-08",
+  "generated_at_rome": "2026-12-09T23:50:36+01:00",
   "positions_as_of": "2026-12-08",
   "holdings_count": 23,
   "share_quantities_frozen_after_user_report": true,
@@ -14,134 +14,134 @@
   "cash_basis": "Historical public cash baseline plus confirmed 8 December net trade flows; excludes subsequent private account adjustments and dividend credits.",
   "anchor_mode": "public_close_only",
   "public_close_anchor_nav_eur": 51541.84483378579,
-  "trade_day_fixed_weights_only": true,
-  "direct_equity_eur": 43196.214833785794,
-  "direct_nav_eur": 51541.84483378579,
-  "yahoo_direct_equity_eur": 43196.214833785794,
-  "yahoo_direct_nav_eur": 51541.84483378579,
+  "trade_day_fixed_weights_only": false,
+  "direct_equity_eur": 43207.512299534545,
+  "direct_nav_eur": 51553.14229953454,
+  "yahoo_direct_equity_eur": 43207.512299534545,
+  "yahoo_direct_nav_eur": 51553.14229953454,
   "yahoo_to_nextwise_anchor_gap_eur": null,
   "indicative_nav_from_dated_nextwise_anchor_eur": null,
-  "indicative_change_since_anchor_eur": 0.0,
-  "indicative_change_previous_common_session_eur": -96.35846890783097,
-  "price_effect_previous_common_session_eur": -104.42404390748365,
-  "fx_effect_previous_common_session_eur": 8.065574999652695,
-  "return_previous_common_session_pct": -0.1866030627421241,
-  "annualized_volatility_pct_model": 7.76763173630777,
-  "gaussian_var_1d_95_eur_model": 414.8351738098166,
-  "hhi_equity_normalized_model": 0.04526170698191556,
-  "hhi_nav_excluding_cash_model": 0.031790868694114835,
-  "hhi_nav_including_cash_bucket_model": 0.05800879477927599,
+  "indicative_change_since_anchor_eur": 11.297465748744898,
+  "indicative_change_previous_common_session_eur": 11.297465748744955,
+  "price_effect_previous_common_session_eur": 12.553028863262455,
+  "fx_effect_previous_common_session_eur": -1.2555631145175064,
+  "return_previous_common_session_pct": 0.021919017033979818,
+  "annualized_volatility_pct_model": 7.76720210191739,
+  "gaussian_var_1d_95_eur_model": 414.90315168277067,
+  "hhi_equity_normalized_model": 0.045288019925782304,
+  "hhi_nav_excluding_cash_model": 0.03181204395241841,
+  "hhi_nav_including_cash_bucket_model": 0.05801848039197449,
   "ucits_direct_issuers_nav_model": {
     "compliant": true,
-    "max_weight": 0.04793677940213706,
+    "max_weight": 0.0479553694394984,
     "sum_above_threshold": 0.0,
     "violations": []
   },
   "ucits_direct_issuers_equity_model": {
     "compliant": true,
-    "max_weight": 0.05719829978815359,
-    "sum_above_threshold": 0.2692286804408303,
+    "max_weight": 0.05721805892462463,
+    "sum_above_threshold": 0.26945199127979824,
     "violations": []
   },
-  "max_drawdown_fixed_weight_history_pct_model": -4.338275816279202,
+  "max_drawdown_fixed_weight_history_pct_model": -4.334597299617037,
   "sector_attribution_model": {
     "Basic Materials": {
-      "weight_nav_pct": 4.51345894743626,
-      "risk_contribution_pct": 5.72695010755549,
-      "delta_one_session_eur": -13.67999267578125
+      "weight_nav_pct": 4.491520743998009,
+      "risk_contribution_pct": 5.69579137062953,
+      "delta_one_session_eur": -10.7999267578125
     },
     "Consumer Discretionary": {
-      "weight_nav_pct": 11.166286346287679,
-      "risk_contribution_pct": 14.776878331860193,
-      "delta_one_session_eur": -8.229934692382812
+      "weight_nav_pct": 11.232603686324275,
+      "risk_contribution_pct": 14.868667544345556,
+      "delta_one_session_eur": 35.45018005371094
     },
     "Consumer Staples": {
-      "weight_nav_pct": 9.352478551966986,
-      "risk_contribution_pct": 13.030301682584623,
-      "delta_one_session_eur": -43.81004333496094
+      "weight_nav_pct": 9.261045790984454,
+      "risk_contribution_pct": 12.885616125350948,
+      "delta_one_session_eur": -46.07986831665039
     },
     "Energy": {
-      "weight_nav_pct": 14.13560317308878,
-      "risk_contribution_pct": 8.59019098406407,
-      "delta_one_session_eur": -54.64276780462051
+      "weight_nav_pct": 14.156145420530045,
+      "risk_contribution_pct": 8.565614890997065,
+      "delta_one_session_eur": 12.187138981777178
     },
     "Financials": {
-      "weight_nav_pct": 13.02962662610624,
-      "risk_contribution_pct": 15.19062114776198,
-      "delta_one_session_eur": 37.34002685546875
+      "weight_nav_pct": 13.110005970140799,
+      "risk_contribution_pct": 15.298260359000839,
+      "delta_one_session_eur": 42.91009521484375
     },
     "Health Care": {
-      "weight_nav_pct": 8.398904100112688,
-      "risk_contribution_pct": 15.741920378886165,
-      "delta_one_session_eur": 11.450202941894531
+      "weight_nav_pct": 8.390662053124107,
+      "risk_contribution_pct": 15.70628885008719,
+      "delta_one_session_eur": -3.3001708984375
     },
     "Industrials": {
-      "weight_nav_pct": 6.287046965247448,
-      "risk_contribution_pct": 5.017468080989355,
-      "delta_one_session_eur": -31.560028076171875
+      "weight_nav_pct": 6.308829750358516,
+      "risk_contribution_pct": 5.084441504833891,
+      "delta_one_session_eur": 11.939987182617188
     },
     "Real Estate": {
-      "weight_nav_pct": 2.221340719209872,
-      "risk_contribution_pct": 2.085468340167225,
-      "delta_one_session_eur": -10.440017700195312
+      "weight_nav_pct": 2.1848522789952582,
+      "risk_contribution_pct": 2.052367827248103,
+      "delta_one_session_eur": -18.559982299804688
     },
     "Technology": {
-      "weight_nav_pct": 6.5128637498311,
-      "risk_contribution_pct": 11.293277600365265,
-      "delta_one_session_eur": 54.30004119873047
+      "weight_nav_pct": 6.523947877337888,
+      "risk_contribution_pct": 11.352030021586536,
+      "delta_one_session_eur": 6.450004577636719
     },
     "Telecommunications": {
-      "weight_nav_pct": 4.008517861669893,
-      "risk_contribution_pct": 4.028158080290022,
-      "delta_one_session_eur": -6.00600528717041
+      "weight_nav_pct": 3.9628311236722094,
+      "risk_contribution_pct": 3.9692254081893217,
+      "delta_one_session_eur": -23.100088119506836
     },
     "Utilities": {
-      "weight_nav_pct": 4.181922463453853,
-      "risk_contribution_pct": 4.518765265475622,
-      "delta_one_session_eur": -31.0799503326416
+      "weight_nav_pct": 4.1891531475715444,
+      "risk_contribution_pct": 4.521696097731024,
+      "delta_one_session_eur": 4.200096130371094
     }
   },
-  "diversification_ratio_model": 2.836355927447562,
-  "cash_weight_pct_model": 16.191950495589207,
-  "equity_weight_pct_model": 83.8080495044108,
-  "paris_listing_pct_nav_model": 40.77485047812303,
-  "fx_nok_per_eur": 10.6955,
+  "diversification_ratio_model": 2.8370814027572324,
+  "cash_weight_pct_model": 16.18840215696289,
+  "equity_weight_pct_model": 83.8115978430371,
+  "paris_listing_pct_nav_model": 40.86445434303624,
+  "fx_nok_per_eur": 10.703,
   "fx_source": "ECB EUR/NOK reference rate",
   "close_source": "Yahoo Finance daily Close",
   "previous_close_source": "Yahoo Finance daily Close",
   "risk_history_sessions": 252,
-  "risk_history_start": "2025-12-04",
+  "risk_history_start": "2025-12-05",
   "data_provider": "Yahoo Finance daily Close; ECB EUR/NOK reference rate; Yahoo Finance adjusted history for risk",
   "valuation_caveat": "External, delayed quotes; External estimate only. First trade-date close-to-close change uses frozen post-trade quantities, not actual execution-day P&L. Public model cash excludes private account adjustments.",
   "terminal_quote_timestamps_rome": {
-    "AI.PA": "2026-12-08T17:35:25+01:00",
-    "AIR.PA": "2026-12-08T17:37:53+01:00",
-    "CS.PA": "2026-12-08T17:39:29+01:00",
-    "CAP.PA": "2026-12-08T17:38:33+01:00",
-    "DSY.PA": "2026-12-08T17:37:06+01:00",
-    "EDP.LS": "2026-12-08T17:35:22+01:00",
-    "ENI.MI": "2026-12-08T17:35:58+01:00",
-    "EQNR.OL": "2026-12-08T16:27:05+01:00",
-    "ENX.PA": "2026-12-08T17:35:18+01:00",
-    "RACE.MI": "2026-12-08T17:37:10+01:00",
-    "G.MI": "2026-12-08T17:36:03+01:00",
-    "HEIA.AS": "2026-12-08T17:35:16+01:00",
-    "LI.PA": "2026-12-08T17:35:27+01:00",
-    "KPN.AS": "2026-12-08T17:35:52+01:00",
-    "OR.PA": "2026-12-08T17:39:38+01:00",
-    "ML.PA": "2026-12-08T17:35:09+01:00",
-    "PRY.MI": "2026-12-08T17:38:03+01:00",
-    "SAN.PA": "2026-12-08T17:39:29+01:00",
-    "SRG.MI": "2026-12-08T17:39:29+01:00",
-    "TTE.PA": "2026-12-08T17:40:00+01:00",
-    "UCB.BR": "2026-12-08T17:36:53+01:00",
-    "AD.AS": "2026-12-08T17:35:02+01:00",
-    "UNA.AS": "2026-12-08T17:35:11+01:00"
+    "AI.PA": "2026-12-09T17:39:47+01:00",
+    "AIR.PA": "2026-12-09T17:39:49+01:00",
+    "CS.PA": "2026-12-09T17:35:18+01:00",
+    "CAP.PA": "2026-12-09T17:39:21+01:00",
+    "DSY.PA": "2026-12-09T17:35:14+01:00",
+    "EDP.LS": "2026-12-09T17:35:00+01:00",
+    "ENI.MI": "2026-12-09T17:35:50+01:00",
+    "EQNR.OL": "2026-12-09T16:28:24+01:00",
+    "ENX.PA": "2026-12-09T17:37:02+01:00",
+    "RACE.MI": "2026-12-09T17:38:10+01:00",
+    "G.MI": "2026-12-09T17:35:45+01:00",
+    "HEIA.AS": "2026-12-09T17:35:03+01:00",
+    "LI.PA": "2026-12-09T17:35:02+01:00",
+    "KPN.AS": "2026-12-09T17:35:09+01:00",
+    "OR.PA": "2026-12-09T17:35:05+01:00",
+    "ML.PA": "2026-12-09T17:35:21+01:00",
+    "PRY.MI": "2026-12-09T17:39:34+01:00",
+    "SAN.PA": "2026-12-09T17:36:14+01:00",
+    "SRG.MI": "2026-12-09T17:35:30+01:00",
+    "TTE.PA": "2026-12-09T17:37:50+01:00",
+    "UCB.BR": "2026-12-09T17:35:25+01:00",
+    "AD.AS": "2026-12-09T17:35:10+01:00",
+    "UNA.AS": "2026-12-09T17:35:37+01:00"
   },
   "benchmark_reference": {
     "ticker": "EXSA.DE",
-    "previous_close_eur": 65.04000091552734,
-    "close_eur": 64.9000015258789,
-    "adjusted_return_pct": -0.21525121106665823
+    "previous_close_eur": 64.9000015258789,
+    "close_eur": 65.1500015258789,
+    "adjusted_return_pct": 0.3852080032699323
   }
 }

@@ -1,18 +1,21 @@
-# Repository synchronization — 2026-12-08 close
+# Repository synchronization — 2026-12-09 close
 
-Common Euronext cash session: **2026-12-08**, Europe/Rome. The cash session was open across the monitored venues. Milan had no after-hours session. Verified input SHA: `979033450dc5fcda5653d61e401bf9b42c4583e6`. This dated record is part of the closing update.
+Expected common cash session: **2026-12-09**, Europe/Rome. Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris were open. Input main SHA: `430350837e190b505102306a2ba7c8d227a2178b`. This dated record accompanies the closing publication.
 
 | Area | State | Verification and changes |
 |---|---|---|
-| `README.md`, `docs/` | UPDATED | Active ledger, valuation methodology, first completed close and links reconciled. Dated governance studies, PDF and templates preserved. |
-| `data/` | UPDATED | Publication state in active configuration refreshed. Replayed five previously published executions against the active ledger and matched all 23 quantities. Historical inputs, quantities and public model cash unchanged. |
-| `notebooks/` | UPDATED | Executed all cells of notebook 05 offline against the published inputs and validated the results. The committed notebook clears cell outputs to comply with the repository invariant. Reviewed five dated notebooks for dependencies on the latest close. They retain their historical inputs and documented reproducibility limits. |
-| `scripts/`, `src/` | UPDATED | Clarified the compliance entry point in the script index. Executed both production monitor commands. Source code unchanged and exercised by the full suite. |
-| `tests/` | VERIFIED_NO_CHANGE | Full suite executed locally (106 passed). The CI failure on the initial publication exposed saved notebook outputs, which were cleared before re-running the suite. Existing tests cover trade replay, output schema, the post-trade attribution flag and the obsolete-ledger gate. |
-| `reports/` | UPDATED | Market JSON, matched latest and dated Markdown/CSV, two-entry candidate report and dated Markdown, attribution SVG, and indexes. Verified 23/23 closing prices and BCE EUR/NOK on both common sessions. Archives through 7 December preserved. |
-| `.github/workflows/` | BLOCKED | Python CI passed for the input SHA on Python 3.10 and 3.12. The previous market and candidate jobs ran in the morning from an old SHA and failed the close guard. No qualifying run on the active SHA was available for recovery. Separate scheduled writers do not provide full-repository atomic publication. This recovery packages the dependent outputs in one commit. |
-| Other root files | VERIFIED_NO_CHANGE | Reviewed tracked root entries. Package configuration, licence and ignore rules required no change. |
+| `README.md`, `docs/` | VERIFIED_NO_CHANGE | Checked index links, methodology and active-ledger provenance. Historical governance, templates and documentation retain their dated scope. |
+| `data/` | VERIFIED_NO_CHANGE | Replayed the existing five public executions. All 23 unique quantities match the active ledger and are unchanged from 8 December. Checked dated public cash model, positive raw and adjusted prices, and matching ECB EUR/NOK observations. |
+| `notebooks/` | VERIFIED_NO_CHANGE | Executed every code cell of the latest-close notebook offline against the 9 December outputs. The notebook reads the published files dynamically. Five other notebooks use historical inputs and methods. |
+| `scripts/` | VERIFIED_NO_CHANGE | Ran both production monitor entry points and the compliance command. |
+| `src/alpha/` | VERIFIED_NO_CHANGE | Full suite exercised the unchanged valuation, concentration and risk functions. |
+| `tests/` | VERIFIED_NO_CHANGE | Full suite executed locally (106 passed). Tested the staged content and left the suite unchanged. |
+| `reports/market_watch/`, `reports/watchlist/` | UPDATED | 23/23 closes, two candidate reviews, date-aligned daily closes and ECB exchange rates, identical dated Markdown and position CSV mirrors, JSON metadata and attribution chart. |
+| `reports/repository_sync/`, `reports/README.md` | UPDATED | Dated synchronization, latest pointer and index links. |
+| `reports/backtesting/`, `daily/`, `intraday/`, `research/`, `snapshots/` | VERIFIED_NO_CHANGE | Checked scope and indexes. Existing dated material, including the 7 December close and the 8 December trade-day attribution, was preserved. |
+| `.github/workflows/` | BLOCKED | Input SHA passed Python CI on 3.10 and 3.12. The two market runs available for 9 December started in the morning and hit the pre-close guard. A retry of the existing writers would publish to main in separate commits. The full publication was therefore recovered in one fast-forward commit from the clean input SHA. Integrated publication in Actions remains pending. |
+| Other tracked root files | VERIFIED_NO_CHANGE | Package configuration, licence and ignore rules reviewed. |
 
-Validation executed: `python -m scripts.holdings_market_watch`, `python -m scripts.watchlist_price_review`, `python -m pytest -q`, and offline execution of `notebooks/05_latest_public_close.ipynb` with IPython in-process. Cross-checked the official calendar and the ECB fix of 10.6955 NOK per EUR. The 8 December attribution applies post-trade quantities at both closes and excludes execution-day account P&L.
+Validation executed: both monitor scripts, `python -m scripts.check_compliance`, `python -m pytest -q`, offline notebook cell execution, schema and exact mirror checks, closing snapshots and FX cross-check, SVG parsing, local index link checks and archive preservation. The ECB fix was **10.7030 NOK per EUR**, versus **10.6955** on 8 December. Only the public model cash and public prices are used.
 
-[Official calendar](https://www.euronext.com/en/trading/trading-hours-holidays) · [Input SHA CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48074592902) · [Previous market job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48008155652) · [Previous candidate job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48006240102) · [Market close](../market_watch/2026-12-08.md) · [Candidate review](../watchlist/2026-12-08.md).
+[Official calendar](https://www.euronext.com/en/trading/trading-hours-holidays) · [Input SHA CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48181685321) · [Market job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48239592680) · [Candidate job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48233772284) · [Dated market close](../market_watch/2026-12-09.md) · [Dated candidate review](../watchlist/2026-12-09.md).
