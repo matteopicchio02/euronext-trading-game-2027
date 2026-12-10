@@ -33,3 +33,5 @@ The notebooks and examples are **educational**, and none of them automatically p
 
 
 The latest-close notebook now labels historical reports relative to the active ledger and includes a reproducible 8 December quantity comparison using the identical 7 December close prices. Earlier notebooks remain dated studies.
+
+- [06 — Dated rotation scenario review](06_rotation_scenario_review.ipynb): eight integer-share scenarios using archived public marks, deterministic stress, no account data.

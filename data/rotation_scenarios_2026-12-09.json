@@ -1,0 +1,81 @@
+{
+  "as_of": "2026-12-09",
+  "positions_file": "positions_2026-12-09.csv",
+  "model_cash_eur": 8345.63,
+  "cash_basis": "Published public model assumption only; not account balance.",
+  "candidate_reference": "https://markets.ft.markitdigital.com/data/equities/tearsheet/summary?s=KRX%3AISE",
+  "candidate_caveat": "9 December Dublin close; hypothetical candidate; no order.",
+  "scenarios": [
+    {
+      "name": "A_hold",
+      "changes": {}
+    },
+    {
+      "name": "B_defensive",
+      "changes": {
+        "SAN.PA": -4,
+        "DSY.PA": -10
+      }
+    },
+    {
+      "name": "C_cash_Kingspan",
+      "changes": {},
+      "candidate": [
+        "KRX.IR",
+        "Industrials",
+        5,
+        90.8
+      ]
+    },
+    {
+      "name": "D_Sanofi_Kingspan",
+      "changes": {
+        "SAN.PA": -4
+      },
+      "candidate": [
+        "KRX.IR",
+        "Industrials",
+        5,
+        90.8
+      ]
+    },
+    {
+      "name": "E_Euronext_Kingspan",
+      "changes": {
+        "ENX.PA": -3
+      },
+      "candidate": [
+        "KRX.IR",
+        "Industrials",
+        5,
+        90.8
+      ]
+    },
+    {
+      "name": "F_Sanofi_Equinor",
+      "changes": {
+        "SAN.PA": -4,
+        "EQNR.OL": 10
+      }
+    },
+    {
+      "name": "G_Sanofi_Klepierre",
+      "changes": {
+        "SAN.PA": -4,
+        "LI.PA": 10
+      }
+    },
+    {
+      "name": "H_Dassault_Kingspan",
+      "changes": {
+        "DSY.PA": -10
+      },
+      "candidate": [
+        "KRX.IR",
+        "Industrials",
+        5,
+        90.8
+      ]
+    }
+  ]
+}

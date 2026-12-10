@@ -16,3 +16,5 @@ From the repository root, install the package with `python -m pip install -e ".[
 
 
 The active configuration selects the 8 December confirmed ledger and a public-close anchor, not an official account anchor. The compliance CLI labels explicitly requested historical output when its quantity ledger differs from the active one. The market watch replays confirmed trades before valuation.
+
+- `rotation_scenario_review.py`: offline, dated scenario evaluation with static cash and stress assumptions; run with explicit positions CSV and scenario JSON.

@@ -12,3 +12,5 @@ The live-data reports value the documented holdings using external market prices
 - [8 December first complete post-rebalance close](market_watch/2026-12-08.md) and [attribution chart](market_watch/attribution_2026-12-08.svg).
 - [8 December confirmed rotation and fixed-price comparison](research/REBALANCE_2026-12-08.md).
 - [Repository synchronization status](repository_sync/latest.md).
+
+- [10 December static rotation audit](research/ROTATION_AUDIT_2026-12-10.md) — dated 9 December marks, not a new close.
