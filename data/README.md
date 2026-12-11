@@ -3,9 +3,9 @@
 | Dataset | Role |
 |---|---|
 | [Market-watch configuration](market_watch_config.json) | Selects the quantity ledger, position date, sector overrides and historical public cash assumption. |
-| [Post-trade quantities](positions_after_buys_2026-11-20.csv) and [trade events](trade_events_2026-11-20.csv) | The 20 November reconciliation used by the current monitor. Individual Ahold and Unilever fill prices are unavailable. |
+| [Post-trade quantities](positions_after_buys_2026-11-20.csv) and [trade events](trade_events_2026-11-20.csv) | Archived 20 November reconciliation. Individual Ahold and Unilever fill prices are unavailable. |
 | [Verified closing prices and FX](verified_market_closes.csv) | Public exchange and BCE reference observations. One row per session and ticker, with a source URL. |
-| [Price-review rules](price_review_levels_2026-11-20.json) | Public thresholds and position status used by the active candidate review. |
+| [Active price-review rules](price_review_levels_2026-12-08.json) and [November archive](price_review_levels_2026-11-20.json) | Public thresholds and position status for the candidate review. |
 | [NextWise account records](nextwise_nav_snapshots.csv) and [early snapshot export](nextwise_official_snapshots.csv) | Dated manual observations. The latter covers an earlier subset. |
 | [Expanded watchlist](watchlist_actual_extended.csv) and [initial watchlist](watchlist.csv) | Research universes. Listing metadata and eligibility in the game require separate validation. |
 | [Pre-trade archive](portfolio_actual_2026-11-20.csv), [earlier 21-name snapshot](portfolio_actual_2026-11-18.csv) and [26-name draft](portfolio_v1.csv) | Fixed inputs for historical studies. The pre-trade and post-trade datasets describe different times. |
