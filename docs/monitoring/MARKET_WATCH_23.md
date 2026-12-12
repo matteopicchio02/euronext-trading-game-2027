@@ -26,9 +26,13 @@ The historical acquisition prices of Ahold and Unilever are *not inferred* from 
 
 ## Where and when it runs
 
-GitHub Actions: [Market Watch — 23 holdings](../../.github/workflows/market_watch_23.yml), scheduled Monday–Friday at **20:17 UTC** (**21:17 CET / 22:17 CEST**), with a recovery run at **21:17 UTC** (**22:17 CET / 23:17 CEST**). The [official exchange calendar](https://www.euronext.com/en/trading/trading-hours-holidays) determines the expected cash session. A scheduled run skips a session already present in the dated and latest outputs. Data collection gets up to three attempts. A run publishes only after the full quote and FX checks succeed. GitHub may delay scheduled jobs.
+[Market Watch](../../.github/workflows/market_watch_23.yml) targets 21:17 and 22:17 Europe/Rome on weekdays. Both reports pass the same [session check](../../scripts/market_session.py) before downloading. The [Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) covers 2026–27 for Amsterdam, Brussels, Lisbon, Milan, Oslo and Paris. A day with any of these cash markets closed is excluded. An Oslo half-day still qualifies if all six trade. Refresh the calendar before extending the window or changing venues.
 
-For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. The monitor rejects same-day runs before **18:00 Europe/Rome**. After that cutoff, it requires all current quotes and FX to share the session date. Verified exchange rows take precedence for the sessions in the archive.
+The job checks the actual Rome clock at execution. Weekends, excluded dates, calls before 18:00 and an already-published session with matching file copies exit normally. The existing dated files keep their original session. A skipped run provides no evidence of a new close. If both triggers arrive early, the separate reconciliation check must recover the missing close after trading.
+
+The scheduled workflow commits the two reports together after date checks and the test suite. A concurrent update to main rejects the push. The manual candidate workflow produces an isolated artifact.
+
+For manual runs on GitHub, open **Actions → Market Watch - 23 Holdings → Run workflow**. Yahoo can populate a daily row during the session. The command skips same-day publication before **18:00 Europe/Rome**. After that cutoff, it requires all current quotes and FX to share the session date. Verified exchange rows take precedence for the sessions in the archive.
 
 The initial 1 December estimate at 10:58 CET preceded the safeguard. Its historical version is in [the generating commit](https://github.com/matteopicchio02/euronext-trading-game-2027/commit/a69a71be3370bbc1f67abff9757a6ce02bccb290). The current [dated report](../../reports/market_watch/2026-12-01.md) uses verified closing marks.
 

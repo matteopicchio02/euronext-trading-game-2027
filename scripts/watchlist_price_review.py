@@ -11,10 +11,10 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+from scripts.market_session import ROME, skip_reason
 from scripts.market_close_sources import (
     EARLIEST_SAME_DAY_READ,
     VERIFIED_CLOSES,
@@ -24,7 +24,6 @@ from scripts.market_close_sources import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-ROME = ZoneInfo("Europe/Rome")
 
 
 def load_rules(path: Path) -> dict:
@@ -192,6 +191,11 @@ def main() -> None:
     p.add_argument("--output-dir", type=Path, default=ROOT/"reports/watchlist")
     p.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
     args = p.parse_args()
+    reason = skip_reason(datetime.now(ROME), args.output_dir / "latest.json")
+    if reason:
+        print(f"Skipped: {reason}")
+        return
+
     config = load_rules(args.rules)
     tickers = [x["ticker"] for x in config["rules"]]
     try:

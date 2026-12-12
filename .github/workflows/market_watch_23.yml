@@ -2,13 +2,14 @@ name: Market Watch - 23 Holdings (public prices; no orders)
 
 on:
   schedule:
-    # Primary 21:17 CET / 22:17 CEST; recovery one hour later.
-    - cron: "17 20 * * 1-5"
     - cron: "17 21 * * 1-5"
+      timezone: Europe/Rome
+    - cron: "17 22 * * 1-5"
+      timezone: Europe/Rome
   workflow_dispatch:
 
 permissions:
-  contents: write # only commits generated market-watch research reports
+  contents: write
 
 concurrency:
   group: project-alpha-market-watch
@@ -16,84 +17,85 @@ concurrency:
 
 jobs:
   market-prices:
-    name: Check 23 positions and EUR risk data
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Checkout GitHub project
-        uses: actions/checkout@v4
-
-      - name: Check whether this session was published
-        id: publication
-        shell: bash
-        run: |
-          required=true
-          session=$(TZ=Europe/Rome date +%F)
-          output=reports/market_watch
-          if [[ "$GITHUB_EVENT_NAME" == schedule && -f "$output/latest_summary.json" ]] &&
-             python3 -c 'import json, sys; sys.exit(json.load(open(sys.argv[1]))["quote_date"] != sys.argv[2])' "$output/latest_summary.json" "$session" &&
-             cmp -s "$output/latest.md" "$output/$session.md" &&
-             cmp -s "$output/latest_positions.csv" "$output/positions_$session.csv"; then
-            echo "Session $session already published."
-            required=false
-          fi
-          echo "required=$required" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Python
-        if: steps.publication.outputs.required == 'true'
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install market data dependencies
-        if: steps.publication.outputs.required == 'true'
+      - name: Check the common session and both published reports
+        id: publication
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[data,dev]"
+          python - <<'PY'
+          from datetime import datetime
+          import os
+          from pathlib import Path
+          from scripts.market_session import ROME, skip_reason
 
-      - name: Validate read-only portfolio ledger and market watch calculations
-        if: steps.publication.outputs.required == 'true'
-        run: |
-          python -m pytest -q tests/test_holdings_market_watch.py tests/test_rebalance_2026_12_08.py
+          now = datetime.now(ROME)
+          indexes = [Path("reports/market_watch/latest_summary.json"), Path("reports/watchlist/latest.json")]
+          reasons = [skip_reason(now, index) for index in indexes]
+          for index, reason in zip(indexes, reasons):
+              print(index, reason or "due")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("required=" + ("false" if all(reasons) else "true"), file=out)
+              print(f"session={now.date()}", file=out)
+          PY
 
-      - name: Compute dated external market quotes and indicative risk
+      - name: Install research dependencies
+        if: steps.publication.outputs.required == 'true'
+        run: python -m pip install -e ".[data,dev]"
+
+      - name: Collect common closes and ECB FX
         if: steps.publication.outputs.required == 'true'
         run: |
-          for delay in 45 90; do
-            if timeout 4m python -m scripts.holdings_market_watch; then
+          for delay in 45 90 0; do
+            if timeout 4m python -m scripts.holdings_market_watch &&
+               timeout 2m python -m scripts.watchlist_price_review; then
               exit 0
             fi
-            echo "Market data check failed. Retrying in ${delay}s."
+            if [ "$delay" = 0 ]; then exit 1; fi
             sleep "$delay"
           done
-          timeout 4m python -m scripts.holdings_market_watch
-        # All 23 closes, EUR/NOK, history and dates must be consistent.
-        # Missing/faulty data stop this job: no made-up NAV or fills.
 
-      - name: Archive research result for inspection
+      - name: Reconcile the session and test the publication
         if: steps.publication.outputs.required == 'true'
-        uses: actions/upload-artifact@v4
+        env:
+          SESSION: ${{ steps.publication.outputs.session }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from scripts.published_portfolio import load_published_portfolio
+
+          summary, positions = load_published_portfolio()
+          review = json.loads(Path("reports/watchlist/latest.json").read_text())
+          if summary["quote_date"] != os.environ["SESSION"] or review["quote_date"] != os.environ["SESSION"]:
+              raise ValueError("Both reports must cover the intended session")
+          PY
+          python -m pytest -q
+
+      - name: Publish both reports together on an unchanged main
+        if: steps.publication.outputs.required == 'true'
+        env:
+          SESSION: ${{ steps.publication.outputs.session }}
+        run: |
+          git add -- reports/market_watch/ reports/watchlist/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "project-alpha-market-watch[bot]"
+          git config user.email "project-alpha-market-watch[bot]@users.noreply.github.com"
+          git commit -m "research: publish ${SESSION} external close and candidate review"
+          git push origin HEAD:main
+
+      - uses: actions/upload-artifact@v4
+        if: steps.publication.outputs.required == 'true'
         with:
           name: project-alpha-market-watch
           path: |
-            reports/market_watch/*.md
-            reports/market_watch/*.csv
-            reports/market_watch/*.json
+            reports/market_watch/
+            reports/watchlist/
           if-no-files-found: error
           retention-days: 30
-
-      - name: Commit only new dated research outputs
-        if: steps.publication.outputs.required == 'true'
-        shell: bash
-        run: |
-          git config user.name "project-alpha-market-watch[bot]"
-          git config user.email "project-alpha-market-watch[bot]@users.noreply.github.com"
-          git add -- reports/market_watch/
-          if git diff --cached --quiet; then
-            echo "No research changes to commit."
-          else
-            session=$(python3 -c 'import json; print(json.load(open("reports/market_watch/latest_summary.json"))["quote_date"])')
-            git commit -m "research: publish ${session} external close and portfolio risk"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi

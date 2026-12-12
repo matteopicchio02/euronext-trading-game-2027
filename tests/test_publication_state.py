@@ -45,3 +45,23 @@ def test_old_and_unverified_republications_are_rejected(tmp_path, source_field):
     assert not advances_publication(index, "2026-12-01", yahoo)
     assert advances_publication(index, "2026-12-01", verified)
     assert advances_publication(index, "2026-12-02", yahoo)
+
+
+def test_current_research_sources_and_shared_quotes():
+    summary, positions = load_published_portfolio(ROOT, allow_historical=True)
+    watch = json.loads((ROOT / "reports/watchlist/latest.json").read_text())
+    assert summary["status"] == "MARKET_DATA_ESTIMATE_NOT_NEXTWISE"
+    assert set(positions.source) == {summary["close_source"]}
+    assert summary["fx_nok_per_eur"] > 0
+    assert summary["fx_source"]
+    for row in positions.itertuples():
+        rate = summary["fx_nok_per_eur"] if row.currency == "NOK" else 1
+        assert row.close_eur == pytest.approx(row.close_local / rate, abs=1e-7)
+        assert row.market_value_eur == pytest.approx(row.quantity * row.close_eur, abs=1e-5)
+    if watch["quote_date"] == summary["quote_date"]:
+        marks = positions.set_index("ticker")
+        for entry in watch["entries"]:
+            if entry["ticker"] in marks.index:
+                row = marks.loc[entry["ticker"]]
+                assert entry["close_eur"] == pytest.approx(row.close_eur, abs=1e-6)
+                assert entry["reported_held_quantity"] == row.quantity

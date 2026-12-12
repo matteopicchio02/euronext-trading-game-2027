@@ -1,14 +1,13 @@
 """Dated cash-market prices and the ECB reference rate used by the monitors."""
 
-from datetime import time
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from scripts.market_session import EARLIEST_SAME_DAY_READ
 
-EARLIEST_SAME_DAY_READ = time(18, 0)
 VERIFIED_CLOSES = Path(__file__).resolve().parents[1] / "data" / "verified_market_closes.csv"
 ECB_NOK_SERIES = "https://data-api.ecb.europa.eu/service/data/EXR/D.NOK.EUR.SP00.A"
 

@@ -4,6 +4,7 @@ From the repository root, install the package with `python -m pip install -e ".[
 
 | Command | Data and output |
 |---|---|
+| `python -m scripts.december_event_study` | Reproduce the 8–11 December counterfactual and equity-matched benchmark from dated public files. |
 | `python -m scripts.check_compliance` | Read the published 23-position market valuation, reconcile it against the ledger, and show both 5/10/40 bases. For a dated replay pass `--portfolio` explicitly. |
 | `python -m scripts.holdings_market_watch` | Download the daily price panel and BCE FX, apply verified exchange closes for archived sessions, and update the market report. |
 | `python -m scripts.watchlist_price_review` | Update the public candidate price review using the same closing-session safeguards. |

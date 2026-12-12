@@ -11,7 +11,6 @@ import argparse
 import json
 from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -22,6 +21,7 @@ from scripts.daily_portfolio_monitor import (
     TRADING_DAYS,
     download_yahoo,
 )
+from scripts.market_session import ROME, skip_reason
 from scripts.market_close_sources import (
     EARLIEST_SAME_DAY_READ,
     VERIFIED_CLOSES,
@@ -32,7 +32,6 @@ from scripts.market_close_sources import (
 )
 from alpha.ucits import check_ucits
 
-ROME = ZoneInfo("Europe/Rome")
 SUPPORTED_EUR_SUFFIXES = (".PA", ".AS", ".MI", ".LS", ".BR")
 
 
@@ -426,6 +425,11 @@ def main() -> None:
     )
     parser.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
     args = parser.parse_args()
+    reason = skip_reason(datetime.now(ROME), args.output_dir / "latest_summary.json")
+    if reason and not args.allow_stale:
+        print(f"Skipped: {reason}")
+        return
+
     config, positions = read_watch_inputs(args.config)
     raw, adjusted = download_yahoo(positions.ticker.tolist(), include_fx=False)
     asof = datetime.now(ROME)
