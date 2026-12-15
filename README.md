@@ -7,6 +7,8 @@ How much of a diversified equity portfolio's daily loss can come from a small gr
 
 [Latest market study](reports/market_watch/latest.md) · [Position data](reports/market_watch/latest_positions.csv) · [Replication notebook](notebooks/05_latest_public_close.ipynb) · [Publication status](reports/repository_sync/latest.md) · [Python CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/workflows/ci.yml)
 
+[15 December intraday attribution at 10:30 Rome](reports/intraday/2026-12-15_1030.md) covers 23 issuers, currency translation and the equity-matched STOXX Europe 600. The daily series uses completed sessions only.
+
 ## Case study · 8–11 December 2026
 
 Three oil and gas producers represented **10.22% of starting portfolio value** on 11 December. Together they lost **€270.02**, accounting for **55.25% of gross losses**. Gains elsewhere brought the portfolio's net decline to €298.88. The currency component of Equinor's loss was €12.25.

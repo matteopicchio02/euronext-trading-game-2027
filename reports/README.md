@@ -1,5 +1,6 @@
 # Portfolio reports
 
+- [15 December intraday study, 10:30 Rome](intraday/2026-12-15_1030.md) · [Dated market inputs](intraday/marks_2026-12-15_1030.csv) · [Offline replication](../scripts/intraday_attribution.py).
 - [Latest completed market session](market_watch/latest.md) and [per-position CSV](market_watch/latest_positions.csv).
 - [Latest candidate price review](watchlist/latest.md), with dated prices and review status.
 - [NextWise account snapshots](snapshots/README.md), including the early financial observations and the reconciliation after the 20 November transactions.

@@ -1,20 +1,19 @@
-# Repository synchronization · 14 December 2026
+# Repository check · 15 December 2026, 10:30 Rome observation
 
-Expected common cash close **2026-12-14, Europe/Rome**. Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris were open. Input main SHA `171d7197073601841bab70ed2b600709b3174314`. All entries below refer to this session and base SHA.
+Input main `3fad1db37bbd2d228a1c6289068f34fed0c91ad6`. All checks refer to the 15 December intraday study and the completed common close of 14 December. The [Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) lists a trading day on the seven venues, including Dublin for research. The daily series remains at the completed session.
 
-| Area | State | Evidence |
+| Scope | Status | Evidence |
 |---|---|---|
-| Root, README and docs | VERIFIED_NO_CHANGE | Verified links, publication status, current methodology and the scope of the dated 11 December case study. Reviewed governance, methodology, monitoring and template directories. |
-| data | VERIFIED_NO_CHANGE | Replayed the five registered 8 December trades. All 23 ticker quantities and the configured public cash basis reconcile. The ECB fix of 10.7695 NOK/EUR agrees with the dated reference series. |
-| notebooks | VERIFIED_NO_CHANGE | Executed notebook 05 with the new close and notebook 06 with its dated 9 December inputs. Reviewed earlier notebooks for dependencies on the latest close. |
-| scripts and src/alpha | VERIFIED_NO_CHANGE | Both market entry points ran from the clean base. Validated their results against the direct daily Yahoo chart series and ECB fix. Ran the compliance and dated case-study commands. |
-| tests | VERIFIED_NO_CHANGE | Passed all 140 tests on the base and again with the recovered reports on Python 3.12. |
-| reports/market_watch and reports/watchlist | UPDATED | Published 23/23 market marks and 2/2 candidate marks with session and source. Matched 11 December comparison prices to the committed CSV. Reconciled the dated and latest files, chart, price/FX attribution and benchmark. |
-| reports/repository_sync and reports index | UPDATED | Recorded the recovery of the 14 December close and linked the new report, chart and candidate review. |
-| reports/backtesting, daily, intraday, research, snapshots and other archived files | VERIFIED_NO_CHANGE | Reviewed dependencies and preserved archived analyses. Confirmed that 7 December precedes the active ledger and that the 8 December fixed-quantity attribution is distinct from execution-day P&L. |
-| .github/workflows | BLOCKED | Base CI passed on Python 3.10 and 3.12. No 14 December Market Watch run appeared on the active revision. Earlier failed runs were for a different revision and session. Checked workflow YAML, shell steps and local reconciliation. Automatic open-session execution remains unverified. |
-| Other tracked root files | VERIFIED_NO_CHANGE | Reviewed package configuration, license and ignore rules. |
+| Root and README | UPDATED | Linked the [morning study](../intraday/2026-12-15_1030.md). Package metadata, licence and ignore rules remain unchanged. |
+| docs, governance, methodology, monitoring, templates | VERIFIED_NO_CHANGE | No change to the daily model or its documentation. The study states its own time window and FX basis. |
+| data | VERIFIED_NO_CHANGE | Replayed the configured five trade events. The 23 quantities, single NOK line, confirmed ledger and cash convention reconcile. |
+| notebooks | VERIFIED_NO_CHANGE | Ran all code cells in 05 and 06 on their existing inputs. Earlier notebooks have no dependency on this observation. |
+| scripts | UPDATED | Added offline replication and the command index. Verified each five-minute mark against the last available one-minute bar within the same interval. Both samples use Yahoo Finance. |
+| src/alpha | VERIFIED_NO_CHANGE | Reused the ledger replay and direct-issuer concentration checks. |
+| tests | UPDATED | Added seven replay and input checks. The base suite passed 140 tests and the expanded suite passed 147 on Python 3.12. |
+| reports, intraday, repository_sync | UPDATED | Added 23 equity marks, spot FX, index, timestamps, attribution and links. Archived the earlier session review separately. |
+| reports/market_watch and reports/watchlist | VERIFIED_NO_CHANGE | Verified both 14 December mirrors, 23 positions, 2 watchlist observations and ECB conversion. No incomplete daily input used. |
+| reports/research, snapshots, daily, backtesting | VERIFIED_NO_CHANGE | Historical analyses remain on their documented dates. The new comparison freezes quantities and excludes account flows. |
+| .github and workflows | BLOCKED | [Base CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/49412649151) passed. The previous scheduled market trigger remains unverified. Today's evening runs are not yet due. No workflow changed or dispatched. |
 
-Executed `python -m scripts.holdings_market_watch`, `python -m scripts.watchlist_price_review`, `python -m scripts.check_compliance`, `python -m scripts.december_event_study`, `python -m pytest -q` and the two notebook replays. Verified ledger, converted values, date coverage, report mirrors, archive scope, links, workflow syntax and SVG.
-
-[Calendar](https://live.euronext.com/en/resources/trading-hours-holidays) · [Base CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/48990559414) · [Market workflow](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/workflows/market_watch_23.yml) · [Dated close](../market_watch/2026-12-14.md) · [Dated candidate review](../watchlist/2026-12-14.md).
+Executed `python -m pytest -q`, `python -m scripts.check_compliance`, `python -m scripts.intraday_attribution` and notebook cell replays. [Prior synchronization](2026-12-14.md) · [Daily report](../market_watch/2026-12-14.md) · [Watchlist](../watchlist/2026-12-14.md).
