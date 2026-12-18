@@ -1,6 +1,6 @@
-# Repository synchronization · 17 December 2026 close
+# Repository synchronization · 18 December 2026 close
 
-Session 2026-12-17, Europe/Rome. Base main `35cacb500f3121057fb68ff51cc9ea158fbb62e4`. The table applies to this session and base SHA. The six held markets had a common full session. Dublin also traded. The independent terminal-price comparison covered 23 holdings and both published watchlist entries (one overlaps the holdings). One NOK holding used the ECB reference of 10.7600 NOK/EUR. All other holdings are EUR. This is an external market estimate.
+Session 2026-12-18, Europe/Rome. Base main `9a9d087abb69fa2c812c3086e1d81e11b05e345a`. The table applies to this session and base SHA. The six held markets had a common full session. Dublin also traded. The independent terminal-price comparison covered 23 holdings and both published watchlist entries (one overlaps the holdings). One NOK holding used the ECB reference of 10.7000 NOK/EUR. All other holdings are EUR. This is an external market estimate.
 
 | Directory | Status | Evidence |
 |---|---|---|
@@ -15,6 +15,6 @@ Session 2026-12-17, Europe/Rome. Base main `35cacb500f3121057fb68ff51cc9ea158fbb
 | reports/watchlist | UPDATED | Matched both configured entries to dated terminal quotes. Checked latest and dated Markdown against the JSON. |
 | reports/repository_sync | UPDATED | Published matching dated and latest technical checklists. |
 | reports/backtesting, reports/daily, reports/intraday, reports/research, reports/snapshots | VERIFIED_NO_CHANGE | Reviewed dated scopes and inputs. Preserved historical reports including the separate monitoring portfolio. |
-| .github, .github/workflows | BLOCKED | No evening Market Watch run was listed at recovery. The two latest scheduled jobs skipped collection and publication before the Rome cutoff. Base push CI passed. Automatic evening publication remains unverified. Local recovery ran the same collection commands and tests. |
+| .github, .github/workflows | BLOCKED | At 23:42 Rome the main-branch run list showed no Market Watch job for the 18 December close. The two latest scheduled jobs skipped collection and publication before the Rome cutoff. Base push CI passed. Automatic evening publication remains unverified. Local recovery ran the same collection commands and tests. |
 
-[Official calendar](https://www.euronext.com/en/trading/trading-hours-holidays) · [ECB reference rates, 17 December](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261217.pdf) · [First market job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/49950373293) · [Second market job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/49953933171) · [Base CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/50017521111) · [Market close](../market_watch/2026-12-17.md) · [Watchlist](../watchlist/2026-12-17.md).
+[Official calendar](https://www.euronext.com/en/trading/trading-hours-holidays) · [ECB reference rates, 18 December](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261218.pdf) · [First market job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/50184621433) · [Second market job](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/50195185387) · [Base CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/50177169399) · [Market close](../market_watch/2026-12-18.md) · [Watchlist](../watchlist/2026-12-18.md).
