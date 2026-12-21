@@ -1,4 +1,4 @@
-# Project Alpha — market price study (2026-12-18)
+# Project Alpha — market price study (2026-12-21)
 
 > **Student research estimate — NOT NextWise.** Yahoo Finance daily Close.
 > 23 quantities frozen as of 2026-12-08;
@@ -6,11 +6,11 @@
 
 ## Prices, FX and comparable benchmark
 
-![Price and FX attribution for 18 December](attribution_2026-12-18.svg)
+![Price and FX attribution for 21 December](attribution_2026-12-21.svg)
 
-The 23 holdings and 2 candidate observations use the 18 December completed common session. One holding is marked in NOK and converted with the dated ECB reference rate. All 23 quantities are frozen at the ledger values across the two closes. The [first post-rebalance report](2026-12-08.md) records the separate trade-day counterfactual.
+The 23 holdings and 2 candidate observations use the 21 December completed common session. One holding is marked in NOK and converted with the dated ECB reference rate. All 23 quantities are frozen at the ledger values across the two closes. The [first post-rebalance report](2026-12-08.md) records the separate trade-day counterfactual.
 
-The adjusted iShares STOXX Europe 600 ETF in EUR (EXSA.DE, Yahoo Finance) returned +1.015% from 17 to 18 December. Scaled to the model's starting equity share with zero cash return, the benchmark returned +0.846%.
+The closing price of the iShares STOXX Europe 600 ETF in EUR (EXSA.DE, Yahoo Finance) changed by +0.738% from 18 to 21 December. Scaled to the model's starting equity share with zero cash return, the price comparison is +0.616%. The 18 December ETF close comes from the archived report because the current provider download omits that observation. This price-only comparison excludes distributions.
 
 [Official Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) · [ECB reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nok.en.html).
 
@@ -19,93 +19,93 @@ The adjusted iShares STOXX Europe 600 ETF in EUR (EXSA.DE, Yahoo Finance) return
 - Public close reference: EUR 51,541.84; no official account anchor.
 - Model cash basis: Historical public cash baseline plus confirmed 8 December net trade flows; excludes subsequent private account adjustments and dividend credits.
 - Close-to-close attribution holds the documented quantities fixed.
-- Indicative price effect since the anchor: EUR -921.45.
-- Move from 2026-12-17 (Yahoo Finance daily Close): EUR +480.15 (+0.958%).
-- Local prices: EUR +470.54. Exchange-rate effect: EUR +9.61.
+- Indicative price effect since the anchor: EUR -648.20.
+- Move from 2026-12-18 (Yahoo Finance daily Close): EUR +273.25 (+0.540%).
+- Local prices: EUR +265.63. Exchange-rate effect: EUR +7.62.
 - Frozen assumed cash: EUR 8,345.63.
-- Direct external equity value: EUR 42,274.76.
-- External marks plus assumed cash: EUR 50,620.39.
+- Direct external equity value: EUR 42,548.01.
+- External marks plus assumed cash: EUR 50,893.64.
 
 ## Historical risk analysis — model outputs only
 
-- Annualized volatility: 7.92%.
-- Parametric 1-day 95% VaR: EUR 415.46.
-- Drawdown at fixed current weights: -4.36%.
-- Risk window: 252 common returns from prices dated 2025-12-16 through 2026-12-18.
-- HHI on equity weights: 0.04521. HHI on NAV weights with a separate cash bucket: 0.05871.
-- Diversification ratio: 2.787.
-- Equity / assumed cash: 83.51% / 16.49%.
-- Paris listed share of model NAV: 40.56% (internal monitor only).
-- EUR/NOK: 10.7000 NOK per EUR (ECB EUR/NOK reference rate).
+- Annualized volatility: 7.93%.
+- Parametric 1-day 95% VaR: EUR 418.13.
+- Drawdown at fixed current weights: -4.33%.
+- Risk window: 252 common returns from prices dated 2025-12-17 through 2026-12-21.
+- HHI on equity weights: 0.04517. HHI on NAV weights with a separate cash bucket: 0.05846.
+- Diversification ratio: 2.788.
+- Equity / assumed cash: 83.60% / 16.40%.
+- Paris listed share of model NAV: 40.69% (internal monitor only).
+- EUR/NOK: 10.6535 NOK per EUR (ECB EUR/NOK reference rate).
 
 ## Biggest one-session contributions — not trades
 
 | Largest positive | Indicative EUR |
 |---|---:|
-| CAP.PA | +70.50 |
-| EQNR.OL | +48.32 |
-| RACE.MI | +42.00 |
-| KPN.AS | +39.73 |
-| ENX.PA | +33.60 |
+| AIR.PA | +54.39 |
+| TTE.PA | +35.88 |
+| EQNR.OL | +29.14 |
+| ENI.MI | +28.05 |
+| ML.PA | +27.90 |
 
 | Largest negative | Indicative EUR |
 |---|---:|
-| HEIA.AS | -19.24 |
-| SRG.MI | -1.34 |
-| PRY.MI | -0.90 |
-| UNA.AS | +6.40 |
-| UCB.BR | +6.60 |
+| UCB.BR | -7.20 |
+| CAP.PA | -3.75 |
+| OR.PA | -3.60 |
+| KPN.AS | -3.23 |
+| HEIA.AS | -2.60 |
 
 ## Concentration and sector attribution
 
 | Basis | Largest weight | Sum of weights strictly above 5% | Direct issuer 5/10/40 |
 |---|---:|---:|---|
-| Securities + cash | 4.79% | 0.00% | Within limits |
-| Securities only | 5.73% | 31.82% | Within limits |
+| Securities + cash | 4.80% | 0.00% | Within limits |
+| Securities only | 5.74% | 26.69% | Within limits |
 
 Each holding represents a distinct issuer in this equity ledger. The two bases are research checks.
 
 | Sector | NAV weight | Risk contribution | Day move EUR |
 |---|---:|---:|---:|
-| Energy | 13.84% | 8.95% | +103.39 |
-| Financials | 13.06% | 15.58% | +93.94 |
-| Consumer Discretionary | 11.15% | 14.61% | +74.06 |
-| Consumer Staples | 9.19% | 12.29% | +1.59 |
-| Health Care | 8.23% | 14.88% | +18.60 |
-| Technology | 6.57% | 11.88% | +99.30 |
-| Industrials | 6.47% | 5.57% | +17.72 |
-| Basic Materials | 4.32% | 5.61% | +8.88 |
-| Telecommunications | 4.31% | 4.11% | +39.73 |
-| Utilities | 4.13% | 4.43% | +11.34 |
-| Real Estate | 2.25% | 2.08% | +11.60 |
+| Energy | 13.95% | 9.16% | +93.07 |
+| Financials | 13.07% | 15.56% | +42.65 |
+| Consumer Discretionary | 11.19% | 14.68% | +50.55 |
+| Consumer Staples | 9.13% | 12.13% | -1.69 |
+| Health Care | 8.21% | 14.75% | +10.30 |
+| Industrials | 6.56% | 5.86% | +62.49 |
+| Technology | 6.55% | 11.81% | +8.85 |
+| Basic Materials | 4.30% | 5.56% | +0.96 |
+| Telecommunications | 4.28% | 4.01% | -3.23 |
+| Utilities | 4.12% | 4.41% | +7.56 |
+| Real Estate | 2.24% | 2.07% | +1.74 |
 
 ## All holdings
 
 | Ticker | Qty | Currency | Market value EUR | Day change EUR | NAV weight |
 |---|---:|---|---:|---:|---:|
-| AI.PA | 12 | EUR | 2,186.16 | +8.88 | 4.32% |
-| AIR.PA | 7 | EUR | 1,396.36 | +18.62 | 2.76% |
-| CS.PA | 47 | EUR | 2,209.47 | +29.14 | 4.36% |
-| CAP.PA | 15 | EUR | 1,918.50 | +70.50 | 3.79% |
-| DSY.PA | 60 | EUR | 1,405.80 | +28.80 | 2.78% |
-| EDP.LS | 420 | EUR | 2,088.24 | +11.34 | 4.13% |
-| ENI.MI | 55 | EUR | 1,299.65 | +23.65 | 2.57% |
-| EQNR.OL | 49 | NOK | 1,724.16 | +48.32 | 3.41% |
-| ENX.PA | 12 | EUR | 2,079.60 | +33.60 | 4.11% |
-| RACE.MI | 5 | EUR | 1,858.75 | +42.00 | 3.67% |
-| G.MI | 52 | EUR | 2,320.24 | +31.20 | 4.58% |
-| HEIA.AS | 26 | EUR | 2,129.92 | -19.24 | 4.21% |
-| LI.PA | 29 | EUR | 1,140.28 | +11.60 | 2.25% |
-| KPN.AS | 462 | EUR | 2,183.41 | +39.73 | 4.31% |
-| OR.PA | 4 | EUR | 1,806.60 | +17.80 | 3.57% |
-| ML.PA | 62 | EUR | 1,976.56 | +14.26 | 3.90% |
-| PRY.MI | 18 | EUR | 1,880.10 | -0.90 | 3.71% |
-| SAN.PA | 25 | EUR | 2,423.00 | +12.00 | 4.79% |
-| SRG.MI | 336 | EUR | 1,993.15 | -1.34 | 3.94% |
-| TTE.PA | 26 | EUR | 1,990.82 | +32.76 | 3.93% |
-| UCB.BR | 6 | EUR | 1,743.60 | +6.60 | 3.44% |
-| AD.AS | 37 | EUR | 1,319.79 | +14.43 | 2.61% |
-| UNA.AS | 20 | EUR | 1,200.60 | +6.40 | 2.37% |
+| AI.PA | 12 | EUR | 2,187.12 | +0.96 | 4.30% |
+| AIR.PA | 7 | EUR | 1,450.75 | +54.39 | 2.85% |
+| CS.PA | 47 | EUR | 2,218.40 | +8.93 | 4.36% |
+| CAP.PA | 15 | EUR | 1,914.75 | -3.75 | 3.76% |
+| DSY.PA | 60 | EUR | 1,418.40 | +12.60 | 2.79% |
+| EDP.LS | 420 | EUR | 2,095.80 | +7.56 | 4.12% |
+| ENI.MI | 55 | EUR | 1,327.70 | +28.05 | 2.61% |
+| EQNR.OL | 49 | NOK | 1,753.30 | +29.14 | 3.45% |
+| ENX.PA | 12 | EUR | 2,102.40 | +22.80 | 4.13% |
+| RACE.MI | 5 | EUR | 1,885.00 | +26.25 | 3.70% |
+| G.MI | 52 | EUR | 2,331.16 | +10.92 | 4.58% |
+| HEIA.AS | 26 | EUR | 2,127.32 | -2.60 | 4.18% |
+| LI.PA | 29 | EUR | 1,142.02 | +1.74 | 2.24% |
+| KPN.AS | 462 | EUR | 2,180.18 | -3.23 | 4.28% |
+| OR.PA | 4 | EUR | 1,803.00 | -3.60 | 3.54% |
+| ML.PA | 62 | EUR | 2,004.46 | +27.90 | 3.94% |
+| PRY.MI | 18 | EUR | 1,888.20 | +8.10 | 3.71% |
+| SAN.PA | 25 | EUR | 2,440.50 | +17.50 | 4.80% |
+| SRG.MI | 336 | EUR | 1,993.15 | +0.00 | 3.92% |
+| TTE.PA | 26 | EUR | 2,026.70 | +35.88 | 3.98% |
+| UCB.BR | 6 | EUR | 1,736.40 | -7.20 | 3.41% |
+| AD.AS | 37 | EUR | 1,320.90 | +1.11 | 2.60% |
+| UNA.AS | 20 | EUR | 1,200.40 | -0.20 | 2.36% |
 
 ## Limitations and next research tasks
 
