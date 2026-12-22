@@ -28,9 +28,11 @@ from alpha.screener import D_12M, composite_score, price_factors, select_univers
 from alpha.synthetic import synthetic_prices
 if __package__:
     from .daily_portfolio_monitor import download_yahoo
+    from .holdings_market_watch import read_watch_inputs
     from .market_close_sources import EARLIEST_SAME_DAY_READ, download_ecb_nok
 else:
     from daily_portfolio_monitor import download_yahoo
+    from holdings_market_watch import read_watch_inputs
     from market_close_sources import EARLIEST_SAME_DAY_READ, download_ecb_nok
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +78,22 @@ def align_screen_prices(
     return aligned, sorted(set(tickers) - set(eligible))
 
 
+def load_research_universe(watchlist: Path) -> pd.DataFrame:
+    """The default research universe includes the current, reconciled public ledger."""
+    wl = pd.read_csv(watchlist)
+    if watchlist.resolve() != DEFAULT_WATCHLIST:
+        return wl
+    _, holdings = read_watch_inputs(ROOT / "data" / "market_watch_config.json")
+    held = holdings.set_index("ticker")
+    wl = wl.drop_duplicates("yahoo_ticker").copy()
+    for key in ("name", "sector"):
+        values = wl.yahoo_ticker.map(held[key])
+        wl[key] = values.fillna(wl[key])
+    additions = held.loc[~held.index.isin(wl.yahoo_ticker), ["name", "sector"]]
+    additions = additions.rename_axis("yahoo_ticker").reset_index()
+    return pd.concat([wl, additions], ignore_index=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--watchlist", type=Path, default=DEFAULT_WATCHLIST)
@@ -88,12 +106,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "reports" / "screen_latest.md"))
     args = ap.parse_args()
 
-    wl = pd.read_csv(args.watchlist)
-    if args.watchlist.resolve() == DEFAULT_WATCHLIST:
-        holdings = pd.read_csv(ROOT / "data" / "positions_after_buys_2026-11-20.csv")
-        holdings = holdings.rename(columns={"ticker": "yahoo_ticker"})
-        wl = pd.concat([wl, holdings[["yahoo_ticker", "name", "sector"]]], ignore_index=True)
-        wl = wl.drop_duplicates("yahoo_ticker")
+    wl = load_research_universe(args.watchlist)
     sectors = dict(zip(wl.yahoo_ticker, wl.sector))
     tickers = list(sectors)
     quotes = load_prices(tickers, sectors, args)

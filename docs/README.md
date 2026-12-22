@@ -43,7 +43,7 @@ A passing Python test means **the tested calculation behaves as expected**, not 
 
 The research changed during November: an initial **26-stock draft**, earlier **17-stock notebook examples**, a **21-position screenshot portfolio**, and finally **23 positions reported after transactions on 20 November**. These are different stages, not inconsistent versions of one live data feed.
 
-- [Latest documented 23-name quantity record](../data/positions_after_buys_2026-11-20.csv) — **quantities only**, not current market values.
+- [Active 24-name quantity ledger](../data/positions_after_rebalance_2026-12-22.csv) — **quantities only**, with [confirmed executions](../data/trade_events_2026-12-22.csv) and [current common close](../reports/market_watch/latest.md). The [November ledger](../data/positions_after_buys_2026-11-20.csv) remains historical.
 - [Virtual order records](../data/trade_events_2026-11-20.csv) — includes which purchase prices are still missing.
 - [20 November, 18:05 account reconciliation](../reports/snapshots/EXECUTED_BUYS_2026-11-20_1805.md) — NAV €49,322.18 and cash €8,336.86 at that observation time.
 - [Dated account observations](../data/nextwise_nav_snapshots.csv) and [original 21-name snapshot](../data/portfolio_actual_2026-11-18.csv).
@@ -53,7 +53,7 @@ The research changed during November: an initial **26-stock draft**, earlier **1
 
 ## 4. Automated checks — and why some are paused
 
-- **[23-holding Market Watch](monitoring/MARKET_WATCH_23.md)** uses verified Euronext closes where archived, with Yahoo Finance price panels and ECB EUR/NOK FX. Local prices, FX and risk contributions are reported separately.
+- **[Market Watch](monitoring/MARKET_WATCH_23.md)** uses verified Euronext closes where archived, with Yahoo Finance price panels and ECB EUR/NOK FX. Local prices, FX and risk contributions are reported separately.
 - **[Market Watch GitHub Actions](../.github/workflows/market_watch_23.yml)** run on weekdays after the close. Read the [latest external-price study](../reports/market_watch/latest.md) or the [price review](../reports/watchlist/latest.md).
 
 - [Daily portfolio monitor](monitoring/DAILY_MONITOR.md) uses historical public market prices. Its old portfolio baseline is **paused for reconciliation** because holdings changed.

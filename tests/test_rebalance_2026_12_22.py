@@ -38,3 +38,15 @@ def test_first_close_and_old_incomplete_verified_panel():
     assert result["direct_nav_eur"] == pytest.approx(marks.market_value_eur.sum()+8465.38)
     with pytest.raises(ValueError,match="does not cover every required ticker"):
         analyze_quotes(cfg,p,raw,raw.copy(),now,verified_closes=raw.tail(1).drop(columns="KRX.IR"))
+
+
+def test_default_universe_uses_active_ledger():
+    from scripts.run_screen import DEFAULT_WATCHLIST, load_research_universe
+    _, holdings = read_watch_inputs(ROOT / "data/market_watch_config.json")
+    universe = load_research_universe(DEFAULT_WATCHLIST).set_index("yahoo_ticker")
+    assert universe.index.is_unique
+    assert set(holdings.ticker) <= set(universe.index)
+    assert {"INGA.AS", "KRX.IR", "UNA.AS"} <= set(universe.index)
+    assert universe.loc["KRX.IR", "sector"] == "Industrials"
+    assert universe.loc["SRG.MI", "sector"] == "Energy"
+    assert universe.loc["OR.PA", "sector"] == "Consumer Discretionary"

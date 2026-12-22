@@ -402,7 +402,7 @@ def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) 
         "- This model cannot detect new NextWise purchases, sales, dividends or changes in available cash.",
         "- The anchored estimate does not create official position-level acquisition P&L.",
         "- NOK/EUR conversion and prices adjusted for dividends/splits can diverge from simulation accounting.",
-        "- Review individual execution prices for Ahold and Unilever when available; do not invent them.",
+        "- Do not infer missing historical acquisition prices from market closes or later confirmed fills.",
         "- Before acting on a signal, compare the latest company disclosures and executable NextWise quote.",
         "- If actual quantities or cash change, update the dated ledger and monitor configuration first.",
         "- This code does **not** place, cancel, or modify virtual orders.", "",

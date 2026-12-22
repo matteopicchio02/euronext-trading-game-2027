@@ -1,6 +1,6 @@
 # Repository status
 
-The latest complete public snapshot is in [Market Watch](../reports/market_watch/latest.md). Its JSON records the session, price source, generation time in Rome, position date and cash assumption separately. The [candidate report](../reports/watchlist/latest.md) is a price review. Confirmed share changes are recorded in the [active execution ledger](../data/trade_events_2026-12-08.csv).
+The latest complete public snapshot is in [Market Watch](../reports/market_watch/latest.md). Its JSON records the session, price source, generation time in Rome, position date and cash assumption separately. The [candidate report](../reports/watchlist/latest.md) is a price review. Confirmed share changes are recorded in the [active execution ledger](../data/trade_events_2026-12-22.csv).
 
 ## Folder guide
 
@@ -32,4 +32,8 @@ Market Watch and the candidate review publish after the European close. A comple
 
 ## 8 December transition
 
-[Confirmed rebalance](../reports/research/REBALANCE_2026-12-08.md) and [active ledger](../data/positions_after_rebalance_2026-12-08.csv) replace the November monitoring inputs. Earlier reports remain dated archives. The [first complete post-trade session](../reports/market_watch/2026-12-08.md) uses the active ledger and a public close reference. See [synchronization status](../reports/repository_sync/latest.md).
+[Confirmed rebalance](../reports/research/REBALANCE_2026-12-08.md) and [historical 8 December ledger](../data/positions_after_rebalance_2026-12-08.csv) replace the November monitoring inputs. Earlier reports remain dated archives. The [first complete post-trade session](../reports/market_watch/2026-12-08.md) uses the then-active ledger and a public close reference. See [synchronization status](../reports/repository_sync/latest.md).
+
+## 22 December transition
+
+The [active 24-holding ledger](../data/positions_after_rebalance_2026-12-22.csv), [execution record](../reports/research/REBALANCE_2026-12-22.md) and [first completed common close](../reports/market_watch/2026-12-22.md) incorporate Dublin. The prior 21 December report is historical. The 22 December fixed-quantity daily attribution is not account P&L.

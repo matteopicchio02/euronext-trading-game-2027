@@ -10,6 +10,7 @@ The live-data reports value the documented holdings using external market prices
 
 
 - [8–11 December rebalance counterfactual and producer exposure](research/DECEMBER_EVENT_2026-12-11.md) · [Replication CSV](research/DECEMBER_EVENT_2026-12-11.csv).
+- [22 December first complete post-trade close](market_watch/2026-12-22.md), [price and FX chart](market_watch/attribution_2026-12-22.svg), [candidate review](watchlist/2026-12-22.md) · [synchronization checklist](repository_sync/2026-12-22.md).
 - [21 December market close](market_watch/2026-12-21.md), [price and FX chart](market_watch/attribution_2026-12-21.svg) and [candidate review](watchlist/2026-12-21.md) · [synchronization checklist](repository_sync/2026-12-21.md).
 - [18 December market close](market_watch/2026-12-18.md), [price and FX chart](market_watch/attribution_2026-12-18.svg) and [candidate review](watchlist/2026-12-18.md).
 - [17 December market close](market_watch/2026-12-17.md), [price and FX chart](market_watch/attribution_2026-12-17.svg) and [candidate review](watchlist/2026-12-17.md).

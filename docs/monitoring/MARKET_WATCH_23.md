@@ -1,4 +1,4 @@
-# Market Watch — following my 23 virtual holdings without repeated screenshots
+# Market Watch — following my documented virtual holdings without repeated screenshots
 
 I'm building this as an MSc student to practise **working with financial price data, converting FX, testing portfolio-risk calculations and following a research portfolio over time**.
 
@@ -6,12 +6,12 @@ I'm building this as an MSc student to practise **working with financial price d
 
 An older script, `scripts/daily_portfolio_monitor.py`, estimated the portfolio from a **21-stock snapshot of 18 November 2026**. After transactions on 20 November the position count changed to **23** (Dassault Systèmes 60 shares, Ahold Delhaize 25 shares and Unilever 20 shares). It would be incorrect to unpause the old script without a new same-time NextWise stock-price snapshot.
 
-The new `scripts/holdings_market_watch.py` follows the **23 user-reported current quantities** directly using public end-of-day prices. It does **not require individual NextWise screenshots each day** to compute market-price movements.
+The new `scripts/holdings_market_watch.py` follows the **current quantities in the active ledger** directly using public end-of-day prices. It does **not require individual NextWise screenshots each day** to compute market-price movements.
 
 ## How it works
 
 1. Read [the active configuration](../../data/market_watch_config.json) and load the referenced quantity ledger. Validate unique tickers, positive integer quantities and consistency with the documented execution replay.
-2. Use the reference date and public cash basis from that configuration. The 8 December ledger uses its first complete public close and has no current NextWise NAV anchor. The configuration maps L’Oréal to consumer discretionary and Snam to energy for reporting.
+2. Use the reference date and public cash basis from that configuration. The active ledger uses its first complete public close and has no current NextWise NAV anchor. The configuration maps L’Oréal to consumer discretionary and Snam to energy for reporting.
 3. Retrieve Yahoo Finance daily **Close** and **Adj Close** for all holdings and use the [ECB reference series](https://data-api.ecb.europa.eu/service/data/EXR/D.NOK.EUR.SP00.A) for NOK per EUR. [Verified Euronext closes](../../data/verified_market_closes.csv) take precedence on archived dates, including 30 November and 1 December. Those two dates were checked for corporate actions before carrying forward a missing adjustment factor.
 4. Calculate each position's EUR value from quantity times its converted close. Calculate changes since the reference close and since the previous common session using fixed quantities.
 5. Calculate `direct_nav_eur` as the sum of external equity values and the public cash assumption. On the rebalance date, the post-trade quantities apply to both closes. This excludes execution effects and actual account cash movements.
@@ -26,7 +26,7 @@ The historical acquisition prices of Ahold and Unilever are *not inferred* from 
 
 ## Where and when it runs
 
-[Market Watch](../../.github/workflows/market_watch_23.yml) targets 21:17 and 22:17 Europe/Rome on weekdays. Both reports pass the same [session check](../../scripts/market_session.py) before downloading. The [Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) covers 2026–27 for Amsterdam, Brussels, Lisbon, Milan, Oslo and Paris. A day with any of these cash markets closed is excluded. An Oslo half-day still qualifies if all six trade. Refresh the calendar before extending the window or changing venues.
+[Market Watch](../../.github/workflows/market_watch_23.yml) targets 21:17 and 22:17 Europe/Rome on weekdays. Both reports pass the same [session check](../../scripts/market_session.py) before downloading. The [Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) covers 2026–27 for Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris. A day with any of these cash markets closed is excluded. A half-day still qualifies only if all seven trade. Refresh the calendar before extending the window or changing venues.
 
 The job checks the actual Rome clock at execution. Weekends, excluded dates, calls before 18:00 and an already-published session with matching file copies exit normally. The existing dated files keep their original session. A skipped run provides no evidence of a new close. If both triggers arrive early, the separate reconciliation check must recover the missing close after trading.
 
@@ -51,14 +51,14 @@ The last command accesses public Yahoo data. The diagnostic `--allow-stale` opti
 - **No brokerage login and no automated orders**: this is price analytics only. No purchase or sale can be detected from Yahoo price data.
 - **Read-only account inputs**: the script reads frozen share quantities and cash. A new NextWise trade means the ledger and anchor must be updated; its prices cannot reveal that event.
 - **Missing quotes or EUR/NOK rates stop the job**. Suspicious one-day jumps and a large mismatch between Yahoo and the dated NextWise valuation also stop it.
-- **No fabricated fill prices**: Ahold/Unilever individual execution prices remain missing.
+- **No fabricated fill prices**: missing historical acquisition prices cannot be inferred from later confirmed fills.
 - **Provider limitations**: Yahoo Finance via yfinance is an unofficial data source, not an exchange-licensed real-time feed. Source checks and dated investor-relations announcements can be researched separately via Euronext and companies' websites.
 - **Visibility**: GitHub currently marks this project as public, so the generated market-watch reports and positions are visible to anyone accessing the repository. Do not commit account credentials, unrelated private information or data for which redistribution is not authorized.
 - **Older workflow unchanged**: `daily_monitor.yml` and its stale-data gate remain paused. The new watcher is independent and intentionally labelled as an **external market estimate**.
 
 ## What this changes for everyday collaboration
 
-When I ask ChatGPT for a market update, it should first read the **current 23-name ledger, latest market-watch result and recent company/market announcements**, rather than requesting screenshots of every position. I only need to supply **new virtual-account actions** (buy/sell/execution, dividend posting or changed cash) and, occasionally, a single **NextWise overview** to assess model drift.
+When I ask ChatGPT for a market update, it should first read the **current configured ledger, latest market-watch result and recent company/market announcements**, rather than requesting screenshots of every position. I only need to supply **new virtual-account actions** (buy/sell/execution, dividend posting or changed cash) and, occasionally, a single **NextWise overview** to assess model drift.
 
 This is a **learning tool and virtual research project**, not an advisory service, a guaranteed valuation or a certified score for the competition.
 
@@ -69,4 +69,4 @@ The November setup described above is historical. The active configuration selec
 
 ## Active configuration after 22 December 2026
 
-The active ledger contains 24 holdings including Kingspan (KRX.IR, Dublin, EUR). The 8 December configuration is archived. The calendar skips 28 December because Dublin is closed, in addition to the pre-existing non-common dates. Older verified panels lacking KRX are not mixed with provider data; the model uses vendor history on these pre-anchor dates only. The new anchor is the first completed 22 December close. Until then the 21 December publication is historical. The workflow path retains its original name for compatibility.
+The active ledger contains 24 holdings including Kingspan (KRX.IR, Dublin, EUR). The 8 December configuration is archived. The calendar skips 28 December because Dublin is closed, in addition to the pre-existing non-common dates. Older verified panels lacking KRX are not mixed with provider data; the model uses vendor history on these pre-anchor dates only. The new anchor is the first completed 22 December close. The [22 December complete close](../../reports/market_watch/2026-12-22.md) uses the 24-name ledger. The 21 December publication remains historical. The workflow path retains its original name for compatibility.
