@@ -12,7 +12,7 @@ from scripts.market_session import ROME, is_common_session, skip_reason
 
 
 @pytest.mark.parametrize("day", [
-    "2026-12-12", "2026-12-13", "2026-12-24", "2026-12-25", "2026-12-31",
+    "2026-12-12", "2026-12-13", "2026-12-24", "2026-12-25", "2026-12-28", "2026-12-31",
     "2027-01-01", "2027-03-25", "2027-03-26", "2027-03-29",
 ])
 def test_no_common_session(day):
@@ -20,7 +20,7 @@ def test_no_common_session(day):
 
 
 @pytest.mark.parametrize("day", [
-    "2026-12-08", "2026-12-11", "2026-12-14", "2026-12-28", "2027-03-24",
+    "2026-12-08", "2026-12-11", "2026-12-14", "2027-03-24",
 ])
 def test_regular_cash_or_oslo_half_day(day):
     assert is_common_session(date.fromisoformat(day))
@@ -69,7 +69,7 @@ def test_open_session_errors_are_not_suppressed(tmp_path):
     with patch.object(sys, "argv", ["market", "--output-dir", str(tmp_path)]), \
             patch.object(holdings_market_watch, "datetime") as clock, \
             patch.object(holdings_market_watch, "download_yahoo", side_effect=ValueError("missing prices")):
-        clock.now.return_value = datetime(2026, 12, 11, 21, tzinfo=ROME)
+        clock.now.return_value = datetime(2026, 12, 22, 21, tzinfo=ROME)
         with pytest.raises(ValueError, match="missing prices"):
             holdings_market_watch.main()
     assert not list(tmp_path.iterdir())

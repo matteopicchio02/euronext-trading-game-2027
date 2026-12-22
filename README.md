@@ -29,7 +29,7 @@ The 8 December rebalance added **€7.26 before costs** by the last close compar
 | How large could a loss be? | Annualised volatility, Gaussian one-day 95% VaR and fixed-weight drawdown | A normal approximation can miss tail events. Historical weights are held fixed in this simulation. |
 | Did the allocation change help? | Prior quantities versus the executed ledger with the same EUR marks and reconciled cash flows | The choice of start time, costs and benchmark affects the comparison. |
 
-The [active configuration](data/market_watch_config.json) selects the [8 December ledger](data/positions_after_rebalance_2026-12-08.csv) and [confirmed trade events](data/trade_events_2026-12-08.csv). Public valuations use a conventional cash assumption. The output is an **external research estimate**. Platform balances, scoring and execution decisions are separate from the model.
+The [active configuration](data/market_watch_config.json) selects the [22 December ledger](data/positions_after_rebalance_2026-12-22.csv) and [confirmed trade events](data/trade_events_2026-12-22.csv). Public valuations use a conventional cash assumption. The 21 December close remains historical until a complete post-trade session is published; see [22 December execution reconciliation](reports/research/REBALANCE_2026-12-22.md). The output is an **external research estimate**. Platform balances, scoring and execution decisions are separate from the model.
 
 ## Reproduce the results offline
 

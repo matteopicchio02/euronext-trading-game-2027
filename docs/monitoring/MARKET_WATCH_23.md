@@ -66,3 +66,7 @@ This is a **learning tool and virtual research project**, not an advisory servic
 ## Active configuration after 8 December 2026
 
 The November setup described above is historical. The active configuration selects the dated post-rotation quantity ledger, validates it against confirmed trade records and uses public model cash. The new reference date is the first completed 8 December post-trade close; there is no new official account anchor. `direct_nav_eur` is the primary public valuation and historical NextWise anchor fields may be null. The day-of-trade fixed-quantity attribution is a counterfactual, not actual execution-day P&L. Consumers must distinguish the last complete report date from the active quantity date; the default loader fails closed if they disagree. Explicit historical readers label the older report. No private account data or screenshots are needed for publication.
+
+## Active configuration after 22 December 2026
+
+The active ledger contains 24 holdings including Kingspan (KRX.IR, Dublin, EUR). The 8 December configuration is archived. The calendar skips 28 December because Dublin is closed, in addition to the pre-existing non-common dates. Older verified panels lacking KRX are not mixed with provider data; the model uses vendor history on these pre-anchor dates only. The new anchor is the first completed 22 December close. Until then the 21 December publication is historical. The workflow path retains its original name for compatibility.

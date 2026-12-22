@@ -1,4 +1,4 @@
-"""Common cash sessions for the current six venues, using Europe/Rome time."""
+"""Common cash sessions for the current seven venues, using Europe/Rome time."""
 
 from datetime import date, datetime, time
 from pathlib import Path
@@ -9,11 +9,11 @@ ROME = ZoneInfo("Europe/Rome")
 EARLIEST_SAME_DAY_READ = time(18)
 # Euronext cash holiday tables, checked 2026-12-12:
 # https://www.euronext.com/en/trading/trading-hours-holidays
-# Amsterdam, Brussels, Lisbon, Milan, Oslo and Paris. A half day counts
-# as a session only when all six venues trade. Milan's TAH is irrelevant.
+# Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris. A half day counts
+# as a session only when all seven venues trade. Milan's TAH is irrelevant.
 NO_COMMON_CLOSE = {
     2026: {"01-01", "04-02", "04-03", "04-06", "05-01", "05-14", "05-25",
-           "12-24", "12-25", "12-31"},
+           "12-24", "12-25", "12-28", "12-31"},
     2027: {"01-01", "03-25", "03-26", "03-29", "05-06", "05-17", "12-24", "12-31"},
 }
 

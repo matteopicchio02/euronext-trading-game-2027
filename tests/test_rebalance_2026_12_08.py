@@ -11,7 +11,7 @@ from scripts.watchlist_price_review import load_rules
 ROOT = Path(__file__).resolve().parents[1]
 
 def test_confirmed_rebalance_replays():
-    cfg, p = read_watch_inputs(ROOT / "data/market_watch_config.json")
+    cfg, p = read_watch_inputs(ROOT / "data/market_watch_config_2026-12-08.json")
     q = p.set_index("ticker").quantity.to_dict()
     assert len(q) == 23
     assert {t: q[t] for t in ("UCB.BR", "OR.PA", "HEIA.AS", "LI.PA", "AD.AS")} == {
@@ -40,7 +40,7 @@ def test_first_complete_post_trade_close_is_public_only(tmp_path):
     import pandas as pd
     from scripts.holdings_market_watch import FX_TICKER, analyze_quotes, save_watch_report
 
-    cfg, p = read_watch_inputs(ROOT / "data/market_watch_config.json")
+    cfg, p = read_watch_inputs(ROOT / "data/market_watch_config_2026-12-08.json")
     dates = pd.bdate_range("2025-09-01", "2026-12-08")
     rng = np.random.default_rng(20261208)
     columns = {t: 100 * np.exp(np.cumsum(rng.normal(0, .003, len(dates)))) for t in p.ticker}

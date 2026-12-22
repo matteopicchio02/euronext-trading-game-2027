@@ -13,8 +13,12 @@
 [Data dictionary](../docs/methodology/DATA_DICTIONARY.md) · [Current reports](../reports/README.md)
 
 
-## Active December ledger
+## Historical 8 December ledger
 
 [8 December quantities](positions_after_rebalance_2026-12-08.csv), [confirmed executions](trade_events_2026-12-08.csv), [price review](price_review_levels_2026-12-08.json) and [active configuration](market_watch_config.json) supersede the November monitoring inputs. Historical files and the [November configuration](market_watch_config_2026-11-20.json) are preserved for replay. The model cash is a public assumption excluding later private credits.
 
 - `rotation_scenarios_2026-12-09.json`: hypothetical allocations based on dated public marks, not a change to the active ledger.
+
+## Active ledger from 22 December
+
+[24-name holdings](positions_after_rebalance_2026-12-22.csv), [four confirmed executions](trade_events_2026-12-22.csv), [previous configuration](market_watch_config_2026-12-08.json), and [active configuration](market_watch_config.json). Model cash EUR 8465.38; not the participant balance. Kingspan KRX.IR is a EUR listing in Dublin. A new complete close is required before publication.

@@ -16,12 +16,14 @@ def replay_confirmed_trades(root: Path, config: dict, expected: dict) -> Decimal
             q = int(row["quantity"])
             price = Decimal(row["execution_price_eur"])
             gross = Decimal(row["gross_eur"])
-            if q <= 0 or price <= 0 or gross != q * price or ticker not in prior:
+            if q <= 0 or price <= 0 or gross != q * price:
                 raise ValueError("Invalid execution or gross amount")
             if row["side"] == "BUY":
-                prior[ticker] += q
+                prior[ticker] = prior.get(ticker, 0) + q
                 cash -= gross
             elif row["side"] == "SELL":
+                if ticker not in prior:
+                    raise ValueError("Sell of an unknown holding")
                 prior[ticker] -= q
                 cash += gross
             else:

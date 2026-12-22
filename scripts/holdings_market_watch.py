@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent 23-holding quote monitor for a virtual student research portfolio.
+"""Independent holdings quote monitor for a virtual student research portfolio.
 
 This monitor uses public Yahoo daily prices (not NextWise) and a manual ledger of
 share quantities. It works while the old snapshot-relative NAV monitor remains
@@ -32,7 +32,7 @@ from scripts.market_close_sources import (
 )
 from alpha.ucits import check_ucits
 
-SUPPORTED_EUR_SUFFIXES = (".PA", ".AS", ".MI", ".LS", ".BR")
+SUPPORTED_EUR_SUFFIXES = (".PA", ".AS", ".MI", ".LS", ".BR", ".IR")
 
 
 def read_watch_inputs(config_path: Path) -> tuple[dict, pd.DataFrame]:
@@ -70,8 +70,8 @@ def read_watch_inputs(config_path: Path) -> tuple[dict, pd.DataFrame]:
     suffixes = p.ticker.str.endswith(SUPPORTED_EUR_SUFFIXES) | p.ticker.eq("EQNR.OL")
     if not suffixes.all():
         raise ValueError("Unreviewed listing or quotation currency")
-    if len(p) != 23 or not {"DSY.PA", "AD.AS", "UNA.AS", "EQNR.OL"}.issubset(set(p.ticker)):
-        raise ValueError("Expected reconciled 23-name portfolio; check executed trades")
+    if len(p) != config.get("expected_holdings_count", 23) or not {"DSY.PA", "AD.AS", "UNA.AS", "EQNR.OL"}.issubset(set(p.ticker)):
+        raise ValueError("Expected reconciled portfolio count; check executed trades")
     if config.get("trade_events_file"):
         from alpha.ledger import replay_confirmed_trades
         replay_confirmed_trades(ROOT, config, dict(zip(p.ticker, p.quantity)))
@@ -128,6 +128,13 @@ def analyze_quotes(
         raise ValueError("Yahoo raw and adjusted date indices disagree")
     verified_dates = pd.DatetimeIndex([])
     if verified_closes is not None:
+        if config.get("allow_incomplete_pre_anchor_verified_sessions"):
+            # Never mix sources within a verified session. Old archives may
+            # lack a newly added issuer; preserve the vendor panel for those
+            # pre-anchor dates only, while retaining strict post-anchor checks.
+            complete = verified_closes.reindex(columns=symbols).notna().all(axis=1)
+            historical = verified_closes.index < pd.Timestamp(config["price_anchor_date"])
+            verified_closes = verified_closes.loc[complete | ~historical]
         verified_dates = verified_closes.index[verified_closes.index >= raw.index.min()]
         factors = adjusted[symbols].div(raw[symbols])
         raw = with_verified_closes(raw, verified_closes, symbols)
