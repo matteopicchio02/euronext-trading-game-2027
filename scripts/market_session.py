@@ -1,6 +1,6 @@
 """Common cash sessions for the current seven venues, using Europe/Rome time."""
 
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import json
@@ -24,14 +24,30 @@ def is_common_session(day: date) -> bool:
     return day.weekday() < 5 and day.strftime("%m-%d") not in NO_COMMON_CLOSE[day.year]
 
 
-def skip_reason(now: datetime, index: Path) -> str | None:
+def latest_completed_session(now: datetime) -> date:
+    """Return the most recent common session after the Rome closing cutoff."""
+    local = now.astimezone(ROME)
+    day = local.date()
+    if local.time() < EARLIEST_SAME_DAY_READ:
+        day -= timedelta(days=1)
+    while not is_common_session(day):
+        day -= timedelta(days=1)
+    return day
+
+
+def skip_reason(now: datetime, index: Path, *, session: date | None = None) -> str | None:
     """Skip an ineligible run before downloading or rewriting any files."""
     local = now.astimezone(ROME)
     day = local.date()
-    if not is_common_session(day):
-        return f"{day}: no common Euronext cash session"
-    if local.time() < EARLIEST_SAME_DAY_READ:
-        return f"{day}: before 18:00 Europe/Rome"
+    if session is not None:
+        if session != latest_completed_session(now):
+            raise ValueError("Requested session is not the latest completed common close")
+        day = session
+    else:
+        if not is_common_session(day):
+            return f"{day}: no common Euronext cash session"
+        if local.time() < EARLIEST_SAME_DAY_READ:
+            return f"{day}: before 18:00 Europe/Rome"
     if not index.exists():
         return None
     published = date.fromisoformat(json.loads(index.read_text())["quote_date"])

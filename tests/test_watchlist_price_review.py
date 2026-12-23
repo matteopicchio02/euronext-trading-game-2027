@@ -96,3 +96,14 @@ def test_pending_input_fails_closed_when_limit_missing():
     config["rules"][0]["pending_order_user_reported"] = True
     with pytest.raises(ValueError, match="positive reported quantity"):
         review_prices(config, closes, datetime(2026, 11, 19, 22, tzinfo=ROME))
+
+
+def test_delayed_review_excludes_incomplete_today():
+    from datetime import date
+    config, closes = sample()
+    closes.loc[pd.Timestamp("2026-11-20")] = [1., 1.]
+    result = review_prices(config, closes, datetime(2026, 11, 20, 2, tzinfo=ROME), session=date(2026, 11, 19))
+    assert result["quote_date"] == "2026-11-19"
+    assert result["entries"][0]["close_eur"] == 34.25
+    with pytest.raises(ValueError, match="latest completed"):
+        review_prices(config, closes, datetime(2026, 11, 20, 2, tzinfo=ROME), session=date(2026, 11, 20))

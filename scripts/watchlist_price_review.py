@@ -8,13 +8,13 @@ hypotheses for re-examining a thesis, not buy limits or sell stops.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import date, datetime
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scripts.market_session import ROME, skip_reason
+from scripts.market_session import ROME, skip_reason, latest_completed_session
 from scripts.market_close_sources import (
     EARLIEST_SAME_DAY_READ,
     VERIFIED_CLOSES,
@@ -65,13 +65,19 @@ def extract_close(frame: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
 
 def review_prices(
     config: dict, closes: pd.DataFrame, now: datetime, require_current: bool = True,
-    *, verified_closes: pd.DataFrame | None = None,
+    *, verified_closes: pd.DataFrame | None = None, session: date | None = None,
 ) -> dict:
     tickers = [x["ticker"] for x in config["rules"]]
     if set(tickers) - set(closes.columns):
         raise ValueError("Missing review ticker prices")
     local_now = now.astimezone(ROME)
-    if local_now.time() < EARLIEST_SAME_DAY_READ:
+    if session is not None:
+        if session != latest_completed_session(now):
+            raise ValueError("Requested session is not the latest completed common close")
+        closes = closes.loc[:pd.Timestamp(session)]
+        if verified_closes is not None:
+            verified_closes = verified_closes.loc[:pd.Timestamp(session)]
+    if session is None and local_now.time() < EARLIEST_SAME_DAY_READ:
         if require_current:
             raise ValueError("Same-day quote panel is unavailable before 18:00 Europe/Rome")
         closes = closes.loc[closes.index < pd.Timestamp(local_now.date())]
@@ -88,8 +94,8 @@ def review_prices(
     today = local_now.date()
     if asof > today:
         raise ValueError("Quote panel contains a future session")
-    if require_current and asof != today:
-        raise ValueError(f"Stale prices: last common session {asof}; today {today}")
+    if require_current and asof != (session or today):
+        raise ValueError(f"Stale prices: last common session {asof}; intended session {session or today}")
     for t in tickers:
         if closes[t].dropna().index[-1].date() != asof:
             raise ValueError("Daily market close is not synchronized")
@@ -190,8 +196,9 @@ def main() -> None:
     p.add_argument("--rules", type=Path, default=ROOT/"data/price_review_levels_2026-12-08.json")
     p.add_argument("--output-dir", type=Path, default=ROOT/"reports/watchlist")
     p.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
+    p.add_argument("--session", type=date.fromisoformat, help="Latest completed common session; permits safe delayed publication.")
     args = p.parse_args()
-    reason = skip_reason(datetime.now(ROME), args.output_dir / "latest.json")
+    reason = skip_reason(datetime.now(ROME), args.output_dir / "latest.json", session=args.session)
     if reason:
         print(f"Skipped: {reason}")
         return
@@ -210,7 +217,7 @@ def main() -> None:
         raise ValueError("No market data; abort review rather than generating guessed prices")
     close = extract_close(raw, tickers)
     result = review_prices(
-        config, close, datetime.now(ROME),
+        config, close, datetime.now(ROME), session=args.session,
         verified_closes=load_verified_closes(args.verified_closes),
     )
     save(result, args.output_dir)

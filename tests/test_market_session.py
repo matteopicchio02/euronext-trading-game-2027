@@ -73,3 +73,31 @@ def test_open_session_errors_are_not_suppressed(tmp_path):
         with pytest.raises(ValueError, match="missing prices"):
             holdings_market_watch.main()
     assert not list(tmp_path.iterdir())
+
+@pytest.mark.parametrize("clock,expected", [
+    ("2026-12-23T02:28:00", "2026-12-22"),
+    ("2026-12-23T18:00:00", "2026-12-23"),
+    ("2026-12-24T21:00:00", "2026-12-23"),
+    ("2026-12-25T21:00:00", "2026-12-23"),
+    ("2026-12-28T21:00:00", "2026-12-23"),
+    ("2026-12-29T17:59:00", "2026-12-23"),
+    ("2026-12-29T18:00:00", "2026-12-29"),
+    ("2027-01-01T22:00:00", "2026-12-30"),
+])
+def test_latest_completed_session(clock, expected):
+    from scripts.market_session import latest_completed_session
+    assert latest_completed_session(datetime.fromisoformat(clock).replace(tzinfo=ROME)) == date.fromisoformat(expected)
+
+
+def test_delayed_trigger_recovers_only_missing_close(tmp_path):
+    now = datetime(2026, 12, 24, 2, 28, tzinfo=ROME)
+    target = date(2026, 12, 23)
+    index = tmp_path / "latest.json"
+    index.write_text(json.dumps({"quote_date": "2026-12-22"}))
+    assert skip_reason(now, index, session=target) is None
+    index.write_text(json.dumps({"quote_date": "2026-12-23"}))
+    for f in ["latest.md", "2026-12-23.md"]:
+        (tmp_path / f).write_text("matched")
+    assert "already published" in skip_reason(now, index, session=target)
+    with pytest.raises(ValueError, match="latest completed"):
+        skip_reason(now, index, session=date(2026, 12, 24))

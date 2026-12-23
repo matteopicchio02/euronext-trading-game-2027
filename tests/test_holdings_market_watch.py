@@ -192,3 +192,20 @@ def test_unreconciled_trade_forces_watch_to_stop(tmp_path):
     path.write_text(json.dumps(config))
     with pytest.raises(ValueError, match="Unreconciled account event"):
         read_watch_inputs(path)
+
+
+def test_delayed_holdings_exclude_incomplete_today_and_label_signs(tmp_path):
+    from datetime import date
+    cfg, p, raw, adj = make_sample()
+    expected, _ = analyze_quotes(cfg, p, raw.loc[:"2026-11-20"], adj.loc[:"2026-11-20"], datetime(2026, 11, 20, 22, tzinfo=ROME))
+    result, marks = analyze_quotes(cfg, p, raw, adj, datetime(2026, 11, 23, 2, tzinfo=ROME), session=date(2026, 11, 20))
+    assert result["quote_date"] == "2026-11-20"
+    assert result["direct_nav_eur"] == expected["direct_nav_eur"]
+    marks["delta_one_session_eur"] = 1.
+    marks.loc[marks.index[0], "delta_one_session_eur"] = -1.
+    save_watch_report(result, marks, tmp_path)
+    negative = (tmp_path / "latest.md").read_text().split("| Largest negative")[1].split("##")[0]
+    assert negative.count("-1.00") == 1
+    assert "+1.00" not in negative
+    with pytest.raises(ValueError, match="latest completed"):
+        analyze_quotes(cfg, p, raw, adj, datetime(2026, 11, 23, 2, tzinfo=ROME), session=date(2026, 11, 23))

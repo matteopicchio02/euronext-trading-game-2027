@@ -33,16 +33,17 @@ jobs:
           from datetime import datetime
           import os
           from pathlib import Path
-          from scripts.market_session import ROME, skip_reason
+          from scripts.market_session import ROME, skip_reason, latest_completed_session
 
           now = datetime.now(ROME)
           indexes = [Path("reports/market_watch/latest_summary.json"), Path("reports/watchlist/latest.json")]
-          reasons = [skip_reason(now, index) for index in indexes]
+          session = latest_completed_session(now)
+          reasons = [skip_reason(now, index, session=session) for index in indexes]
           for index, reason in zip(indexes, reasons):
               print(index, reason or "due")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("required=" + ("false" if all(reasons) else "true"), file=out)
-              print(f"session={now.date()}", file=out)
+              print(f"session={session}", file=out)
           PY
 
       - name: Install research dependencies
@@ -51,10 +52,12 @@ jobs:
 
       - name: Collect common closes and ECB FX
         if: steps.publication.outputs.required == 'true'
+        env:
+          SESSION: ${{ steps.publication.outputs.session }}
         run: |
           for delay in 45 90 0; do
-            if timeout 4m python -m scripts.holdings_market_watch &&
-               timeout 2m python -m scripts.watchlist_price_review; then
+            if timeout 4m python -m scripts.holdings_market_watch --session "$SESSION" &&
+               timeout 2m python -m scripts.watchlist_price_review --session "$SESSION"; then
               exit 0
             fi
             if [ "$delay" = 0 ]; then exit 1; fi

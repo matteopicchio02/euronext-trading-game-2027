@@ -28,7 +28,7 @@ The historical acquisition prices of Ahold and Unilever are *not inferred* from 
 
 [Market Watch](../../.github/workflows/market_watch_23.yml) targets 21:17 and 22:17 Europe/Rome on weekdays. Both reports pass the same [session check](../../scripts/market_session.py) before downloading. The [Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) covers 2026–27 for Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris. A day with any of these cash markets closed is excluded. A half-day still qualifies only if all seven trade. Refresh the calendar before extending the window or changing venues.
 
-The job checks the actual Rome clock at execution. Weekends, excluded dates, calls before 18:00 and an already-published session with matching file copies exit normally. The existing dated files keep their original session. A skipped run provides no evidence of a new close. If both triggers arrive early, the separate reconciliation check must recover the missing close after trading.
+The scheduled job uses the actual Rome clock at execution to select the most recent completed common session. Before 18:00, on weekends or on excluded dates it may recover that prior session if missing; it never uses an incomplete current-day row. A previously published session with matching copies exits normally. The explicit `--session YYYY-MM-DD` option requires the selected date to equal the latest completed common session and the data to match that date exactly. Existing dated files keep their original session.
 
 The scheduled workflow commits the two reports together after date checks and the test suite. A concurrent update to main rejects the push. The manual candidate workflow produces an isolated artifact.
 

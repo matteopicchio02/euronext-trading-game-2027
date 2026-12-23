@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +21,7 @@ from scripts.daily_portfolio_monitor import (
     TRADING_DAYS,
     download_yahoo,
 )
-from scripts.market_session import ROME, skip_reason
+from scripts.market_session import ROME, skip_reason, latest_completed_session
 from scripts.market_close_sources import (
     EARLIEST_SAME_DAY_READ,
     VERIFIED_CLOSES,
@@ -111,6 +111,7 @@ def analyze_quotes(
     asof: datetime,
     *,
     require_today: bool = True,
+    session: date | None = None,
     verified_closes: pd.DataFrame | None = None,
     fx_source: str = "Yahoo Finance EUR/NOK",
 ) -> tuple[dict, pd.DataFrame]:
@@ -126,6 +127,13 @@ def analyze_quotes(
             raise ValueError(f"Malformed {name} trading-day index")
     if not raw.index.equals(adjusted.index):
         raise ValueError("Yahoo raw and adjusted date indices disagree")
+    if session is not None:
+        if session != latest_completed_session(asof):
+            raise ValueError("Requested session is not the latest completed common close")
+        raw = raw.loc[:pd.Timestamp(session)]
+        adjusted = adjusted.loc[:pd.Timestamp(session)]
+        if verified_closes is not None:
+            verified_closes = verified_closes.loc[:pd.Timestamp(session)]
     verified_dates = pd.DatetimeIndex([])
     if verified_closes is not None:
         if config.get("allow_incomplete_pre_anchor_verified_sessions"):
@@ -145,7 +153,7 @@ def analyze_quotes(
             raise ValueError("Missing historical adjustment factor for verified close")
         adjusted.loc[verified_dates, symbols] = raw.loc[verified_dates, symbols] * factors
     local_asof = asof.astimezone(ROME)
-    if local_asof.time() < EARLIEST_SAME_DAY_READ:
+    if session is None and local_asof.time() < EARLIEST_SAME_DAY_READ:
         if require_today:
             raise ValueError("Same-day quote panel is unavailable before 18:00 Europe/Rome")
         # A Yahoo daily row can contain intraday marks before the closing auction.
@@ -161,8 +169,8 @@ def analyze_quotes(
         raise ValueError("Raw and adjusted latest common sessions disagree")
     if last.date() > local_asof.date():
         raise ValueError("Quote panel contains a future session")
-    if require_today and last.date() != local_asof.date():
-        raise ValueError(f"Stale price panel: {last.date()} rather than today's session")
+    if require_today and last.date() != (session or local_asof.date()):
+        raise ValueError(f"Stale price panel: {last.date()} rather than the intended session {session or local_asof.date()}")
     if any(raw[t].dropna().index[-1] != last for t in symbols):
         raise ValueError("At least one ticker has stale/mismatched latest close")
     anchor = pd.Timestamp(config["price_anchor_date"])
@@ -317,8 +325,8 @@ def save_watch_report(summary: dict, positions: pd.DataFrame, output_dir: Path) 
     if not advances_publication(index, date, summary["close_source"]):
         return
     output_dir.mkdir(parents=True, exist_ok=True)
-    best = positions.sort_values("delta_one_session_eur", ascending=False).head(5)
-    worst = positions.sort_values("delta_one_session_eur", ascending=True).head(5)
+    best = positions[positions.delta_one_session_eur > 0].sort_values("delta_one_session_eur", ascending=False).head(5)
+    worst = positions[positions.delta_one_session_eur < 0].sort_values("delta_one_session_eur", ascending=True).head(5)
     lines = [
         f"# Project Alpha — market price study ({date})",
         "",
@@ -431,8 +439,11 @@ def main() -> None:
         help="Diagnostic only: label the actual previous quote date, never as live.",
     )
     parser.add_argument("--verified-closes", type=Path, default=VERIFIED_CLOSES)
+    parser.add_argument("--session", type=date.fromisoformat, help="Latest completed common session; permits safe delayed publication.")
     args = parser.parse_args()
-    reason = skip_reason(datetime.now(ROME), args.output_dir / "latest_summary.json")
+    if args.session is not None and args.allow_stale:
+        parser.error("--session and --allow-stale cannot be combined")
+    reason = skip_reason(datetime.now(ROME), args.output_dir / "latest_summary.json", session=args.session)
     if reason and not args.allow_stale:
         print(f"Skipped: {reason}")
         return
@@ -444,7 +455,7 @@ def main() -> None:
     raw[FX_TICKER] = adjusted[FX_TICKER] = fx.reindex(raw.index)
     result, marks = analyze_quotes(
         config, positions, raw, adjusted, asof,
-        require_today=not args.allow_stale,
+        require_today=not args.allow_stale, session=args.session,
         verified_closes=load_verified_closes(args.verified_closes),
         fx_source="ECB EUR/NOK reference rate",
     )
