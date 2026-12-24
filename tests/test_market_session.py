@@ -12,15 +12,17 @@ from scripts.market_session import ROME, is_common_session, skip_reason
 
 
 @pytest.mark.parametrize("day", [
-    "2026-12-12", "2026-12-13", "2026-12-24", "2026-12-25", "2026-12-28", "2026-12-31",
+    "2026-05-04", "2026-12-12", "2026-12-13", "2026-12-24", "2026-12-25", "2026-12-28", "2026-12-31",
     "2027-01-01", "2027-03-25", "2027-03-26", "2027-03-29",
+    "2027-05-03", "2027-12-27", "2027-12-28",
 ])
 def test_no_common_session(day):
     assert not is_common_session(date.fromisoformat(day))
 
 
 @pytest.mark.parametrize("day", [
-    "2026-12-08", "2026-12-11", "2026-12-14", "2027-03-24",
+    "2026-05-05", "2026-12-08", "2026-12-11", "2026-12-14", "2027-03-24",
+    "2027-04-30", "2027-05-04", "2027-12-29",
 ])
 def test_regular_cash_or_oslo_half_day(day):
     assert is_common_session(date.fromisoformat(day))
@@ -83,6 +85,10 @@ def test_open_session_errors_are_not_suppressed(tmp_path):
     ("2026-12-29T17:59:00", "2026-12-23"),
     ("2026-12-29T18:00:00", "2026-12-29"),
     ("2027-01-01T22:00:00", "2026-12-30"),
+    ("2027-05-03T22:00:00", "2027-04-30"),
+    ("2027-12-27T22:00:00", "2027-12-23"),
+    ("2027-12-28T22:00:00", "2027-12-23"),
+    ("2027-12-29T18:00:00", "2027-12-29"),
 ])
 def test_latest_completed_session(clock, expected):
     from scripts.market_session import latest_completed_session
