@@ -68,7 +68,7 @@ def test_repeat_preserves_publication_and_detects_broken_mirror(tmp_path, index_
 
 
 def test_open_session_errors_are_not_suppressed(tmp_path):
-    with patch.object(sys, "argv", ["market", "--output-dir", str(tmp_path)]), \
+    with patch.object(sys, "argv", ["market", "--output-dir", str(tmp_path), "--config", str(holdings_market_watch.ROOT / "data/market_watch_config_2026-12-22.json")]), \
             patch.object(holdings_market_watch, "datetime") as clock, \
             patch.object(holdings_market_watch, "download_yahoo", side_effect=ValueError("missing prices")):
         clock.now.return_value = datetime(2026, 12, 22, 21, tzinfo=ROME)

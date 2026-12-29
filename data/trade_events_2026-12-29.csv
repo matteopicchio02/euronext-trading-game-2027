@@ -1,0 +1,3 @@
+event_date,timezone,execution_time,ticker,side,status,quantity,execution_price_eur,gross_eur,verification_level
+2026-12-29,Europe/Rome,16:00,KRX.IR,BUY,EXECUTED_USER_CONFIRMED,4,92.15,368.60,PARTICIPANT_TRANSACTION_RECORD
+2026-12-29,Europe/Rome,16:15,CS.PA,SELL,EXECUTED_USER_CONFIRMED,8,49.00,392.00,PARTICIPANT_TRANSACTION_RECORD

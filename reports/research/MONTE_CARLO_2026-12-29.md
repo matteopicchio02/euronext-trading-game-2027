@@ -1,6 +1,6 @@
 # 29 December 2026 — intraday research checkpoint and scenario Monte Carlo
 
-**Research decision: HOLD / no simulated order.** Cutoff: 29 December 2026 morning (Rome); observed quote times below. Frozen 24-line ledger dated 22 December, no additional execution event is recorded. Do not mark new transactions. This is external public-market research, not an account statement or platform ranking. Last fully common close: 23 December. The 28 December values for 23 instruments and 24 December Kingspan reference are separately dated.
+**Historical morning research decision: HOLD / no simulated order.** Subsequently superseded by the [16:00–16:15 confirmed executions](REBALANCE_2026-12-29.md). Cutoff: 29 December 2026 morning (Rome); observed quote times below. Frozen 24-line ledger dated 22 December, no additional execution event is recorded. Do not mark new transactions. This is external public-market research, not an account statement or platform ranking. Last fully common close: 23 December. The 28 December values for 23 instruments and 24 December Kingspan reference are separately dated.
 
 ## Market evidence
 

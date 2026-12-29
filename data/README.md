@@ -19,6 +19,10 @@
 
 - `rotation_scenarios_2026-12-09.json`: hypothetical allocations based on dated public marks, not a change to the active ledger.
 
-## Active ledger from 22 December
+## Historical ledger from 22 December
 
 [24-name holdings](positions_after_rebalance_2026-12-22.csv), [four confirmed executions](trade_events_2026-12-22.csv), [previous configuration](market_watch_config_2026-12-08.json), and [active configuration](market_watch_config.json). Model cash EUR 8465.38; not the participant balance. Kingspan KRX.IR is a EUR listing in Dublin. The [first complete public close](../reports/market_watch/2026-12-22.md) resets the anchor. The expanded screening universe is merged with the active holdings at runtime.
+
+## Active ledger from 29 December
+
+[Holdings](positions_after_rebalance_2026-12-29.csv), [confirmed executions](trade_events_2026-12-29.csv), [archived 22 December configuration](market_watch_config_2026-12-22.json) and [active configuration](market_watch_config.json). Public model cash EUR 8488.78 before unknown fees; the first complete post-trade close is pending.

@@ -12,7 +12,7 @@ from scripts.holdings_market_watch import read_watch_inputs, analyze_quotes, FX_
 ROOT = Path(__file__).resolve().parents[1]
 
 def test_execution_replay_and_cash():
-    cfg, p = read_watch_inputs(ROOT / "data/market_watch_config.json")
+    cfg, p = read_watch_inputs(ROOT / "data/market_watch_config_2026-12-22.json")
     q = p.set_index("ticker").quantity.to_dict()
     assert len(q) == 24
     assert {t:q[t] for t in ("HEIA.AS","ML.PA","KRX.IR","UNA.AS")} == {
@@ -24,7 +24,7 @@ def test_execution_replay_and_cash():
         replay_confirmed_trades(ROOT, cfg, {**q,"KRX.IR":4})
 
 def test_first_close_and_old_incomplete_verified_panel():
-    cfg,p = read_watch_inputs(ROOT / "data/market_watch_config.json")
+    cfg,p = read_watch_inputs(ROOT / "data/market_watch_config_2026-12-22.json")
     dates = pd.bdate_range("2025-09-01","2026-12-22")
     rng = np.random.default_rng(42)
     raw = pd.DataFrame({t:100*np.exp(np.cumsum(rng.normal(0,.003,len(dates)))) for t in p.ticker},index=dates)

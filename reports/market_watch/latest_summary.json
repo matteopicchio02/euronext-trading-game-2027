@@ -113,7 +113,7 @@
   "risk_history_start": "2025-12-18",
   "data_provider": "Yahoo Finance daily Close; ECB EUR/NOK reference rate; Yahoo Finance adjusted history for risk",
   "valuation_caveat": "External, delayed quotes; External estimate only. First trade-date close-to-close change uses frozen post-trade quantities, not actual execution-day P&L. Public cash excludes private account adjustments. Incomplete pre-anchor exchange-verified panels retain vendor history instead; no partial verified current close.",
-  "historical_relative_to_active_ledger": false,
+  "historical_relative_to_active_ledger": true,
   "terminal_quote_timestamps_rome": {
     "AI.PA": "2026-12-23T17:35:17+01:00",
     "AIR.PA": "2026-12-23T17:35:45+01:00",

@@ -7,7 +7,7 @@ How much of a diversified equity portfolio's daily loss can come from a small gr
 
 [Latest market study](reports/market_watch/latest.md) · [Position data](reports/market_watch/latest_positions.csv) · [Replication notebook](notebooks/05_latest_public_close.ipynb) · [Publication status](reports/repository_sync/latest.md) · [Python CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/workflows/ci.yml)
 
-[29 December research checkpoint and Monte Carlo](reports/research/MONTE_CARLO_2026-12-29.md) · [Dated position marks](reports/intraday/2026-12-29_positions.csv) · [Simulation code](scripts/monte_carlo_portfolio.py).
+[29 December executed rotation](reports/research/REBALANCE_2026-12-29.md) · [Morning research checkpoint and Monte Carlo](reports/research/MONTE_CARLO_2026-12-29.md) · [Dated position marks](reports/intraday/2026-12-29_positions.csv) · [Simulation code](scripts/monte_carlo_portfolio.py).
 
 [15 December intraday attribution at 10:30 Rome](reports/intraday/2026-12-15_1030.md) covers 23 issuers, currency translation and the equity-matched STOXX Europe 600. The daily series uses completed sessions only.
 
@@ -31,7 +31,7 @@ The 8 December rebalance added **€7.26 before costs** by the last close compar
 | How large could a loss be? | Annualised volatility, Gaussian one-day 95% VaR and fixed-weight drawdown | A normal approximation can miss tail events. Historical weights are held fixed in this simulation. |
 | Did the allocation change help? | Prior quantities versus the executed ledger with the same EUR marks and reconciled cash flows | The choice of start time, costs and benchmark affects the comparison. |
 
-The [active configuration](data/market_watch_config.json) selects the [22 December ledger](data/positions_after_rebalance_2026-12-22.csv) and [confirmed trade events](data/trade_events_2026-12-22.csv). Public valuations use a conventional cash assumption. The [22 December first complete post-trade close](reports/market_watch/2026-12-22.md) uses 24 holdings; the 21 December report remains historical. See [22 December execution reconciliation](reports/research/REBALANCE_2026-12-22.md). The output is an **external research estimate**. Platform balances, scoring and execution decisions are separate from the model.
+The [active configuration](data/market_watch_config.json) selects the [29 December ledger](data/positions_after_rebalance_2026-12-29.csv) and [confirmed trade events](data/trade_events_2026-12-29.csv). Public valuations use a conventional cash assumption. Until the 29 December common close is published, the last market report uses the historical 22 December ledger. The [22 December first complete post-trade close](reports/market_watch/2026-12-22.md) uses 24 holdings; the 21 December report remains historical. See [22 December execution reconciliation](reports/research/REBALANCE_2026-12-22.md). The output is an **external research estimate**. Platform balances, scoring and execution decisions are separate from the model.
 
 ## Reproduce the results offline
 
