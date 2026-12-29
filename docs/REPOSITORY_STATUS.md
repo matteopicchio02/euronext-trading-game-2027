@@ -40,4 +40,4 @@ The [historical 24-holding ledger](../data/positions_after_rebalance_2026-12-22.
 
 ## 29 December transition
 
-[Active holdings](../data/positions_after_rebalance_2026-12-29.csv) and [execution reconciliation](../reports/research/REBALANCE_2026-12-29.md). The latest completed publication remains 23 December until the new close passes validation.
+[Active holdings](../data/positions_after_rebalance_2026-12-29.csv) and [execution reconciliation](../reports/research/REBALANCE_2026-12-29.md). The [29 December completed common close](../reports/market_watch/2026-12-29.md) reconciles the new 24-holding ledger. The 23 December report remains historical; the first close attribution holds the new quantities fixed across the interval.

@@ -73,4 +73,4 @@ The active ledger contains 24 holdings including Kingspan (KRX.IR, Dublin, EUR).
 
 ## 29 December execution update
 
-Active ledger and cash convention now use the confirmed 29 December fills; common close anchor is 29 December. The 22 December configuration is archived for historical replay; last completed report remains historical until the new common close is validated.
+Active ledger and cash convention now use the confirmed 29 December fills; common close anchor is 29 December. The 22 December configuration is archived for historical replay; the [29 December completed common close](../../reports/market_watch/2026-12-29.md) now uses the new ledger; the 23 December report remains historical.

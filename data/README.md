@@ -25,4 +25,4 @@
 
 ## Active ledger from 29 December
 
-[Holdings](positions_after_rebalance_2026-12-29.csv), [confirmed executions](trade_events_2026-12-29.csv), [archived 22 December configuration](market_watch_config_2026-12-22.json) and [active configuration](market_watch_config.json). Public model cash EUR 8488.78 before unknown fees; the first complete post-trade close is pending.
+[Holdings](positions_after_rebalance_2026-12-29.csv), [confirmed executions](trade_events_2026-12-29.csv), [archived 22 December configuration](market_watch_config_2026-12-22.json) and [active configuration](market_watch_config.json). Public model cash EUR 8488.78 before unknown fees; the [first complete post-trade close](../reports/market_watch/2026-12-29.md) now uses the new ledger and resets the public reference.
