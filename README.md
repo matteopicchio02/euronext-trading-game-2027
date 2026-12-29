@@ -7,6 +7,8 @@ How much of a diversified equity portfolio's daily loss can come from a small gr
 
 [Latest market study](reports/market_watch/latest.md) · [Position data](reports/market_watch/latest_positions.csv) · [Replication notebook](notebooks/05_latest_public_close.ipynb) · [Publication status](reports/repository_sync/latest.md) · [Python CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/workflows/ci.yml)
 
+[29 December research checkpoint and Monte Carlo](reports/research/MONTE_CARLO_2026-12-29.md) · [Dated position marks](reports/intraday/2026-12-29_positions.csv) · [Simulation code](scripts/monte_carlo_portfolio.py).
+
 [15 December intraday attribution at 10:30 Rome](reports/intraday/2026-12-15_1030.md) covers 23 issuers, currency translation and the equity-matched STOXX Europe 600. The daily series uses completed sessions only.
 
 ## Case study · 8–11 December 2026
