@@ -9,6 +9,8 @@ How much of a diversified equity portfolio's daily loss can come from a small gr
 
 [29 December executed rotation](reports/research/REBALANCE_2026-12-29.md) · [Morning research checkpoint and Monte Carlo](reports/research/MONTE_CARLO_2026-12-29.md) · [Dated position marks](reports/intraday/2026-12-29_positions.csv) · [Simulation code](scripts/monte_carlo_portfolio.py).
 
+[30 December intraday checkpoint, 15:10 Rome](reports/intraday/2026-12-30_1510.md) · [Dated observations](reports/intraday/2026-12-30_1510_positions.csv). The 29 December completed close remains separate.
+
 [15 December intraday attribution at 10:30 Rome](reports/intraday/2026-12-15_1030.md) covers 23 issuers, currency translation and the equity-matched STOXX Europe 600. The daily series uses completed sessions only.
 
 ## Case study · 8–11 December 2026
