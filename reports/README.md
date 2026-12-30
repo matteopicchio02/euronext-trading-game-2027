@@ -1,5 +1,6 @@
 # Portfolio reports
 
+- [30 December completed common close](market_watch/2026-12-30.md), [price and FX chart](market_watch/attribution_2026-12-30.svg), [candidate review](watchlist/2026-12-30.md) · [synchronization checklist](repository_sync/2026-12-30.md).
 - [30 December intraday checkpoint, 15:10 Rome](intraday/2026-12-30_1510.md) · [Dated observations](intraday/2026-12-30_1510_positions.csv).
 - [15 December intraday study, 10:30 Rome](intraday/2026-12-15_1030.md) · [Dated market inputs](intraday/marks_2026-12-15_1030.csv) · [Offline replication](../scripts/intraday_attribution.py).
 - [29 December confirmed executions and same-price allocation study](research/REBALANCE_2026-12-29.md).

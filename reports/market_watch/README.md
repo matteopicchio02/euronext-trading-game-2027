@@ -1,6 +1,6 @@
 # Market-watch reports
 
-- [Latest close and risk report](latest.md) shows the last complete common session and the data sources.
+- [Latest close and risk report](latest.md) shows the last complete common session and the data sources. [30 December completed close](2026-12-30.md) · [price and FX chart](attribution_2026-12-30.svg).
 - [1 December 2026 close](2026-12-01.md) uses [verified Euronext quotes and ECB FX](../../data/verified_market_closes.csv).
 - [Latest positions CSV](latest_positions.csv) contains market value, weights, contributions and local-price/FX attribution.
 - [Latest summary JSON](latest_summary.json) records the source, risk window and cash basis. The provider-neutral fields `direct_nav_eur`, `direct_equity_eur` and `weight_nav_pct` should be preferred. The older `yahoo_*` field names remain as compatibility aliases.

@@ -32,6 +32,6 @@ For newer work, see the [main project README](../README.md), [research methodolo
 The notebooks and examples are **educational**, and none of them automatically places orders.
 
 
-The latest-close notebook now labels historical reports relative to the active ledger and includes reproducible dated allocation comparisons for 8 and 22 December using identical prices for the respective prior and new ledgers; the 29 December execution review uses the dated 23 December marks and the latest-close cells now reconcile the complete 29 December publication. Earlier notebooks remain dated studies.
+The latest-close notebook now labels historical reports relative to the active ledger and includes reproducible dated allocation comparisons for 8 and 22 December using identical prices for the respective prior and new ledgers; the 29 December execution review uses the dated 23 December marks and the latest-close cells reconcile the current completed publication, including any benchmark session-timing caveat. Earlier notebooks remain dated studies.
 
 - [06 — Dated rotation scenario review](06_rotation_scenario_review.ipynb): eight integer-share scenarios using archived public marks, deterministic stress, no account data.
