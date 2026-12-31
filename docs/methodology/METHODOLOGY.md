@@ -70,3 +70,8 @@ The 10/4/15 guidelines, HHI and UCITS proxies, and the 35% Paris-listing concent
 ## 8. Reproducing the latest public close
 
 The [closing report](../../reports/market_watch/latest.md) takes its quantities from the dated ledger. The [current notebook](../../notebooks/05_latest_public_close.ipynb) reconciles the committed closing marks, public cash assumption and price/FX attribution without a data download. Risk estimates use aligned adjusted returns and are reported with their window. The [Aptimum comparison](../governance/RULES_VERIFIED.md#conventions-reproduced-from-aptimum-risk-reports) explains why HHI on invested weights, 5/10/40 on NAV weights, and the research model's volatility answer different questions.
+
+
+## 9. December month-end and repeatable decision workflow
+
+The [operating process](OPERATING_PROCESS.md) formalizes data reconciliation, screening, marginal-risk analysis, pre-trade checks, execution separation and monthly review. The [December retrospective](../../reports/research/DECEMBER_2026_MONTH_END.md) compares public model endpoints and documents its limits; the [new offline notebook](../../notebooks/07_month_end_sensitivity.ipynb) reproduces the dated exposure sensitivity. The 31 December partial session never replaces the latest complete common close.

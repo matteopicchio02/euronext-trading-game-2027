@@ -13,6 +13,8 @@ How much of a diversified equity portfolio's daily loss can come from a small gr
 
 [15 December intraday attribution at 10:30 Rome](reports/intraday/2026-12-15_1030.md) covers 23 issuers, currency translation and the equity-matched STOXX Europe 600. The daily series uses completed sessions only.
 
+[December month-end research review](reports/research/DECEMBER_2026_MONTH_END.md) · [31 December shortened-session checkpoint](reports/intraday/2026-12-31.md) · [Decision process](docs/methodology/OPERATING_PROCESS.md) · [Exposure sensitivity notebook](notebooks/07_month_end_sensitivity.ipynb). The 30 December common close remains the last complete synchronized daily publication.
+
 ## Case study · 8–11 December 2026
 
 Three oil and gas producers represented **10.22% of starting portfolio value** on 11 December. Together they lost **€270.02**, accounting for **55.25% of gross losses**. Gains elsewhere brought the portfolio's net decline to €298.88. The currency component of Equinor's loss was €12.25.

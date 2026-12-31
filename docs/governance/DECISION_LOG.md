@@ -52,3 +52,10 @@ Portfolio values are virtual and date-specific. A research proposal is **not** a
 
 ## Review discipline
 Do not infer that the model's minimum-volatility portfolio maximizes official competition score. Document any new trade *before* placing it and append its actual execution price, quantity, timestamp, and subsequent 4-week review when known.
+
+
+## December 2026 closing review (public research only)
+
+- 8, 22 and 29 December: confirmed virtual execution reconciliations are linked from the [December retrospective](../../reports/research/DECEMBER_2026_MONTH_END.md). No inferred fills.
+- 31 December: **HOLD / no new order recommended**, no additional execution reported; two home markets are shut, other venues shortened, quotations asynchronous; TTE ex-dividend must be treated separately. Latest complete model close remains 30 December. Next normal common session expected 4 January subject to calendar check. See [dated review](../../reports/intraday/2026-12-31.md).
+- January: use [repeatable operating process](../methodology/OPERATING_PROCESS.md); pre-trade scenario comparison and actual fill reconciliation required. No private competition-account figures added to this public log.

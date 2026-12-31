@@ -1,23 +1,17 @@
-# Repository synchronization · 30 December 2026 close
+# Repository synchronization · 31 December 2026 calendar checkpoint
 
-Session **2026-12-30**, Europe/Rome. Base main `27d76d0c72dfe8b7f9adfc9ad0669d46a5c11fad` (Git tree `bb2ee45f770cefa1f6e4130166c455b417900a96`); the clean local copy matched all 287 tracked blobs and the base tree. Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo and Paris had a common regular cash session. Previous common session: 29 December. 31 December is not common (Milan and Oslo closed); retain 30 December as the latest complete common close until the next eligible session. The 30 December intraday checkpoint and all dated trade-day archives remain distinct. This publication uses only external prices and the already-public ledger/cash convention.
+Base main: `f6b43134972f158c1cc812c86af2bf7ef3e699f0`. Euronext [official calendar](https://www.euronext.com/en/trading/trading-hours-holidays): Milan and Oslo closed; five other held venues shortened. Latest complete common close stays 30 December. Preserve all dated archives, ledger, configuration and latest common-close outputs. No account data or ranking screenshots published.
 
-| Directory | Status | Evidence for this session and base SHA |
-|---|---|---|
-| Root | UPDATED | README now links to the completed 30 December close separately from the historical intraday checkpoint. License, package configuration and exclusions unchanged. |
-| docs, docs/monitoring | VERIFIED_NO_CHANGE | Current-publication links resolve to the latest report; 29 December execution/anchor documentation remains correct. Common-calendar policy and price-source gates unchanged. |
-| docs/governance, docs/methodology, docs/templates | VERIFIED_NO_CHANGE | Existing rules, valuation/FX methodology, historical records and templates remain applicable; no methodological change. |
-| data | VERIFIED_NO_CHANGE | Reconciled all 24 unique positive integer quantities against active public ledger and trade-event replay (AXA 39, Kingspan 9); 23 EUR and one NOK instrument; public cash basis and 29 December anchor unchanged. No ledger, archived input, FX convention or config edits required. |
-| notebooks | UPDATED | Offline full code-cell replay of notebooks 05 and 06 succeeded, including current valuation, benchmark, compliance and archived same-price scenarios. Notebook 05 now displays a benchmark timing caveat when present; the historical 29 December chart remains intact and the current chart is linked through latest.md. Notebook guide reconciled. |
-| notebooks (historical input reproducibility) | BLOCKED | Original external Colab inputs for early dated studies are not in the repository; no fabricated replacement or execution claim. Existing, documented limitation, not a blocker to the current close. |
-| scripts | VERIFIED_NO_CHANGE | Ran existing workflow entry points `scripts.holdings_market_watch --session 2026-12-30` and `scripts.watchlist_price_review --session 2026-12-30` successfully. Raw Yahoo chart downloads and a separate ECB CSV independently reproduced terminal dates/times, all previous marks, price/FX attribution and covariance metrics. `scripts.check_compliance` and `scripts.december_event_study` executed successfully. |
-| src, src/alpha | VERIFIED_NO_CHANGE | Source implementation, ledger replay, concentration and covariance outputs checked; no changes needed. |
-| tests | VERIFIED_NO_CHANGE | Full `python -m pytest -q` on Python 3.12: 179 passed, one pre-existing dependency deprecation warning. The existing suite includes the 30 December intraday archive invariant; no new feature/bug fix requiring test additions. |
-| reports | UPDATED | Report and market-watch indexes connect the dated close, chart, candidate review and this synchronization checklist. |
-| reports/market_watch | UPDATED | Latest JSON/Markdown/positions CSV, identical dated Markdown/CSV and new SVG. 24/24 valid common closes; prior common marks agree with 29 December archive; EUR/NOK ECB 10.6225 versus 10.6435; exact signed local-price/FX attribution; 252 common returns. Prysmian, Capgemini, EDP and Equinor independent dated spot checks agreed. Kingspan terminal vendor quote is dated 30 December; the Euronext page consulted still showed 29 December. STOXX Europe 600 independently corroborated; ETF Xetra session ended early, explicitly labelled asynchronous in JSON, report and notebook. |
-| reports/watchlist | UPDATED | Two configured reviews (Ahold held and ING research-only), same completed close, matching dated/latest report and terminal timestamps; Kingspan remains a holding. |
-| reports/repository_sync | UPDATED | Dated and latest technical checklist; prior 29 December state preserved. |
-| reports/backtesting, reports/daily, reports/intraday, reports/research, reports/snapshots | VERIFIED_NO_CHANGE | Reviewed dated scope, including the 30 December 15:10 intraday checkpoint and its invariant. No historical input was overwritten or reinterpreted as the current close. Account-monitor gate unchanged. |
-| .github, .github/workflows | VERIFIED_NO_CHANGE | Base push CI succeeded on Python 3.10/3.12. The scheduled publication had not started on this base when checked late in the evening; the latest prior scheduled runs had completed successfully following the previous publication. No failed relevant job to retry and no workflow-dispatch capability available through the existing connector. Existing workflow calendar, atomic paired publish, failure gates and non-forced push reviewed; fallback used the same scripts/tests. New push CI requires separate post-publication verification. No bypass or new automation. |
+| Scope | Status |
+|---|---|
+| Dated holdings | Verified 24 rows; quantities unchanged from 29 December public ledger. |
+| 31 December prices | Added separate 24-row checkpoint CSV (16 dated observations, six closed-home-market rows, two unverified open-venue marks). Sources/times recorded; not a valid synchronized NAV panel. |
+| Dividends | TTE EUR 0.90/share ex-date recorded; theoretical entitlement not booked into public cash. |
+| Month-end research | Comparison of public first/last December common closes with trade reconciliations, risk and methodological limitations. |
+| Monte Carlo | New reusable parameterized exposure sensitivity plus dated output and two tests; both tests passed when called directly; pytest unavailable locally. |
+| Documentation | README, report and notebook index, governance decision log and research operating process updated. |
+| Notebook | Added standalone offline December sensitivity notebook; original latest common close notebook retained. |
+| CI/workflow | No calendar-gate or scheduled automation change; no new full common close. Full CI to be checked after commit. |
+| Private account | No private scores, APT, balances, screenshots or new account data sent to the public repository. |
 
-[Official Euronext calendar](https://www.euronext.com/en/trading/trading-hours-holidays) · [ECB 30 December reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-nok.en.html) · [Base CI](https://github.com/matteopicchio02/euronext-trading-game-2027/actions/runs/52767337268) · [Common close](../market_watch/2026-12-30.md) · [Watchlist](../watchlist/2026-12-30.md).
+[31 December checkpoint](../intraday/2026-12-31.md) · [December research review](../research/DECEMBER_2026_MONTH_END.md) · [30 December full sync](2026-12-30.md).
